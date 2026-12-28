@@ -1398,7 +1398,7 @@
     <div id="tabJoinSection" style="display:none;">
       <div class="form-row">
         <label>5-Character Room Code</label>
-        <input type="text" id="joinCodeInput" class="text-input" maxlength="5"
+        <input type="text" id="joinCodeInput" class="text-input"
                style="text-transform:uppercase; letter-spacing:0.2em; font-weight:800; font-size:1.1rem;"
                placeholder="E.G. K7M4P" />
       </div>
@@ -1769,6 +1769,24 @@ function playActionAnimation(anim) {
    3. MULTIPLAYER SESSION & PEERJS HOST-AUTHORITATIVE ARCHITECTURE
    ========================================================================= */
 const PEER_PREFIX = 'splendor-room-';
+
+// PeerJS's built-in TURN hostnames no longer resolve, so ICE servers are set here.
+// STUN is enough when a direct connection is possible. Players behind strict NATs,
+// VPNs or firewalls also need a TURN relay; add one to TURN_SERVERS, for example:
+//   { urls: 'turn:turn.example.com:3478', username: '...', credential: '...' }
+// Anything put here is public, so use credentials meant for browsers.
+const TURN_SERVERS = [];
+const PEER_OPTIONS = {
+  config: {
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun.cloudflare.com:3478' },
+      ...TURN_SERVERS
+    ]
+  }
+};
+const JOIN_TIMEOUT_MS = 20000;
+const HOST_RECONNECT_MS = 3000;
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 function getOrCreateSessionToken() {
@@ -1793,7 +1811,9 @@ const net = {
   onlineDifficulty: 'standard',
   onlineHoverReveal: false,
   myClientSeatIdx: 0,
-  disconnectGraceTimer: null
+  disconnectGraceTimer: null,
+  joinTimer: null,
+  hostReconnectTimer: null
 };
 
 function generateRoomCode() {
@@ -1810,6 +1830,8 @@ function getPlayerDisplayName() {
 }
 
 function teardownNetwork() {
+  clearTimeout(net.joinTimer);
+  clearTimeout(net.hostReconnectTimer);
   if (net.disconnectGraceTimer) clearTimeout(net.disconnectGraceTimer);
   if (net.hostConn) {
     try { net.hostConn.close(); } catch (_) {}
@@ -1870,17 +1892,37 @@ function openHostRoom(attempt = 0) {
   document.getElementById('hostRoomCodeDisplay').textContent = '.....';
   renderHostLobbySeats();
 
-  const peer = new Peer(PEER_PREFIX + code);
+  const peer = new Peer(PEER_PREFIX + code, PEER_OPTIONS);
   net.peer = peer;
+  let hasOpened = false;
 
   peer.on('open', () => {
+    if (hasOpened) {
+      showToast(`Room ${code} is reachable again.`);
+      renderHostLobbySeats();
+      return;
+    }
+    hasOpened = true;
     document.getElementById('hostRoomCodeDisplay').textContent = code;
     updateTopNetUI();
     showToast(`Room ${code} is open! Waiting for players to join.`);
     renderHostLobbySeats();
   });
 
+  // Without the signaling server nobody new can find the room, so keep reconnecting
+  // under the same code. Players who are already connected are unaffected.
+  peer.on('disconnected', () => {
+    if (net.peer !== peer || !hasOpened) return;
+    renderHostLobbySeats();
+    clearTimeout(net.hostReconnectTimer);
+    net.hostReconnectTimer = setTimeout(() => {
+      if (net.peer === peer && peer.disconnected && !peer.destroyed) peer.reconnect();
+    }, HOST_RECONNECT_MS);
+  });
+
   peer.on('error', err => {
+    // Once the room is open, signaling errors are handled by 'disconnected' above.
+    if (hasOpened && ['network', 'server-error', 'socket-error', 'socket-closed', 'unavailable-id'].includes(err.type)) return;
     if (err.type === 'unavailable-id' && attempt < 4) {
       openHostRoom(attempt + 1);
       return;
@@ -2135,6 +2177,14 @@ function removeLobbySeat(idx) {
 }
 
 /* ---- CLIENT JOIN ROOM ---- */
+function failJoin(message) {
+  teardownNetwork();
+  document.getElementById('clientLobbyStatus').textContent = message;
+  showToast(message, 6000);
+  document.getElementById('connectJoinBtn').disabled = false;
+  document.getElementById('leaveJoinBtn').style.display = 'none';
+}
+
 function joinOnlineRoom(rawCode) {
   const code = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (code.length !== 5) {
@@ -2155,14 +2205,19 @@ function joinOnlineRoom(rawCode) {
   document.getElementById('connectJoinBtn').disabled = true;
   document.getElementById('leaveJoinBtn').style.display = 'inline-block';
 
-  const peer = new Peer();
+  const peer = new Peer(PEER_OPTIONS);
   net.peer = peer;
+  const unreachableMsg = `Could not connect to the Host of room ${code}. A firewall, VPN or mobile network may be blocking the connection. Try again, or have one of you switch networks.`;
+  net.joinTimer = setTimeout(() => {
+    if (net.peer === peer) failJoin(unreachableMsg);
+  }, JOIN_TIMEOUT_MS);
 
   peer.on('open', () => {
     const conn = peer.connect(PEER_PREFIX + code, { reliable: true });
     net.hostConn = conn;
 
     conn.on('open', () => {
+      clearTimeout(net.joinTimer);
       statusEl.textContent = `Connected! Handshaking with Host in room ${code}...`;
       updateTopNetUI();
       conn.send({
@@ -2184,12 +2239,16 @@ function joinOnlineRoom(rawCode) {
     });
 
     conn.on('error', () => {
-      statusEl.textContent = 'Connection error while contacting Host.';
+      clearTimeout(net.joinTimer);
+      statusEl.textContent = unreachableMsg;
       document.getElementById('connectJoinBtn').disabled = false;
     });
   });
 
   peer.on('error', err => {
+    // Losing the signaling server doesn't affect an established Host connection.
+    if (net.hostConn && net.hostConn.open) return;
+    clearTimeout(net.joinTimer);
     statusEl.textContent = `Could not reach room ${code} (${err.type === 'peer-unavailable' ? 'Room not open or Host closed tab' : err.type}).`;
     document.getElementById('connectJoinBtn').disabled = false;
     updateTopNetUI();
@@ -3798,6 +3857,14 @@ document.getElementById('playerNameInput').addEventListener('keydown', e => {
     const codeVal = document.getElementById('joinCodeInput').value.trim();
     if (codeVal.length === 5) joinOnlineRoom(codeVal);
   }
+});
+
+// Accept pasted codes with stray spaces/punctuation, and full invite links
+document.getElementById('joinCodeInput').addEventListener('input', e => {
+  const raw = e.target.value;
+  const link = raw.match(/[?&]room=([A-Z0-9]{5})/i);
+  const clean = (link ? link[1] : raw).replace(/[^A-Z0-9]/gi, '').slice(0, 5);
+  if (clean !== raw) e.target.value = clean;
 });
 
 document.getElementById('joinCodeInput').addEventListener('keydown', e => {
