@@ -43,16 +43,16 @@
     overflow: hidden;
   }
 
-  @media (max-width: 1120px), (max-height: 700px) {
+  @media (max-width: 1120px), (max-height: 680px) {
     body { overflow-y: auto; height: auto; min-height: 100vh; }
   }
 
-  button, input {
+  button, input, textarea {
     font-family: inherit;
     outline: none;
   }
 
-  input { user-select: text; }
+  input, textarea { user-select: text; }
   button { cursor: pointer; border: none; }
 
   /* Top Bar */
@@ -200,13 +200,13 @@
     width: 100%;
     max-width: 1520px;
     margin: 0 auto;
-    padding: 8px 12px 10px;
+    padding: 7px 12px 9px;
     display: grid;
-    grid-template-columns: 290px minmax(0, 1fr) 305px;
+    grid-template-columns: 294px minmax(0, 1fr) 305px;
     gap: 10px;
   }
 
-  @media (max-width: 1120px), (max-height: 700px) {
+  @media (max-width: 1120px), (max-height: 680px) {
     .table-layout {
       grid-template-columns: 1fr;
       height: auto;
@@ -217,22 +217,23 @@
     background: var(--panel);
     border: 1px solid var(--panel-border);
     border-radius: 10px;
-    padding: 8px 10px;
+    padding: 7px 10px;
     box-shadow: 0 8px 22px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
   }
 
   .section-label {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     text-transform: uppercase;
     letter-spacing: 0.11em;
     color: var(--gold);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid rgba(212,175,95,0.18);
     padding-bottom: 3px;
     gap: 6px;
+    flex: 0 0 auto;
   }
 
   /* Columns */
@@ -243,43 +244,46 @@
     min-height: 0;
   }
 
+  /* Rival Merchants strictly prioritized with NO scrollbar; Ledger shrinks & scrolls */
   .opponents-panel {
-    flex: 0 1 auto;
-    overflow-y: auto;
+    flex: 0 0 auto;
+    overflow: visible;
   }
 
   .ledger-panel {
-    flex: 1 1 auto;
-    min-height: 90px;
+    flex: 1 1 0;
+    min-height: 58px;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
   }
 
   .log-box {
-    flex: 1 1 auto;
+    flex: 1 1 0;
+    min-height: 0;
     overflow-y: auto;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
     padding-right: 3px;
   }
 
   .log-entry {
-    padding: 3px 6px;
+    padding: 2px 6px;
     border-radius: 4px;
     background: rgba(255,255,255,0.04);
     border-left: 2px solid var(--gold);
-    line-height: 1.3;
+    line-height: 1.28;
   }
 
-  /* Opponent Cards */
+  /* Compact Opponent Cards so all 3 rivals always fit simultaneously without scrollbars */
   .player-card {
     background: linear-gradient(160deg, rgba(36,29,24,0.94), rgba(20,16,13,0.95));
     border: 1px solid rgba(212,175,95,0.24);
     border-radius: 8px;
-    padding: 7px 9px;
-    margin-bottom: 7px;
+    padding: 5px 8px;
+    margin-bottom: 6px;
     position: relative;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
@@ -288,29 +292,30 @@
 
   .player-card.active-turn {
     border-color: var(--gold-bright);
-    box-shadow: 0 0 14px rgba(228, 188, 94, 0.3);
+    box-shadow: 0 0 13px rgba(228, 188, 94, 0.3);
   }
 
   .player-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     gap: 4px;
   }
 
   .player-name {
     font-weight: 700;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     display: flex;
     align-items: center;
     gap: 5px;
     flex-wrap: wrap;
+    line-height: 1.15;
   }
 
   .conn-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     display: inline-block;
   }
@@ -319,9 +324,10 @@
   .conn-dot.bot { background: #93c5fd; }
 
   .persona-tag {
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     color: var(--muted);
     font-style: italic;
+    line-height: 1.1;
   }
 
   .vp-badge {
@@ -330,16 +336,16 @@
     gap: 3px;
     background: rgba(228,188,94,0.15);
     border: 1px solid rgba(228,188,94,0.45);
-    padding: 1px 8px;
+    padding: 1px 7px;
     border-radius: 999px;
     color: var(--gold-bright);
     font-weight: 700;
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     white-space: nowrap;
   }
 
   .vp-badge span {
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     text-transform: uppercase;
     color: var(--muted);
   }
@@ -348,28 +354,28 @@
   .mini-stats-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 4px;
-    margin-bottom: 5px;
+    gap: 3px;
+    margin-bottom: 4px;
   }
 
   .mini-stat {
-    border-radius: 6px;
-    padding: 3px 2px 4px;
+    border-radius: 5px;
+    padding: 2px 2px 3px;
     background: rgba(0,0,0,0.25);
     border: 1px solid rgba(255,255,255,0.1);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    min-height: 48px;
+    gap: 3px;
+    min-height: 43px;
   }
 
   .mini-stat .bonus-box {
     font-family: system-ui, -apple-system, sans-serif;
     font-weight: 800;
-    font-size: 0.74rem;
-    width: 24px;
-    height: 19px;
+    font-size: 0.71rem;
+    width: 23px;
+    height: 17px;
     border-radius: 3px;
     display: flex;
     align-items: center;
@@ -378,19 +384,19 @@
   }
 
   .held-chip-slot {
-    height: 22px;
+    height: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
   .held-gem-circle {
-    width: 21px;
-    height: 21px;
+    width: 19px;
+    height: 19px;
     border-radius: 50%;
     font-family: system-ui, -apple-system, sans-serif;
     font-weight: 800;
-    font-size: 0.72rem;
+    font-size: 0.69rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -417,7 +423,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.7rem;
+    font-size: 0.67rem;
     color: var(--muted);
     gap: 5px;
     flex-wrap: wrap;
@@ -430,14 +436,14 @@
   }
 
   .res-mini-card {
-    width: 20px;
-    height: 27px;
+    width: 19px;
+    height: 24px;
     border-radius: 4px;
     border: 1px solid rgba(255,255,255,0.38);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.63rem;
+    font-size: 0.6rem;
     font-weight: 700;
     position: relative;
   }
@@ -475,6 +481,8 @@
     gap: 8px;
     justify-content: center;
     flex-wrap: wrap;
+    min-height: 92px;
+    align-items: center;
   }
 
   .noble-tile {
@@ -492,12 +500,27 @@
     flex-direction: column;
     justify-content: space-between;
     padding: 5px 6px;
-    transition: transform 0.16s, border-color 0.16s;
+    transition: transform 0.2s, border-color 0.2s, opacity 0.2s;
   }
 
   .noble-tile.close-claim {
     border-color: var(--gold-bright);
     box-shadow: 0 0 13px rgba(250, 224, 140, 0.38);
+  }
+
+  .noble-placeholder {
+    width: 108px;
+    height: 92px;
+    border-radius: 9px;
+    border: 1px dashed rgba(212,175,95,0.25);
+    background: rgba(0,0,0,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.28);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .noble-top {
@@ -558,7 +581,7 @@
     flex: 1 1 auto;
     min-height: 0;
     display: grid;
-    grid-template-rows: repeat(3, minmax(108px, 1fr));
+    grid-template-rows: repeat(3, minmax(106px, 1fr));
     gap: 8px;
   }
 
@@ -578,7 +601,7 @@
 
   .deck-card {
     height: 100%;
-    min-height: 108px;
+    min-height: 106px;
     border-radius: 9px;
     border: 2px solid rgba(235, 204, 130, 0.5);
     display: flex;
@@ -595,6 +618,21 @@
   .deck-card:hover:not(.empty) {
     transform: translateY(-2px);
     border-color: var(--gold-bright);
+  }
+
+  @keyframes deckShuffleShake {
+    0%   { transform: translateX(0) rotate(0deg); }
+    20%  { transform: translateX(-5px) rotate(-2.5deg); }
+    40%  { transform: translateX(5px) rotate(2.5deg); }
+    60%  { transform: translateX(-4px) rotate(-1.5deg); }
+    80%  { transform: translateX(4px) rotate(1.5deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+  }
+
+  .deck-card.shuffling {
+    animation: deckShuffleShake 0.34s ease-in-out 2;
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 18px rgba(250, 224, 140, 0.55);
   }
 
   .deck-card.tier-3 {
@@ -650,7 +688,7 @@
   /* Development Card */
   .dev-card {
     height: 100%;
-    min-height: 108px;
+    min-height: 106px;
     border-radius: 9px;
     position: relative;
     overflow: hidden;
@@ -660,7 +698,7 @@
     flex-direction: column;
     justify-content: space-between;
     cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.18s ease;
   }
 
   .dev-card:hover {
@@ -677,6 +715,11 @@
   .dev-card.can-buy-gold {
     border-color: var(--amber-ok);
     box-shadow: 0 0 12px rgba(251, 191, 36, 0.32), 0 5px 12px rgba(0,0,0,0.5);
+  }
+
+  .concealed-deal {
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
 
   .card-header {
@@ -731,7 +774,7 @@
 
   .empty-slot {
     height: 100%;
-    min-height: 108px;
+    min-height: 106px;
     border-radius: 9px;
     border: 1px dashed rgba(212,175,95,0.22);
     background: rgba(0,0,0,0.18);
@@ -963,7 +1006,7 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(7, 6, 5, 0.8);
+    background: rgba(7, 6, 5, 0.78);
     backdrop-filter: blur(3px);
     display: none;
     align-items: center;
@@ -978,7 +1021,7 @@
     background: linear-gradient(165deg, #241c17, #15100d);
     border: 1.5px solid var(--gold);
     border-radius: 13px;
-    max-width: 580px;
+    max-width: 590px;
     width: 100%;
     padding: 18px 20px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.85);
@@ -1084,6 +1127,21 @@
     font-size: 0.86rem;
   }
 
+  .turn-drawer {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(212,175,95,0.2);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .turn-drawer summary {
+    cursor: pointer;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
   .card-action-preview {
     display: flex;
     gap: 16px;
@@ -1172,11 +1230,27 @@
   .fx-card {
     position: fixed;
     width: 96px;
-    height: 120px;
+    height: 118px;
     border-radius: 9px;
     box-shadow: 0 16px 32px rgba(0,0,0,0.8);
-    transition: transform 0.65s cubic-bezier(0.2, 0.85, 0.28, 1), opacity 0.65s ease;
+    transition: transform 0.62s cubic-bezier(0.2, 0.85, 0.28, 1), opacity 0.62s ease;
     transform-style: preserve-3d;
+    will-change: transform, opacity;
+  }
+
+  .fx-noble {
+    position: fixed;
+    width: 108px;
+    height: 92px;
+    border-radius: 9px;
+    border: 2px solid var(--gold-bright);
+    background: linear-gradient(145deg, #3b281e 0%, #211510 100%);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: transform 0.48s cubic-bezier(0.2, 0.88, 0.28, 1), opacity 0.48s ease;
     will-change: transform, opacity;
   }
 </style>
@@ -1191,8 +1265,8 @@
 <header class="topbar">
   <div class="brand">
     <div class="brand-title">Splendor</div>
-    <span class="badge-pill" id="roundBadge">Round 1</span>
-    <span class="badge-pill" id="modeBadge">Local • 2 Bots</span>
+    <span class="badge-pill" id="roundBadge">Awaiting Deal</span>
+    <span class="badge-pill" id="modeBadge">Table Ready</span>
     <span class="badge-pill net-pill" id="netStatusBadge" style="display:none;">Offline</span>
     <span class="badge-pill final-round" id="finalRoundBadge" style="display:none;">Final Round! (15+ VP)</span>
   </div>
@@ -1200,18 +1274,18 @@
     <button class="btn-ornate" id="copyRoomTopBtn" style="display:none;" title="Copy Invite URL">🔗 Invite Link</button>
     <button class="btn-ornate" id="soundToggleBtn">🔊 Sound: On</button>
     <button class="btn-ornate" id="rulesBtn">📜 Rules</button>
-    <button class="btn-ornate primary" id="menuBtn">⚙️ Menu / Online</button>
+    <button class="btn-ornate primary" id="menuBtn">⚙️ New Game / Online</button>
   </div>
 </header>
 
 <!-- Main Zero-Scroll 3-Column Table -->
 <main class="table-layout">
-  <!-- Left Column: Opponents & Ledger -->
+  <!-- Left Column: Opponents (Prioritized, No Scrollbar) & Compact Scrollable Ledger -->
   <section class="left-col">
     <div class="panel opponents-panel">
       <div class="section-label">
         <span>Rival Merchants</span>
-        <span id="hoverRuleLabel" style="font-size:0.65rem; color:var(--muted);">Hover Reserve: Off</span>
+        <span id="hoverRuleLabel" style="font-size:0.63rem; color:var(--muted);">Hover Reserve: Off</span>
       </div>
       <div id="opponentsContainer"></div>
     </div>
@@ -1219,7 +1293,7 @@
     <div class="panel ledger-panel">
       <div class="section-label">
         <span>Merchant Ledger</span>
-        <span id="turnStatusLabel">Your Turn</span>
+        <span id="turnStatusLabel">Awaiting Deal</span>
       </div>
       <div class="log-box" id="logContainer"></div>
     </div>
@@ -1238,7 +1312,7 @@
     <div class="panel market-panel">
       <div class="section-label">
         <span>Development Market (Click card to Buy/Reserve • Click deck to Blind-Reserve)</span>
-        <span style="font-size:0.66rem; color:var(--muted);">🟢 Affordable &nbsp; 🟡 Uses Gold</span>
+        <span style="font-size:0.65rem; color:var(--muted);">🟢 Affordable &nbsp; 🟡 Uses Gold</span>
       </div>
       <div class="market-rows" id="marketContainer"></div>
     </div>
@@ -1246,11 +1320,11 @@
     <div class="panel bank-bar">
       <div class="section-label">
         <span>Royal Gem Bank (3 different colors OR 2 same if stack ≥ 4)</span>
-        <span id="bankHintLabel" style="font-size:0.66rem; color:var(--muted);">Click chips to stage</span>
+        <span id="bankHintLabel" style="font-size:0.65rem; color:var(--muted);">Click chips to stage</span>
       </div>
       <div class="chips-row" id="bankChipsContainer"></div>
       <div class="staging-controls">
-        <div class="staging-text" id="stagingStatusText">Select gem chips above, or click a card/deck to buy or reserve.</div>
+        <div class="staging-text" id="stagingStatusText">Configure and deal a game from the menu to begin.</div>
         <div style="display:flex; gap:6px;">
           <button class="btn-ornate" id="clearGemsBtn" disabled>Undo</button>
           <button class="btn-ornate primary" id="confirmGemsBtn" disabled>Take Gems</button>
@@ -1278,7 +1352,7 @@
 
         <div class="tableau-columns" id="humanTableauCols"></div>
 
-        <div id="humanNoblesRow" style="font-size:0.73rem; color:var(--gold-bright); min-height:16px; margin-bottom:4px;"></div>
+        <div id="humanNoblesRow" style="font-size:0.72rem; color:var(--gold-bright); min-height:15px; margin-bottom:4px;"></div>
       </div>
 
       <div>
@@ -1343,7 +1417,7 @@
       </div>
 
       <div class="modal-actions">
-        <button class="btn-ornate primary" id="startLocalBtn">Deal Local Table</button>
+        <button class="btn-ornate primary" id="startLocalBtn">Shuffle &amp; Deal Table</button>
       </div>
     </div>
 
@@ -1389,7 +1463,7 @@
 
         <div class="modal-actions">
           <button class="btn-ornate danger" id="closeRoomBtn">Close Room</button>
-          <button class="btn-ornate primary" id="hostStartMatchBtn" disabled>Start Online Match</button>
+          <button class="btn-ornate primary" id="hostStartMatchBtn" disabled>Shuffle &amp; Start Online Match</button>
         </div>
       </div>
     </div>
@@ -1402,13 +1476,30 @@
                style="text-transform:uppercase; letter-spacing:0.2em; font-weight:800; font-size:1.1rem;"
                placeholder="E.G. K7M4P" />
       </div>
-      <div id="clientLobbyStatus" style="font-size:0.84rem; color:var(--gold-bright); margin:8px 0;"></div>
+      <div id="clientLobbyStatus" style="font-size:0.84rem; color:var(--gold-bright); margin:8px 0; line-height:1.4;"></div>
       <div class="seat-list" id="clientSeatList"></div>
       <div class="modal-actions">
         <button class="btn-ornate danger" id="leaveJoinBtn" style="display:none;">Disconnect</button>
         <button class="btn-ornate primary" id="connectJoinBtn">Join Room</button>
       </div>
     </div>
+
+    <!-- Optional TURN Relay Settings Drawer for Strict Firewalls / Hotspots -->
+    <details class="turn-drawer" id="networkRelayDrawer" style="display:none;">
+      <summary>🌐 Stuck on "Connecting"? Firewall / TURN Relay Settings</summary>
+      <p style="margin-bottom:7px; line-height:1.4;">
+        Strict routers, VPNs, school/work Wi-Fi, or mobile hotspots block direct P2P. Disable VPNs first, or paste a free WebRTC <code>iceServers</code> JSON array (e.g. free 20GB tier from <strong>metered.ca/tools/openrelay</strong>)—or hardcode it once in <code>CUSTOM_TURN_SERVERS</code> inside <code>index.html</code> so every visitor gets it automatically:
+      </p>
+      <textarea id="customTurnInput" class="text-input" rows="3" style="font-family:monospace; font-size:0.75rem;"
+        placeholder='[{"urls":"turn:standard.relay.metered.ca:80","username":"...","credential":"..."}]'></textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+        <span id="turnSavedStatus" style="font-size:0.72rem; color:var(--green-ok);"></span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-ornate" id="clearTurnBtn" style="padding:3px 9px; font-size:0.73rem;">Reset Default</button>
+          <button class="btn-ornate primary" id="saveTurnBtn" style="padding:3px 10px; font-size:0.73rem;">Save Relay Config</button>
+        </div>
+      </div>
+    </details>
   </div>
 </div>
 
@@ -1487,6 +1578,69 @@
 </div>
 
 <script>
+/* =========================================================================
+   0. WEBRTC ICE / STUN / TURN CONFIGURATION (CROSS-NETWORK NAT TRAVERSAL)
+   -------------------------------------------------------------------------
+   TIP FOR GITHUB PAGES: If you or your friends play across cellular hotspots,
+   strict routers, or corporate/campus Wi-Fi, sign up for a free 20GB TURN key
+   at https://www.metered.ca/tools/openrelay/ and paste the TURN objects inside
+   CUSTOM_TURN_SERVERS below so every visitor automatically uses your relay!
+   ========================================================================= */
+const DEFAULT_STUN_SERVERS = [
+  { urls: 'stun:stun.l.google.com:19302' },
+  { urls: 'stun:stun1.l.google.com:19302' },
+  { urls: 'stun:stun2.l.google.com:19302' },
+  { urls: 'stun:stun.cloudflare.com:3478' }
+];
+
+// Optional: Paste your own free Metered OpenRelay / Cloudflare TURN server objects here:
+const CUSTOM_TURN_SERVERS = [
+  // Example:
+  // {
+  //   urls: "turn:standard.relay.metered.ca:80",
+  //   username: "YOUR_FREE_METERED_USERNAME",
+  //   credential: "YOUR_FREE_METERED_PASSWORD"
+  // },
+  // {
+  //   urls: "turns:standard.relay.metered.ca:443?transport=tcp",
+  //   username: "YOUR_FREE_METERED_USERNAME",
+  //   credential: "YOUR_FREE_METERED_PASSWORD"
+  // }
+];
+
+function buildPeerJsOptions() {
+  let userSavedTurn = [];
+  try {
+    const raw = localStorage.getItem('splendor_custom_turn_json');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) userSavedTurn = parsed;
+    }
+  } catch (_) {}
+
+  const iceServers = [
+    ...DEFAULT_STUN_SERVERS,
+    ...CUSTOM_TURN_SERVERS,
+    ...userSavedTurn
+  ];
+
+  return {
+    debug: 1,
+    config: {
+      iceServers,
+      iceCandidatePoolSize: 10
+    }
+  };
+}
+
+function hasTurnRelayConfigured() {
+  const opts = buildPeerJsOptions();
+  return opts.config.iceServers.some(s => {
+    const u = Array.isArray(s.urls) ? s.urls.join(',') : String(s.urls || '');
+    return u.startsWith('turn:') || u.startsWith('turns:');
+  });
+}
+
 /* =========================================================================
    1. OFFICIAL 90 DEVELOPMENT CARDS & 10 NOBLES DATASET
    ========================================================================= */
@@ -1570,7 +1724,7 @@ const BOT_PROFILES = [
 ];
 
 /* =========================================================================
-   2. FACETED GEM SVG, AUDIO SYNTH, TOASTS & BOARD FLYING ANIMATIONS
+   2. FACETED GEM SVG, AUDIO SYNTH, TOASTS & SHUFFLE/DEAL/ACTION ANIMATIONS
    ========================================================================= */
 function gemSVG(color, size = 22) {
   const palettes = {
@@ -1631,11 +1785,17 @@ const Sound = {
   },
   chip()    { this.tone(920, 0.07, 'triangle', 0.11); this.tone(1380, 0.05, 'sine', 0.07, 0.02); },
   card()    { this.tone(330, 0.11, 'triangle', 0.11); this.tone(520, 0.13, 'sine', 0.09, 0.05); },
+  dealTick(){ this.tone(290 + Math.random() * 140, 0.055, 'triangle', 0.075); },
+  shuffle() {
+    for (let i = 0; i < 7; i++) {
+      this.tone(210 + i * 28, 0.045, 'sawtooth', 0.045, i * 0.055);
+    }
+  },
   gold()    { this.tone(784, 0.12, 'sine', 0.1); this.tone(1046, 0.22, 'sine', 0.1, 0.07); },
   fanfare() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 0.34, 'triangle', 0.11, i * 0.09)); }
 };
 
-function showToast(text, duration = 3600) {
+function showToast(text, duration = 4000) {
   const box = document.getElementById('toastContainer');
   const el = document.createElement('div');
   el.className = 'toast-msg';
@@ -1702,7 +1862,7 @@ function spawnFlyingCard(fromPt, toPt, bonusColor, tier, flipToBack = false) {
     el.innerHTML = `<div class="card-header"><div class="card-vp"></div><div class="card-gem-icon">${gemSVG(bonusColor, 20)}</div></div>`;
   }
   el.style.left = (fromPt.x - 48) + 'px';
-  el.style.top = (fromPt.y - 60) + 'px';
+  el.style.top = (fromPt.y - 59) + 'px';
   el.style.transform = 'translate(0px, -10px) scale(1.08)';
   layer.appendChild(el);
 
@@ -1716,13 +1876,141 @@ function spawnFlyingCard(fromPt, toPt, bonusColor, tier, flipToBack = false) {
     });
   });
 
-  setTimeout(() => el.remove(), 680);
+  setTimeout(() => el.remove(), 660);
+}
+
+// Ceremonial Opening Shuffle & Deal Animation
+let isDealingAnimationActive = false;
+const revealedMarketSlots = new Set();
+const revealedNobles = new Set();
+let dealTimeouts = [];
+
+function clearDealTimers() {
+  dealTimeouts.forEach(t => clearTimeout(t));
+  dealTimeouts = [];
+}
+
+function runDealTableCeremony(onFinished) {
+  clearDealTimers();
+  document.getElementById('fxLayer').innerHTML = '';
+  isDealingAnimationActive = true;
+  revealedMarketSlots.clear();
+  revealedNobles.clear();
+  renderAll();
+
+  Sound.shuffle();
+  [1, 2, 3].forEach(tier => {
+    const deckEl = document.getElementById(`deckPile-${tier}`);
+    if (deckEl) deckEl.classList.add('shuffling');
+  });
+
+  dealTimeouts.push(setTimeout(() => {
+    [1, 2, 3].forEach(tier => {
+      const deckEl = document.getElementById(`deckPile-${tier}`);
+      if (deckEl) deckEl.classList.remove('shuffling');
+    });
+  }, 540));
+
+  if (viewState && viewState.nobles) {
+    viewState.nobles.forEach((noble, nIdx) => {
+      const startDelay = 380 + nIdx * 115;
+      dealTimeouts.push(setTimeout(() => {
+        const targetEl = document.getElementById(`nobleTile-${noble.id}`);
+        const toPt = targetEl ? centerOfSelector(`#nobleTile-${noble.id}`) : { x: window.innerWidth / 2, y: 110 };
+        const fromPt = { x: window.innerWidth / 2, y: -60 };
+
+        const layer = document.getElementById('fxLayer');
+        const fly = document.createElement('div');
+        fly.className = 'fx-noble';
+        fly.textContent = noble.crest;
+        fly.style.left = (fromPt.x - 54) + 'px';
+        fly.style.top = (fromPt.y - 46) + 'px';
+        fly.style.transform = 'translate(0px, 0px) scale(0.85)';
+        layer.appendChild(fly);
+        Sound.dealTick();
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            fly.style.transform = `translate(${toPt.x - fromPt.x}px, ${toPt.y - fromPt.y}px) scale(1)`;
+          });
+        });
+
+        dealTimeouts.push(setTimeout(() => {
+          fly.remove();
+          revealedNobles.add(noble.id);
+          const domNoble = document.getElementById(`nobleTile-${noble.id}`);
+          if (domNoble) domNoble.classList.remove('concealed-deal');
+        }, 460));
+      }, startDelay));
+    });
+  }
+
+  const dealOrder = [];
+  for (const tier of [3, 2, 1]) {
+    for (let slotIdx = 0; slotIdx < 4; slotIdx++) {
+      dealOrder.push({ tier, slotIdx });
+    }
+  }
+
+  dealOrder.forEach(({ tier, slotIdx }, idx) => {
+    const startDelay = 560 + idx * 85;
+    dealTimeouts.push(setTimeout(() => {
+      const card = viewState?.market?.[tier]?.[slotIdx];
+      if (!card) return;
+      const fromPt = centerOfSelector(`#deckPile-${tier}`);
+      const slotEl = document.getElementById(`marketSlot-${tier}-${slotIdx}`);
+      const toPt = centerOfSelector(`#marketSlot-${tier}-${slotIdx}`);
+      const slotRect = slotEl ? slotEl.getBoundingClientRect() : { width: 96, height: 118 };
+
+      const layer = document.getElementById('fxLayer');
+      const fly = document.createElement('div');
+      fly.className = `fx-card deck-card tier-${tier}`;
+      fly.style.width = slotRect.width + 'px';
+      fly.style.height = slotRect.height + 'px';
+      fly.innerHTML = `<div class="deck-tier-title">Level ${roman(tier)}</div>`;
+      fly.style.left = (fromPt.x - slotRect.width / 2) + 'px';
+      fly.style.top = (fromPt.y - slotRect.height / 2) + 'px';
+      fly.style.transition = 'transform 0.36s cubic-bezier(0.2, 0.88, 0.28, 1)';
+      fly.style.transform = 'translate(0px, 0px) scale(0.95)';
+      layer.appendChild(fly);
+      Sound.dealTick();
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const dx = toPt.x - fromPt.x;
+          const dy = toPt.y - fromPt.y;
+          fly.style.transform = `translate(${dx}px, ${dy}px) scale(1)`;
+        });
+      });
+
+      dealTimeouts.push(setTimeout(() => {
+        fly.remove();
+        revealedMarketSlots.add(`${tier}-${slotIdx}`);
+        const domCard = document.getElementById(`marketSlot-${tier}-${slotIdx}`);
+        if (domCard) domCard.classList.remove('concealed-deal');
+      }, 360));
+    }, startDelay));
+  });
+
+  const totalCeremonyMs = 560 + dealOrder.length * 85 + 420;
+  dealTimeouts.push(setTimeout(() => {
+    isDealingAnimationActive = false;
+    renderAll();
+    if (typeof onFinished === 'function') onFinished();
+  }, totalCeremonyMs));
 }
 
 let lastAnimatedSeq = 0;
 function playActionAnimation(anim) {
   if (!anim || anim.seq <= lastAnimatedSeq) return;
   lastAnimatedSeq = anim.seq;
+
+  if (anim.type === 'DEAL_TABLE') {
+    runDealTableCeremony(() => {
+      maybeTriggerBotTurn();
+    });
+    return;
+  }
 
   if (anim.type === 'TAKE_GEMS') {
     Sound.chip();
@@ -1793,7 +2081,8 @@ const net = {
   onlineDifficulty: 'standard',
   onlineHoverReveal: false,
   myClientSeatIdx: 0,
-  disconnectGraceTimer: null
+  disconnectGraceTimer: null,
+  joinWatchdogTimer: null
 };
 
 function generateRoomCode() {
@@ -1811,6 +2100,7 @@ function getPlayerDisplayName() {
 
 function teardownNetwork() {
   if (net.disconnectGraceTimer) clearTimeout(net.disconnectGraceTimer);
+  if (net.joinWatchdogTimer) clearTimeout(net.joinWatchdogTimer);
   if (net.hostConn) {
     try { net.hostConn.close(); } catch (_) {}
     net.hostConn = null;
@@ -1870,7 +2160,7 @@ function openHostRoom(attempt = 0) {
   document.getElementById('hostRoomCodeDisplay').textContent = '.....';
   renderHostLobbySeats();
 
-  const peer = new Peer(PEER_PREFIX + code);
+  const peer = new Peer(PEER_PREFIX + code, buildPeerJsOptions());
   net.peer = peer;
 
   peer.on('open', () => {
@@ -1878,6 +2168,13 @@ function openHostRoom(attempt = 0) {
     updateTopNetUI();
     showToast(`Room ${code} is open! Waiting for players to join.`);
     renderHostLobbySeats();
+  });
+
+  peer.on('disconnected', () => {
+    // Keep signaling alive if public PeerJS broker drops idle WebSocket
+    if (net.peer && !net.peer.destroyed) {
+      try { net.peer.reconnect(); } catch (_) {}
+    }
   });
 
   peer.on('error', err => {
@@ -1906,6 +2203,18 @@ function returnHostToLobbyForRematch() {
 }
 
 function setupHostIncomingConnection(conn) {
+  // Monitor Host-side ICE negotiation so Host sees if a guest gets blocked by firewall/NAT
+  setTimeout(() => {
+    if (conn.peerConnection) {
+      conn.peerConnection.addEventListener('iceconnectionstatechange', () => {
+        const st = conn.peerConnection.iceConnectionState;
+        if (st === 'failed') {
+          showToast('⚠️ A guest failed NAT traversal (strict router/hotspot). Configure TURN Relay in Network Settings.');
+        }
+      });
+    }
+  }, 50);
+
   conn.on('data', msg => {
     if (!msg || typeof msg !== 'object') return;
 
@@ -1924,13 +2233,13 @@ function setupHostIncomingConnection(conn) {
         broadcastLobbyState();
       }
 
-      if (!net.inOnlineLobby && masterState && masterState.players[meta.seatIdx]) {
+      if (!net.inOnlineLobby && masterState && !masterState.isIdle && masterState.players[meta.seatIdx]) {
         masterState.players[meta.seatIdx].name = newName;
         broadcastStateFromHost();
       }
     } else if (msg.type === 'ACTION') {
       const meta = net.clientConns.get(conn.peer);
-      if (!meta || net.inOnlineLobby || !masterState) return;
+      if (!meta || net.inOnlineLobby || !masterState || masterState.isIdle) return;
       handleAuthoritativePlayerAction(meta.seatIdx, msg.action);
     }
   });
@@ -1948,7 +2257,7 @@ function handleClientHello(conn, msg) {
   const sTok = String(msg.sessionToken || '');
 
   // Case 1: Active online match -> Option A Seamless Rejoin
-  if (!net.inOnlineLobby && masterState && !masterState.gameOver && masterState.isOnlineMatch) {
+  if (!net.inOnlineLobby && masterState && !masterState.isIdle && !masterState.gameOver && masterState.isOnlineMatch) {
     const existingSeat = masterState.players.findIndex(p => p.sessionToken && p.sessionToken === sTok);
     if (existingSeat !== -1) {
       const p = masterState.players[existingSeat];
@@ -1958,7 +2267,6 @@ function handleClientHello(conn, msg) {
       p.name = cleanName || p.name;
       net.clientConns.set(conn.peer, { conn, seatIdx: existingSeat, sessionToken: sTok, name: p.name });
 
-      // Keep lobbySeat name aligned too
       const ls = net.lobbySeats.find(s => s.sessionToken === sTok);
       if (ls) ls.name = p.name;
 
@@ -2024,7 +2332,7 @@ function handleClientDisconnect(peerId) {
   if (!meta) return;
   net.clientConns.delete(peerId);
 
-  if (net.inOnlineLobby || !masterState || !masterState.isOnlineMatch) {
+  if (net.inOnlineLobby || !masterState || masterState.isIdle || !masterState.isOnlineMatch) {
     net.lobbySeats = net.lobbySeats.filter(s => s.peerId !== peerId);
     showToast(`${meta.name} left the lobby.`);
     broadcastLobbyState();
@@ -2042,7 +2350,7 @@ function handleClientDisconnect(peerId) {
 }
 
 function scheduleDisconnectBotCheck() {
-  if (net.mode !== 'host' || net.inOnlineLobby || !masterState || masterState.gameOver) return;
+  if (net.mode !== 'host' || net.inOnlineLobby || !masterState || masterState.isIdle || masterState.gameOver) return;
   const active = masterState.players[masterState.currentPlayerIdx];
   if (!active || active.isPermanentBot || active.connected) return;
 
@@ -2053,7 +2361,7 @@ function scheduleDisconnectBotCheck() {
 
   if (net.disconnectGraceTimer) clearTimeout(net.disconnectGraceTimer);
   net.disconnectGraceTimer = setTimeout(() => {
-    if (!masterState || masterState.gameOver || net.inOnlineLobby) return;
+    if (!masterState || masterState.isIdle || masterState.gameOver || net.inOnlineLobby) return;
     const curr = masterState.players[masterState.currentPlayerIdx];
     if (curr && !curr.connected && !curr.isPermanentBot) {
       curr.tempBotControl = true;
@@ -2067,7 +2375,7 @@ function scheduleDisconnectBotCheck() {
 }
 
 function forceImmediateBotTakeover(seatIdx) {
-  if (net.mode !== 'host' || net.inOnlineLobby || !masterState) return;
+  if (net.mode !== 'host' || net.inOnlineLobby || !masterState || masterState.isIdle) return;
   const p = masterState.players[seatIdx];
   if (!p || p.connected) return;
   if (net.disconnectGraceTimer) clearTimeout(net.disconnectGraceTimer);
@@ -2134,7 +2442,7 @@ function removeLobbySeat(idx) {
   broadcastLobbyState();
 }
 
-/* ---- CLIENT JOIN ROOM ---- */
+/* ---- CLIENT JOIN ROOM WITH TIMEOUT & NAT DIAGNOSTICS ---- */
 function joinOnlineRoom(rawCode) {
   const code = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (code.length !== 5) {
@@ -2151,18 +2459,53 @@ function joinOnlineRoom(rawCode) {
   updateTopNetUI();
 
   const statusEl = document.getElementById('clientLobbyStatus');
-  statusEl.textContent = `Connecting to room ${code} as "${getPlayerDisplayName()}"...`;
+  statusEl.textContent = `Contacting signaling server for room ${code}...`;
   document.getElementById('connectJoinBtn').disabled = true;
   document.getElementById('leaveJoinBtn').style.display = 'inline-block';
 
-  const peer = new Peer();
+  const peer = new Peer(buildPeerJsOptions());
   net.peer = peer;
 
+  // 12-Second Watchdog so "Connecting..." NEVER hangs forever when blocked by Symmetric NAT / Firewall
+  net.joinWatchdogTimer = setTimeout(() => {
+    if (net.mode === 'client' && (!net.hostConn || !net.hostConn.open)) {
+      const relayHint = hasTurnRelayConfigured()
+        ? 'Check that the Host tab is still open and neither player has a strict VPN active.'
+        : 'Direct P2P was blocked by a router firewall, VPN, or mobile hotspot. Disable VPNs or add a free TURN Relay below!';
+      statusEl.innerHTML = `<span style="color:var(--danger);">⚠️ Connection timed out reaching Room ${code}.</span><br/><span style="color:var(--muted); font-size:0.78rem;">${relayHint}</span>`;
+      document.getElementById('connectJoinBtn').disabled = false;
+      document.getElementById('networkRelayDrawer').open = true;
+      showToast('P2P connection timed out — check VPN/hotspot or TURN Relay settings.');
+    }
+  }, 12500);
+
   peer.on('open', () => {
-    const conn = peer.connect(PEER_PREFIX + code, { reliable: true });
+    statusEl.textContent = `Signaling ready — punching through NAT to Room ${code} as "${getPlayerDisplayName()}"...`;
+    const conn = peer.connect(PEER_PREFIX + code, {
+      reliable: true,
+      serialization: 'json'
+    });
     net.hostConn = conn;
 
+    // Monitor underlying WebRTC ICE state for immediate feedback
+    setTimeout(() => {
+      if (conn.peerConnection) {
+        conn.peerConnection.addEventListener('iceconnectionstatechange', () => {
+          const st = conn.peerConnection.iceConnectionState;
+          if (st === 'checking') {
+            statusEl.textContent = `Negotiating peer route with Host (${code})...`;
+          } else if (st === 'failed') {
+            if (net.joinWatchdogTimer) clearTimeout(net.joinWatchdogTimer);
+            statusEl.innerHTML = `<span style="color:var(--danger);">⚠️ NAT/Firewall blocked direct P2P connection.</span><br/><span style="color:var(--muted); font-size:0.78rem;">Turn off VPNs / cellular hotspots, or configure a free TURN Relay in the drawer below on both computers.</span>`;
+            document.getElementById('connectJoinBtn').disabled = false;
+            document.getElementById('networkRelayDrawer').open = true;
+          }
+        });
+      }
+    }, 50);
+
     conn.on('open', () => {
+      if (net.joinWatchdogTimer) clearTimeout(net.joinWatchdogTimer);
       statusEl.textContent = `Connected! Handshaking with Host in room ${code}...`;
       updateTopNetUI();
       conn.send({
@@ -2175,6 +2518,7 @@ function joinOnlineRoom(rawCode) {
     conn.on('data', msg => handleClientIncomingData(msg));
 
     conn.on('close', () => {
+      if (net.joinWatchdogTimer) clearTimeout(net.joinWatchdogTimer);
       updateTopNetUI();
       if (net.mode === 'client') {
         statusEl.textContent = 'Connection to Host closed.';
@@ -2184,13 +2528,15 @@ function joinOnlineRoom(rawCode) {
     });
 
     conn.on('error', () => {
+      if (net.joinWatchdogTimer) clearTimeout(net.joinWatchdogTimer);
       statusEl.textContent = 'Connection error while contacting Host.';
       document.getElementById('connectJoinBtn').disabled = false;
     });
   });
 
   peer.on('error', err => {
-    statusEl.textContent = `Could not reach room ${code} (${err.type === 'peer-unavailable' ? 'Room not open or Host closed tab' : err.type}).`;
+    if (net.joinWatchdogTimer) clearTimeout(net.joinWatchdogTimer);
+    statusEl.textContent = `Could not reach room ${code} (${err.type === 'peer-unavailable' ? 'Room code not found or Host closed their tab' : err.type}).`;
     document.getElementById('connectJoinBtn').disabled = false;
     updateTopNetUI();
   });
@@ -2242,11 +2588,21 @@ function handleClientIncomingData(msg) {
 
   if (msg.type === 'STATE_SYNC') {
     net.myClientSeatIdx = msg.yourSeatIdx;
+    const incomingAnim = msg.view?.lastAnim;
+    const isFreshDeal = incomingAnim && incomingAnim.type === 'DEAL_TABLE' && incomingAnim.seq > lastAnimatedSeq;
     viewState = msg.view;
     closeModal('menuModal');
-    renderAll();
-    playActionAnimation(viewState.lastAnim);
-    syncClientTurnModals();
+
+    if (isFreshDeal) {
+      lastAnimatedSeq = incomingAnim.seq;
+      runDealTableCeremony(() => {
+        syncClientTurnModals();
+      });
+    } else {
+      renderAll();
+      playActionAnimation(incomingAnim);
+      syncClientTurnModals();
+    }
 
     if (viewState.gameOver && !document.getElementById('gameOverModal').classList.contains('open')) {
       showGameOverModal();
@@ -2255,7 +2611,7 @@ function handleClientIncomingData(msg) {
 }
 
 /* =========================================================================
-   4. MASTER STATE (HOST/LOCAL) & SANITIZED VIEW STATE (ALL SCREENS)
+   4. IDLE PRE-GAME STATE, MASTER STATE & SANITIZED VIEW STATE
    ========================================================================= */
 let localConfig = {
   botCount: 2,
@@ -2335,9 +2691,66 @@ function getEligibleNobles(noblesList, player) {
   );
 }
 
+function initIdleTable() {
+  if (botTimer) clearTimeout(botTimer);
+  clearDealTimers();
+  isDealingAnimationActive = false;
+  stagedGems = [];
+
+  const myName = getPlayerDisplayName();
+  masterState = {
+    isIdle: true,
+    isOnlineMatch: false,
+    players: [
+      {
+        id: 0,
+        name: myName,
+        persona: 'Guild Master',
+        style: 'human',
+        isPermanentBot: false,
+        tempBotControl: false,
+        sessionToken: MY_SESSION_TOKEN,
+        connected: true,
+        tokens: emptyGems(true),
+        cards: [],
+        reserved: [],
+        nobles: []
+      }
+    ],
+    bank: { white: 7, blue: 7, green: 7, red: 7, black: 7, gold: 5 },
+    decks: {
+      1: ALL_CARDS.filter(c => c.tier === 1),
+      2: ALL_CARDS.filter(c => c.tier === 2),
+      3: ALL_CARDS.filter(c => c.tier === 3)
+    },
+    market: {
+      1: [null, null, null, null],
+      2: [null, null, null, null],
+      3: [null, null, null, null]
+    },
+    nobles: [],
+    firstPlayerIdx: -1,
+    currentPlayerIdx: 0,
+    round: 0,
+    finalRoundTriggered: false,
+    gameOver: false,
+    botDifficulty: 'standard',
+    hoverAllowed: false,
+    difficultyLabel: 'Table Undealt',
+    awaitingActionType: null,
+    pendingNobles: [],
+    logs: ['Welcome to Splendor! Choose Local vs. Bots or Online Room to shuffle and deal the board.'],
+    lastAnim: null
+  };
+
+  viewState = buildSanitizedViewForSeat(0);
+  renderAll();
+}
+
 function buildSanitizedViewForSeat(viewerSeatIdx) {
   const ms = masterState;
   return {
+    isIdle: Boolean(ms.isIdle),
     inOnlineRoom: ms.isOnlineMatch,
     roomCode: net.roomCode,
     difficultyLabel: ms.difficultyLabel,
@@ -2397,14 +2810,9 @@ function buildSanitizedViewForSeat(viewerSeatIdx) {
 
 function broadcastStateFromHost() {
   if (!masterState) return;
+  const incomingAnim = masterState.lastAnim;
+  const isFreshDeal = incomingAnim && incomingAnim.type === 'DEAL_TABLE' && incomingAnim.seq > lastAnimatedSeq;
   viewState = buildSanitizedViewForSeat(0);
-  renderAll();
-  playActionAnimation(viewState.lastAnim);
-  syncClientTurnModals();
-
-  if (viewState.gameOver && !document.getElementById('gameOverModal').classList.contains('open')) {
-    showGameOverModal();
-  }
 
   if (net.mode === 'host' && !net.inOnlineLobby && masterState.isOnlineMatch) {
     net.clientConns.forEach(meta => {
@@ -2418,6 +2826,22 @@ function broadcastStateFromHost() {
         });
       }
     });
+  }
+
+  if (isFreshDeal) {
+    lastAnimatedSeq = incomingAnim.seq;
+    runDealTableCeremony(() => {
+      syncClientTurnModals();
+      maybeTriggerBotTurn();
+    });
+  } else {
+    renderAll();
+    playActionAnimation(incomingAnim);
+    syncClientTurnModals();
+  }
+
+  if (viewState.gameOver && !document.getElementById('gameOverModal').classList.contains('open')) {
+    showGameOverModal();
   }
 }
 
@@ -2525,6 +2949,7 @@ function initMasterMatch(seatDefs, botDifficulty, hoverAllowed, difficultyLabel,
   const firstPlayerIdx = Math.floor(Math.random() * totalPlayers);
 
   masterState = {
+    isIdle: false,
     isOnlineMatch: Boolean(isOnlineMatch),
     players,
     bank,
@@ -2542,18 +2967,18 @@ function initMasterMatch(seatDefs, botDifficulty, hoverAllowed, difficultyLabel,
     awaitingActionType: null,
     pendingNobles: [],
     logs: [],
-    lastAnim: null
+    lastAnim: { seq: ++animSeqCounter, type: 'DEAL_TABLE' }
   };
 
-  addMasterLog(`New ${totalPlayers}-player table dealt (${gemPerColor} gems/color, ${nobles.length} Nobles). ${players[firstPlayerIdx].name} holds the First Player Crown.`);
+  addMasterLog(`Shuffled & dealt ${totalPlayers}-player table (${gemPerColor} gems/color, ${nobles.length} Nobles). ${players[firstPlayerIdx].name} leads with the First Player Crown.`);
   broadcastStateFromHost();
-  maybeTriggerBotTurn();
 }
 
 /* =========================================================================
    5. AUTHORITATIVE MOVE VALIDATION & EXECUTION (HOST / LOCAL)
    ========================================================================= */
 function dispatchPlayerAction(action) {
+  if (isDealingAnimationActive) return;
   if (net.mode === 'client') {
     if (net.hostConn && net.hostConn.open) {
       net.hostConn.send({ type: 'ACTION', action });
@@ -2579,7 +3004,7 @@ function isBankGemSelectionValid(bankObj, sel) {
 }
 
 function handleAuthoritativePlayerAction(seatIdx, action) {
-  if (!masterState || masterState.gameOver || !action) return;
+  if (!masterState || masterState.isIdle || masterState.gameOver || !action) return;
   if (masterState.currentPlayerIdx !== seatIdx) return;
 
   const player = masterState.players[seatIdx];
@@ -2812,7 +3237,8 @@ function finishAuthoritativeTurn(player) {
    6. BOT AI ENGINE (RUNS ON HOST / LOCAL)
    ========================================================================= */
 function maybeTriggerBotTurn() {
-  if (net.mode === 'client' || net.inOnlineLobby || !masterState || masterState.gameOver || masterState.awaitingActionType) return;
+  if (isDealingAnimationActive) return;
+  if (net.mode === 'client' || net.inOnlineLobby || !masterState || masterState.isIdle || masterState.gameOver || masterState.awaitingActionType) return;
   const active = masterState.players[masterState.currentPlayerIdx];
   if (!isBotControlled(active)) return;
 
@@ -2883,7 +3309,7 @@ function scoreCardForBot(bot, card, isFromReserve = false) {
 }
 
 function runBotTurn(bot) {
-  if (!masterState || masterState.gameOver || net.inOnlineLobby) return;
+  if (!masterState || masterState.isIdle || masterState.gameOver || net.inOnlineLobby || isDealingAnimationActive) return;
   const seatIdx = bot.id;
   const diff = masterState.botDifficulty || 'standard';
 
@@ -3052,12 +3478,13 @@ function botDiscardExcess(bot) {
 function roman(n) { return n === 1 ? 'I' : (n === 2 ? 'II' : 'III'); }
 
 function isLocalTurnInteractive() {
-  if (!viewState || viewState.gameOver || viewState.awaitingActionType) return false;
+  if (!viewState || viewState.isIdle || viewState.gameOver || viewState.awaitingActionType) return false;
+  if (isDealingAnimationActive) return false;
   if (net.mode === 'host' && net.inOnlineLobby) return false;
   return viewState.currentPlayerIdx === getLocalSeatIdx();
 }
 
-function renderCardHTML(card, viewerPlayer, extraAttrs = '') {
+function renderCardHTML(card, viewerPlayer, extraAttrs = '', extraClass = '') {
   const ev = evaluatePurchase(viewerPlayer, card);
   let affordClass = '';
   if (isLocalTurnInteractive() && ev.canAfford) {
@@ -3070,7 +3497,7 @@ function renderCardHTML(card, viewerPlayer, extraAttrs = '') {
     .join('');
 
   return `
-    <div class="dev-card theme-${card.bonus} ${affordClass}" ${extraAttrs}>
+    <div class="dev-card theme-${card.bonus} ${affordClass} ${extraClass}" ${extraAttrs}>
       <div class="card-header">
         <div class="card-vp">${card.vp > 0 ? card.vp : ''}</div>
         <div class="card-gem-icon">${gemSVG(card.bonus, 22)}</div>
@@ -3094,76 +3521,92 @@ function renderAll() {
   const myBonuses = getBonuses(me);
 
   updateTopNetUI();
-  document.getElementById('roundBadge').textContent = `Round ${viewState.round}`;
+  document.getElementById('roundBadge').textContent = viewState.isIdle ? 'Awaiting Deal' : `Round ${viewState.round}`;
   document.getElementById('modeBadge').textContent = viewState.difficultyLabel;
   document.getElementById('finalRoundBadge').style.display = viewState.finalRoundTriggered ? 'inline-block' : 'none';
   document.getElementById('hoverRuleLabel').textContent = viewState.hoverAllowed ? 'Hover Reserve: On' : 'Hover Reserve: Off';
 
-  const activePlayer = viewState.players[viewState.currentPlayerIdx];
-  document.getElementById('turnStatusLabel').textContent = viewState.gameOver
-    ? 'Match Complete'
-    : (viewState.currentPlayerIdx === mySeat ? '🟢 Your Turn' : `⏳ ${activePlayer.name}'s Turn`);
-
-  const opponentIndices = [];
-  for (let offset = 1; offset < viewState.players.length; offset++) {
-    opponentIndices.push((mySeat + offset) % viewState.players.length);
+  const activePlayer = viewState.players[viewState.currentPlayerIdx] || me;
+  if (viewState.isIdle) {
+    document.getElementById('turnStatusLabel').textContent = 'Awaiting Deal';
+  } else if (isDealingAnimationActive) {
+    document.getElementById('turnStatusLabel').textContent = '🃏 Shuffling & Dealing...';
+  } else if (viewState.gameOver) {
+    document.getElementById('turnStatusLabel').textContent = 'Match Complete';
+  } else {
+    document.getElementById('turnStatusLabel').textContent =
+      viewState.currentPlayerIdx === mySeat ? '🟢 Your Turn' : `⏳ ${activePlayer.name}'s Turn`;
   }
 
-  document.getElementById('opponentsContainer').innerHTML = opponentIndices.map(pIdx => {
-    const opp = viewState.players[pIdx];
-    const bonuses = getBonuses(opp);
-    const vp = getPlayerVP(opp);
-    const isTurn = !viewState.gameOver && viewState.currentPlayerIdx === pIdx;
-    const crown = viewState.firstPlayerIdx === pIdx ? '👑 ' : '';
-
-    let dotCls = 'online';
-    let subTag = opp.persona;
-    if (opp.isPermanentBot) { dotCls = 'bot'; }
-    else if (!opp.connected) {
-      dotCls = 'offline';
-      subTag = opp.tempBotControl ? 'Disconnected (AI Steward)' : 'Disconnected (Grace...)';
+  // Rival Merchants (Zero-scroll, prioritized top-left)
+  if (viewState.isIdle || viewState.players.length <= 1) {
+    document.getElementById('opponentsContainer').innerHTML = `
+      <div style="padding:14px 10px; text-align:center; color:var(--muted); font-size:0.78rem; border:1px dashed rgba(212,175,95,0.22); border-radius:8px;">
+        No rivals seated yet.<br/>Click <strong>New Game / Online</strong> above to choose opponents and deal the cards.
+      </div>
+    `;
+  } else {
+    const opponentIndices = [];
+    for (let offset = 1; offset < viewState.players.length; offset++) {
+      opponentIndices.push((mySeat + offset) % viewState.players.length);
     }
 
-    const statsCols = ALL_TOKENS.map(c => {
-      const bonusVal = c === 'gold' ? '★' : (bonuses[c] > 0 ? `+${bonuses[c]}` : '0');
+    document.getElementById('opponentsContainer').innerHTML = opponentIndices.map(pIdx => {
+      const opp = viewState.players[pIdx];
+      const bonuses = getBonuses(opp);
+      const vp = getPlayerVP(opp);
+      const isTurn = !viewState.gameOver && !isDealingAnimationActive && viewState.currentPlayerIdx === pIdx;
+      const crown = viewState.firstPlayerIdx === pIdx ? '👑 ' : '';
+
+      let dotCls = 'online';
+      let subTag = opp.persona;
+      if (opp.isPermanentBot) { dotCls = 'bot'; }
+      else if (!opp.connected) {
+        dotCls = 'offline';
+        subTag = opp.tempBotControl ? 'Disconnected (AI Steward)' : 'Disconnected (Grace...)';
+      }
+
+      const statsCols = ALL_TOKENS.map(c => {
+        const bonusVal = c === 'gold' ? '★' : (bonuses[c] > 0 ? `+${bonuses[c]}` : '0');
+        return `
+          <div class="mini-stat opp-col-${c}">
+            <span class="bonus-box gem-bg-${c}" style="${c !== 'gold' && bonuses[c] === 0 ? 'opacity:0.42;' : ''}">${bonusVal}</span>
+            <div class="held-chip-slot">${renderHeldGemCircle(c, opp.tokens[c], false)}</div>
+          </div>
+        `;
+      }).join('');
+
+      const resBadges = opp.reserved.map((entry, rIdx) => {
+        const canInspect = viewState.hoverAllowed && entry.wasPublic && !entry.hidden;
+        const cls = `res-mini-card tier-${entry.tier} ${canInspect ? 'inspectable' : ''}`;
+        const dataAttr = canInspect
+          ? `data-seat="${pIdx}" data-ridx="${rIdx}"`
+          : `title="Level ${roman(entry.tier)} Reserved Card (Hidden)"`;
+        return `<div class="${cls}" ${dataAttr}>${roman(entry.tier)}</div>`;
+      }).join('');
+
+      const hostTakeoverBtn = (net.mode === 'host' && !net.inOnlineLobby && !opp.isPermanentBot && !opp.connected && !opp.tempBotControl)
+        ? `<button class="btn-ornate" style="padding:1px 6px; font-size:0.63rem;" onclick="forceImmediateBotTakeover(${pIdx})">Bot Takeover</button>`
+        : '';
+
       return `
-        <div class="mini-stat opp-col-${c}">
-          <span class="bonus-box gem-bg-${c}" style="${c !== 'gold' && bonuses[c] === 0 ? 'opacity:0.42;' : ''}">${bonusVal}</span>
-          <div class="held-chip-slot">${renderHeldGemCircle(c, opp.tokens[c], false)}</div>
+        <div class="player-card ${isTurn ? 'active-turn' : ''}" id="oppCard-${pIdx}">
+          <div class="player-header">
+            <div>
+              <div class="player-name"><span class="conn-dot ${dotCls}"></span>${crown}${escapeHTML(opp.name)} ${hostTakeoverBtn}</div>
+              <div class="persona-tag">${escapeHTML(subTag)}</div>
+            </div>
+            <div class="vp-badge">${vp} <span>VP</span></div>
+          </div>
+          <div class="mini-stats-grid">${statsCols}</div>
+          <div class="player-footer-row">
+            <span>Cards: ${opp.cards.length} • Gems: ${getTotalTokens(opp)}/10${opp.nobles.length ? ` • 👑×${opp.nobles.length}` : ''}</span>
+            <div class="bot-reserves">${resBadges || '<span style="font-size:0.63rem;">0 Res</span>'}</div>
+          </div>
         </div>
       `;
     }).join('');
-
-    const resBadges = opp.reserved.map((entry, rIdx) => {
-      const canInspect = viewState.hoverAllowed && entry.wasPublic && !entry.hidden;
-      const cls = `res-mini-card tier-${entry.tier} ${canInspect ? 'inspectable' : ''}`;
-      const dataAttr = canInspect
-        ? `data-seat="${pIdx}" data-ridx="${rIdx}"`
-        : `title="Level ${roman(entry.tier)} Reserved Card (Hidden)"`;
-      return `<div class="${cls}" ${dataAttr}>${roman(entry.tier)}</div>`;
-    }).join('');
-
-    const hostTakeoverBtn = (net.mode === 'host' && !net.inOnlineLobby && !opp.isPermanentBot && !opp.connected && !opp.tempBotControl)
-      ? `<button class="btn-ornate" style="padding:1px 6px; font-size:0.65rem;" onclick="forceImmediateBotTakeover(${pIdx})">Bot Takeover</button>`
-      : '';
-
-    return `
-      <div class="player-card ${isTurn ? 'active-turn' : ''}" id="oppCard-${pIdx}">
-        <div class="player-header">
-          <div>
-            <div class="player-name"><span class="conn-dot ${dotCls}"></span>${crown}${escapeHTML(opp.name)} ${hostTakeoverBtn}</div>
-            <div class="persona-tag">${escapeHTML(subTag)}</div>
-          </div>
-          <div class="vp-badge">${vp} <span>VP</span></div>
-        </div>
-        <div class="mini-stats-grid">${statsCols}</div>
-        <div class="player-footer-row">
-          <span>Cards: ${opp.cards.length} • Gems: ${getTotalTokens(opp)}/10${opp.nobles.length ? ` • 👑×${opp.nobles.length}` : ''}</span>
-          <div class="bot-reserves">${resBadges || '<span style="font-size:0.65rem;">0 Res</span>'}</div>
-        </div>
-      </div>
-    `;
-  }).join('');
+  }
 
   document.querySelectorAll('.res-mini-card.inspectable').forEach(el => {
     el.addEventListener('mouseenter', e => {
@@ -3182,41 +3625,63 @@ function renderAll() {
     });
   });
 
-  document.getElementById('nobleCountLabel').textContent = `${viewState.nobles.length} Available`;
-  document.getElementById('noblesContainer').innerHTML = viewState.nobles.map(noble => {
-    let missingTotal = 0;
-    const reqPips = Object.entries(noble.req).map(([col, cnt]) => {
-      const met = myBonuses[col] >= cnt;
-      missingTotal += Math.max(0, cnt - myBonuses[col]);
-      return `<div class="noble-req-pip gem-bg-${col} ${met ? 'met' : ''}">${cnt}</div>`;
-    }).join('');
+  // Nobles Row
+  if (viewState.isIdle) {
+    document.getElementById('nobleCountLabel').textContent = '10 in Box (Undealt)';
+    document.getElementById('noblesContainer').innerHTML = [1, 2, 3, 4].map(() =>
+      `<div class="noble-placeholder">Noble Tile</div>`
+    ).join('');
+  } else {
+    document.getElementById('nobleCountLabel').textContent = `${viewState.nobles.length} Available`;
+    document.getElementById('noblesContainer').innerHTML = viewState.nobles.map(noble => {
+      let missingTotal = 0;
+      const reqPips = Object.entries(noble.req).map(([col, cnt]) => {
+        const met = myBonuses[col] >= cnt;
+        missingTotal += Math.max(0, cnt - myBonuses[col]);
+        return `<div class="noble-req-pip gem-bg-${col} ${met ? 'met' : ''}">${cnt}</div>`;
+      }).join('');
+      const hideDuringDeal = isDealingAnimationActive && !revealedNobles.has(noble.id);
 
-    return `
-      <div class="noble-tile ${missingTotal <= 2 ? 'close-claim' : ''}">
-        <div class="noble-top">
-          <div class="noble-vp">${noble.vp}</div>
-          <div class="noble-name" title="${escapeHTML(noble.name)}">${noble.crest} ${escapeHTML(noble.name)}</div>
+      return `
+        <div class="noble-tile ${missingTotal <= 2 ? 'close-claim' : ''} ${hideDuringDeal ? 'concealed-deal' : ''}" id="nobleTile-${noble.id}">
+          <div class="noble-top">
+            <div class="noble-vp">${noble.vp}</div>
+            <div class="noble-name" title="${escapeHTML(noble.name)}">${noble.crest} ${escapeHTML(noble.name)}</div>
+          </div>
+          <div class="noble-reqs">${reqPips}</div>
         </div>
-        <div class="noble-reqs">${reqPips}</div>
-      </div>
-    `;
-  }).join('') || '<div style="font-size:0.78rem; color:var(--muted); padding:10px;">All Nobles have joined courts.</div>';
+      `;
+    }).join('') || '<div style="font-size:0.78rem; color:var(--muted); padding:10px;">All Nobles have joined courts.</div>';
+  }
 
+  // 3x4 Market Rows
   document.getElementById('marketContainer').innerHTML = [3, 2, 1].map(tier => {
-    const deckCnt = viewState.deckCounts[tier];
+    let unrevealedInRow = 0;
+    if (isDealingAnimationActive) {
+      for (let s = 0; s < 4; s++) {
+        if (viewState.market[tier][s] && !revealedMarketSlots.has(`${tier}-${s}`)) unrevealedInRow++;
+      }
+    }
+    const deckCnt = viewState.deckCounts[tier] + unrevealedInRow;
     const dots = Array(tier).fill('<span class="deck-dot"></span>').join('');
     const deckHTML = `
-      <div class="deck-card tier-${tier} ${deckCnt === 0 ? 'empty' : ''}" id="deckPile-${tier}" onclick="onDeckClick(${tier})">
+      <div class="deck-card tier-${tier} ${deckCnt === 0 || viewState.isIdle ? 'empty' : ''}" id="deckPile-${tier}" onclick="onDeckClick(${tier})">
         <div class="deck-tier-title">Level ${roman(tier)}</div>
         <div class="deck-dots">${dots}</div>
-        <div class="deck-count">${deckCnt} left</div>
+        <div class="deck-count">${deckCnt} cards</div>
       </div>
     `;
 
     const slotsHTML = [0, 1, 2, 3].map(slotIdx => {
       const card = viewState.market[tier][slotIdx];
       if (!card) return `<div class="empty-slot" id="marketSlot-${tier}-${slotIdx}"></div>`;
-      return renderCardHTML(card, me, `id="marketSlot-${tier}-${slotIdx}" onclick="onMarketCardClick(${tier}, ${slotIdx})"`);
+      const hideDuringDeal = isDealingAnimationActive && !revealedMarketSlots.has(`${tier}-${slotIdx}`);
+      return renderCardHTML(
+        card,
+        me,
+        `id="marketSlot-${tier}-${slotIdx}" onclick="onMarketCardClick(${tier}, ${slotIdx})"`,
+        hideDuringDeal ? 'concealed-deal' : ''
+      );
     }).join('');
 
     return `<div class="market-row">${deckHTML}${slotsHTML}</div>`;
@@ -3249,8 +3714,12 @@ function renderAll() {
   document.getElementById('confirmGemsBtn').disabled = !validGems || !isLocalTurnInteractive();
 
   const stText = document.getElementById('stagingStatusText');
-  if (net.mode === 'host' && net.inOnlineLobby) {
-    stText.textContent = `Room ${net.roomCode} Lobby is open — click Menu / Online above to view seats & start.`;
+  if (viewState.isIdle) {
+    stText.textContent = 'Table awaits! Click "New Game / Online" to shuffle & deal.';
+  } else if (isDealingAnimationActive) {
+    stText.textContent = 'Shuffling decks and dealing development cards & Nobles...';
+  } else if (net.mode === 'host' && net.inOnlineLobby) {
+    stText.textContent = `Room ${net.roomCode} Lobby is open — click New Game / Online above to start.`;
   } else if (!isLocalTurnInteractive()) {
     stText.textContent = viewState.gameOver
       ? 'Match finished.'
@@ -3265,7 +3734,7 @@ function renderAll() {
   }
 
   const humanPanel = document.getElementById('humanPanel');
-  humanPanel.style.borderColor = (!viewState.gameOver && viewState.currentPlayerIdx === mySeat)
+  humanPanel.style.borderColor = (!viewState.isIdle && !viewState.gameOver && !isDealingAnimationActive && viewState.currentPlayerIdx === mySeat)
     ? 'var(--gold-bright)'
     : 'var(--panel-border)';
 
@@ -3452,7 +3921,7 @@ function populateCardActionModal() {
 
 let tempDiscardReturn = null;
 function syncClientTurnModals() {
-  if (!viewState) return;
+  if (!viewState || viewState.isIdle || isDealingAnimationActive) return;
   const isMyTurn = viewState.currentPlayerIdx === getLocalSeatIdx();
 
   if (isMyTurn && viewState.awaitingActionType === 'DISCARD') {
@@ -3584,7 +4053,7 @@ function showGameOverModal() {
 }
 
 /* =========================================================================
-   9. EVENT BINDINGS, LIVE NAME SYNC & URL `?room=XXXXX` FLOW
+   9. EVENT BINDINGS, TURN RELAY DRAWER, LIVE NAME SYNC & `?room=XXXXX`
    ========================================================================= */
 function buildInviteLink(code) {
   const url = new URL(window.location.href);
@@ -3664,10 +4133,39 @@ function switchMenuTab(tab) {
   document.getElementById('tabLocalSection').style.display = tab === 'local' ? 'block' : 'none';
   document.getElementById('tabHostSection').style.display  = tab === 'host'  ? 'block' : 'none';
   document.getElementById('tabJoinSection').style.display  = tab === 'join'  ? 'block' : 'none';
+  // Show TURN / Firewall drawer on Host & Join online tabs
+  document.getElementById('networkRelayDrawer').style.display = (tab === 'host' || tab === 'join') ? 'block' : 'none';
 }
 
 document.querySelectorAll('#modeTabGroup .seg-btn').forEach(btn => {
   btn.addEventListener('click', () => switchMenuTab(btn.dataset.tab));
+});
+
+// TURN Relay Config Save/Clear
+document.getElementById('saveTurnBtn').addEventListener('click', () => {
+  const raw = document.getElementById('customTurnInput').value.trim();
+  const status = document.getElementById('turnSavedStatus');
+  if (!raw) {
+    localStorage.removeItem('splendor_custom_turn_json');
+    status.textContent = 'Cleared custom TURN config.';
+    return;
+  }
+  try {
+    const parsed = JSON.parse(raw);
+    const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.iceServers) ? parsed.iceServers : null);
+    if (!arr) throw new Error('Must be an array of iceServers objects');
+    localStorage.setItem('splendor_custom_turn_json', JSON.stringify(arr));
+    status.textContent = `✓ Saved ${arr.length} relay server(s). Re-open or re-join room to apply.`;
+    showToast('TURN Relay config saved!');
+  } catch (e) {
+    status.innerHTML = `<span style="color:var(--danger);">Invalid JSON: ${escapeHTML(e.message)}</span>`;
+  }
+});
+
+document.getElementById('clearTurnBtn').addEventListener('click', () => {
+  localStorage.removeItem('splendor_custom_turn_json');
+  document.getElementById('customTurnInput').value = '';
+  document.getElementById('turnSavedStatus').textContent = 'Reset to default STUN servers.';
 });
 
 document.querySelectorAll('#botCountGroup .seg-btn').forEach(btn => {
@@ -3697,7 +4195,6 @@ document.getElementById('startLocalBtn').addEventListener('click', () => {
   localConfig.difficulty = document.querySelector('#diffGroup .seg-btn.active').dataset.diff;
   localConfig.hoverReveal = document.querySelector('#localHoverGroup .seg-btn.active').dataset.hover === 'on';
   closeModal('menuModal');
-  Sound.card();
   startLocalMatch();
 });
 
@@ -3744,7 +4241,6 @@ document.getElementById('closeRoomBtn').addEventListener('click', () => {
 });
 
 document.getElementById('hostStartMatchBtn').addEventListener('click', () => {
-  Sound.card();
   startHostedOnlineMatch();
 });
 
@@ -3769,14 +4265,15 @@ document.getElementById('playerNameInput').addEventListener('input', () => {
 
   if (net.mode === 'local' && masterState && masterState.players[0]) {
     masterState.players[0].name = newName;
-    broadcastStateFromHost();
+    viewState = buildSanitizedViewForSeat(0);
+    renderAll();
   } else if (net.mode === 'host') {
     if (net.lobbySeats[0]) {
       net.lobbySeats[0].name = newName;
       renderHostLobbySeats();
       broadcastLobbyState();
     }
-    if (!net.inOnlineLobby && masterState && masterState.players[0]) {
+    if (!net.inOnlineLobby && masterState && !masterState.isIdle && masterState.players[0]) {
       masterState.players[0].name = newName;
       broadcastStateFromHost();
     }
@@ -3790,7 +4287,6 @@ document.getElementById('playerNameInput').addEventListener('input', () => {
   }
 });
 
-// Press Enter in name or room code input to join immediately
 document.getElementById('playerNameInput').addEventListener('keydown', e => {
   const joinTabOpen = document.getElementById('tabJoinSection').style.display !== 'none';
   const notConnectedYet = net.mode !== 'client' || !net.hostConn || !net.hostConn.open;
@@ -3806,11 +4302,16 @@ document.getElementById('joinCodeInput').addEventListener('keydown', e => {
   }
 });
 
+/* Boot onto a clean, undealt table and open the Game Setup & Online Lobby modal */
 (function boot() {
   const savedName = localStorage.getItem('splendor_player_name');
   if (savedName) document.getElementById('playerNameInput').value = savedName;
 
-  startLocalMatch();
+  const savedTurn = localStorage.getItem('splendor_custom_turn_json');
+  if (savedTurn) document.getElementById('customTurnInput').value = savedTurn;
+
+  initIdleTable();
+  openModal('menuModal');
 
   const params = new URLSearchParams(window.location.search);
   const urlRoom = params.get('room');
@@ -3819,9 +4320,7 @@ document.getElementById('joinCodeInput').addEventListener('keydown', e => {
     if (clean.length === 5) {
       document.getElementById('joinCodeInput').value = clean;
       switchMenuTab('join');
-      openModal('menuModal');
 
-      // Only auto-connect without prompting if refreshing a room already joined in this tab
       const previouslyJoinedRoom = sessionStorage.getItem('splendor_last_joined_room');
       if (previouslyJoinedRoom === clean && savedName) {
         joinOnlineRoom(clean);
