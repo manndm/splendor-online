@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="mobile-web-app-capable" content="yes" />
 <title>Splendor — Renaissance Gem Merchants (Local &amp; Online P2P)</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
@@ -28,23 +31,48 @@
     --c-gold: #eab308;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
 
   html, body {
-    height: 100%;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
     font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
     background: radial-gradient(circle at 50% 35%, #263b30 0%, #16231c 55%, #0d120f 100%);
     color: var(--text);
   }
 
-  body {
+  /* Viewport wrapper respects iPhone notch / home-bar safe areas in landscape */
+  #viewportStage {
+    position: fixed;
+    inset: 0;
+    padding:
+      env(safe-area-inset-top, 0px)
+      env(safe-area-inset-right, 0px)
+      env(safe-area-inset-bottom, 0px)
+      env(safe-area-inset-left, 0px);
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
   }
 
-  @media (max-width: 1120px), (max-height: 680px) {
-    body { overflow-y: auto; height: auto; min-height: 100vh; }
+  /* Board shell fills desktop naturally, or locks to 1360x740 & scales via JS on smaller screens */
+  #boardScaleRoot {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform-origin: center center;
+    will-change: transform;
   }
 
   button, input, textarea {
@@ -54,6 +82,52 @@
 
   input, textarea { user-select: text; }
   button { cursor: pointer; border: none; }
+
+  /* Portrait Phone "Rotate Device" Overlay */
+  .rotate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: radial-gradient(circle at 50% 40%, rgba(30, 46, 37, 0.98), rgba(13, 18, 15, 0.99));
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 28px;
+    gap: 14px;
+  }
+
+  @media (orientation: portrait) and (max-width: 760px) {
+    .rotate-overlay:not(.dismissed) {
+      display: flex;
+    }
+  }
+
+  .rotate-phone-icon {
+    font-size: 3.2rem;
+    display: inline-block;
+    animation: tiltPhone 2.1s ease-in-out infinite;
+  }
+
+  @keyframes tiltPhone {
+    0%, 15%   { transform: rotate(0deg); }
+    55%, 80%  { transform: rotate(-90deg); }
+    100%      { transform: rotate(0deg); }
+  }
+
+  .rotate-title {
+    font-size: 1.3rem;
+    color: var(--gold-bright);
+    letter-spacing: 0.06em;
+  }
+
+  .rotate-sub {
+    font-size: 0.88rem;
+    color: var(--muted);
+    max-width: 320px;
+    line-height: 1.45;
+  }
 
   /* Top Bar */
   .topbar {
@@ -66,7 +140,7 @@
     border-bottom: 1px solid var(--panel-border);
     box-shadow: 0 3px 14px rgba(0,0,0,0.45);
     gap: 10px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     z-index: 20;
   }
 
@@ -74,7 +148,8 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    min-width: 0;
   }
 
   .brand-title {
@@ -85,6 +160,7 @@
     background: linear-gradient(180deg, #fff3c4 0%, #d9a94b 60%, #9f7122 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    white-space: nowrap;
   }
 
   .badge-pill {
@@ -95,6 +171,7 @@
     border: 1px solid rgba(228, 188, 94, 0.4);
     color: var(--gold-bright);
     letter-spacing: 0.04em;
+    white-space: nowrap;
   }
 
   .badge-pill.net-pill {
@@ -125,7 +202,7 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .btn-ornate {
@@ -137,6 +214,7 @@
     background: linear-gradient(180deg, #352920, #221913);
     border: 1px solid var(--panel-border);
     transition: all 0.15s ease;
+    white-space: nowrap;
   }
 
   .btn-ornate:hover:not(:disabled) {
@@ -167,7 +245,7 @@
   /* Toast Banner */
   .toast-container {
     position: fixed;
-    top: 52px;
+    top: 48px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 1200;
@@ -175,6 +253,7 @@
     flex-direction: column;
     gap: 6px;
     pointer-events: none;
+    max-width: 92vw;
   }
 
   .toast-msg {
@@ -186,6 +265,7 @@
     font-size: 0.82rem;
     box-shadow: 0 8px 22px rgba(0,0,0,0.65);
     animation: fadeSlide 0.22s ease;
+    text-align: center;
   }
 
   @keyframes fadeSlide {
@@ -193,24 +273,17 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Zero-Scroll 100vh Main Table Grid */
+  /* Zero-Scroll 3-Column Table Grid (Always 3 columns — auto-scaled on phones/tablets) */
   .table-layout {
     flex: 1 1 auto;
     min-height: 0;
     width: 100%;
-    max-width: 1520px;
+    max-width: 1540px;
     margin: 0 auto;
     padding: 7px 12px 9px;
     display: grid;
     grid-template-columns: 294px minmax(0, 1fr) 305px;
     gap: 10px;
-  }
-
-  @media (max-width: 1120px), (max-height: 680px) {
-    .table-layout {
-      grid-template-columns: 1fr;
-      height: auto;
-    }
   }
 
   .panel {
@@ -277,7 +350,7 @@
     line-height: 1.28;
   }
 
-  /* Compact Opponent Cards so all 3 rivals always fit simultaneously without scrollbars */
+  /* Compact Opponent Cards so all 3 rivals fit simultaneously without scrollbars */
   .player-card {
     background: linear-gradient(160deg, rgba(36,29,24,0.94), rgba(20,16,13,0.95));
     border: 1px solid rgba(212,175,95,0.24);
@@ -480,14 +553,14 @@
     display: flex;
     gap: 8px;
     justify-content: center;
-    flex-wrap: wrap;
-    min-height: 92px;
+    flex-wrap: nowrap;
+    min-height: 90px;
     align-items: center;
   }
 
   .noble-tile {
     width: 108px;
-    height: 92px;
+    height: 90px;
     border-radius: 9px;
     position: relative;
     overflow: hidden;
@@ -510,7 +583,7 @@
 
   .noble-placeholder {
     width: 108px;
-    height: 92px;
+    height: 90px;
     border-radius: 9px;
     border: 1px dashed rgba(212,175,95,0.25);
     background: rgba(0,0,0,0.18);
@@ -581,7 +654,7 @@
     flex: 1 1 auto;
     min-height: 0;
     display: grid;
-    grid-template-rows: repeat(3, minmax(106px, 1fr));
+    grid-template-rows: repeat(3, minmax(104px, 1fr));
     gap: 8px;
   }
 
@@ -593,15 +666,9 @@
     min-height: 0;
   }
 
-  @media (max-width: 680px) {
-    .market-rows { display: flex; flex-direction: column; }
-    .market-row { grid-template-columns: repeat(2, 1fr); }
-    .dev-card, .deck-card, .empty-slot { height: 132px !important; }
-  }
-
   .deck-card {
     height: 100%;
-    min-height: 106px;
+    min-height: 104px;
     border-radius: 9px;
     border: 2px solid rgba(235, 204, 130, 0.5);
     display: flex;
@@ -688,7 +755,7 @@
   /* Development Card */
   .dev-card {
     height: 100%;
-    min-height: 106px;
+    min-height: 104px;
     border-radius: 9px;
     position: relative;
     overflow: hidden;
@@ -774,7 +841,7 @@
 
   .empty-slot {
     height: 100%;
-    min-height: 106px;
+    min-height: 104px;
     border-radius: 9px;
     border: 1px dashed rgba(212,175,95,0.22);
     background: rgba(0,0,0,0.18);
@@ -829,13 +896,13 @@
     display: flex;
     justify-content: space-around;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 6px;
   }
 
   .poker-chip {
-    width: 54px;
-    height: 54px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
     position: relative;
     display: flex;
@@ -869,8 +936,8 @@
   .chip-gold  { background: repeating-conic-gradient(#eab308 0 18deg, #fef08a 18deg 30deg); cursor: default; }
 
   .chip-inner {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #2e2925, #14110f);
     border: 2px solid rgba(255,255,255,0.45);
@@ -918,15 +985,18 @@
     justify-content: space-between;
     background: rgba(0,0,0,0.32);
     border: 1px solid rgba(212,175,95,0.22);
-    padding: 6px 10px;
+    padding: 5px 10px;
     border-radius: 7px;
     gap: 8px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .staging-text {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* Right Column: Local Player Guild Tableau */
@@ -986,7 +1056,7 @@
   }
 
   .reserved-empty {
-    height: 126px;
+    height: 124px;
     border-radius: 8px;
     border: 1px dashed rgba(212,175,95,0.25);
     display: flex;
@@ -999,10 +1069,10 @@
   }
 
   .reserved-grid .dev-card {
-    height: 126px;
+    height: 124px;
   }
 
-  /* Modals & Main Menu Lobby */
+  /* Modals sit OUTSIDE #boardScaleRoot so mobile touch & keyboard entry stay crisp at 1:1 */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -1012,7 +1082,7 @@
     align-items: center;
     justify-content: center;
     z-index: 900;
-    padding: 14px;
+    padding: 12px;
   }
 
   .modal-backdrop.open { display: flex; }
@@ -1023,11 +1093,22 @@
     border-radius: 13px;
     max-width: 590px;
     width: 100%;
-    padding: 18px 20px;
+    padding: 16px 18px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.85);
     color: var(--text);
-    max-height: 92vh;
+    max-height: 92dvh;
     overflow-y: auto;
+  }
+
+  /* Compact modal spacing on short phone-landscape viewports */
+  @media (max-height: 480px) {
+    .modal-box {
+      padding: 10px 14px;
+      max-width: 540px;
+    }
+    .modal-title { font-size: 1.02rem !important; margin-bottom: 6px !important; padding-bottom: 4px !important; }
+    .form-row { margin-bottom: 8px !important; }
+    .card-action-preview .dev-card { width: 104px !important; height: 126px !important; }
   }
 
   .modal-title {
@@ -1059,7 +1140,7 @@
     background: rgba(0,0,0,0.45);
     border: 1px solid rgba(212,175,95,0.38);
     color: var(--text);
-    font-size: 0.92rem;
+    font-size: 16px; /* 16px prevents iOS Safari from auto-zooming on input focus */
   }
 
   .text-input:focus {
@@ -1146,7 +1227,7 @@
     display: flex;
     gap: 16px;
     align-items: center;
-    margin: 12px 0 14px;
+    margin: 10px 0 12px;
     flex-wrap: wrap;
   }
 
@@ -1164,7 +1245,7 @@
     display: flex;
     justify-content: flex-end;
     gap: 8px;
-    margin-top: 12px;
+    margin-top: 10px;
     flex-wrap: wrap;
   }
 
@@ -1173,7 +1254,7 @@
     gap: 10px;
     flex-wrap: wrap;
     justify-content: center;
-    margin: 14px 0;
+    margin: 12px 0;
   }
 
   .standings-table {
@@ -1241,7 +1322,7 @@
   .fx-noble {
     position: fixed;
     width: 108px;
-    height: 92px;
+    height: 90px;
     border-radius: 9px;
     border: 2px solid var(--gold-bright);
     background: linear-gradient(145deg, #3b281e 0%, #211510 100%);
@@ -1261,110 +1342,126 @@
 <div class="toast-container" id="toastContainer"></div>
 <div class="hover-card-tooltip" id="hoverCardTooltip"></div>
 
-<!-- Top Header -->
-<header class="topbar">
-  <div class="brand">
-    <div class="brand-title">Splendor</div>
-    <span class="badge-pill" id="roundBadge">Awaiting Deal</span>
-    <span class="badge-pill" id="modeBadge">Table Ready</span>
-    <span class="badge-pill net-pill" id="netStatusBadge" style="display:none;">Offline</span>
-    <span class="badge-pill final-round" id="finalRoundBadge" style="display:none;">Final Round! (15+ VP)</span>
-  </div>
-  <div class="top-actions">
-    <button class="btn-ornate" id="copyRoomTopBtn" style="display:none;" title="Copy Invite URL">🔗 Invite Link</button>
-    <button class="btn-ornate" id="soundToggleBtn">🔊 Sound: On</button>
-    <button class="btn-ornate" id="rulesBtn">📜 Rules</button>
-    <button class="btn-ornate primary" id="menuBtn">⚙️ New Game / Online</button>
-  </div>
-</header>
+<!-- Portrait Phone Rotate Prompt -->
+<div class="rotate-overlay" id="rotateOverlay">
+  <div class="rotate-phone-icon">📱</div>
+  <div class="rotate-title">Rotate Device Sideways</div>
+  <p class="rotate-sub">
+    Splendor's 3-column tabletop auto-scales to fit your entire screen in <strong>Landscape Mode</strong> with zero scrolling.
+  </p>
+  <button class="btn-ornate" id="dismissRotateBtn" style="margin-top:6px;">Continue in Portrait Anyway</button>
+</div>
 
-<!-- Main Zero-Scroll 3-Column Table -->
-<main class="table-layout">
-  <!-- Left Column: Opponents (Prioritized, No Scrollbar) & Compact Scrollable Ledger -->
-  <section class="left-col">
-    <div class="panel opponents-panel">
-      <div class="section-label">
-        <span>Rival Merchants</span>
-        <span id="hoverRuleLabel" style="font-size:0.63rem; color:var(--muted);">Hover Reserve: Off</span>
+<!-- Scaled Tabletop Viewport Stage -->
+<div id="viewportStage">
+  <div id="boardScaleRoot">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">Splendor</div>
+        <span class="badge-pill" id="roundBadge">Awaiting Deal</span>
+        <span class="badge-pill" id="modeBadge">Table Ready</span>
+        <span class="badge-pill net-pill" id="netStatusBadge" style="display:none;">Offline</span>
+        <span class="badge-pill final-round" id="finalRoundBadge" style="display:none;">Final Round! (15+ VP)</span>
       </div>
-      <div id="opponentsContainer"></div>
-    </div>
+      <div class="top-actions">
+        <button class="btn-ornate" id="copyRoomTopBtn" style="display:none;" title="Copy Invite URL">🔗 Invite Link</button>
+        <button class="btn-ornate" id="fullscreenBtn" title="Toggle Fullscreen">⛶ Fullscreen</button>
+        <button class="btn-ornate" id="soundToggleBtn">🔊 Sound: On</button>
+        <button class="btn-ornate" id="rulesBtn">📜 Rules</button>
+        <button class="btn-ornate primary" id="menuBtn">⚙️ New Game / Online</button>
+      </div>
+    </header>
 
-    <div class="panel ledger-panel">
-      <div class="section-label">
-        <span>Merchant Ledger</span>
-        <span id="turnStatusLabel">Awaiting Deal</span>
-      </div>
-      <div class="log-box" id="logContainer"></div>
-    </div>
-  </section>
-
-  <!-- Center Column: Nobles, 3x4 Market, Royal Gem Bank -->
-  <section class="center-col">
-    <div class="panel nobles-panel">
-      <div class="section-label">
-        <span>Renaissance Nobles (3 VP • Auto-visit at end of turn)</span>
-        <span id="nobleCountLabel"></span>
-      </div>
-      <div class="nobles-row" id="noblesContainer"></div>
-    </div>
-
-    <div class="panel market-panel">
-      <div class="section-label">
-        <span>Development Market (Click card to Buy/Reserve • Click deck to Blind-Reserve)</span>
-        <span style="font-size:0.65rem; color:var(--muted);">🟢 Affordable &nbsp; 🟡 Uses Gold</span>
-      </div>
-      <div class="market-rows" id="marketContainer"></div>
-    </div>
-
-    <div class="panel bank-bar">
-      <div class="section-label">
-        <span>Royal Gem Bank (3 different colors OR 2 same if stack ≥ 4)</span>
-        <span id="bankHintLabel" style="font-size:0.65rem; color:var(--muted);">Click chips to stage</span>
-      </div>
-      <div class="chips-row" id="bankChipsContainer"></div>
-      <div class="staging-controls">
-        <div class="staging-text" id="stagingStatusText">Configure and deal a game from the menu to begin.</div>
-        <div style="display:flex; gap:6px;">
-          <button class="btn-ornate" id="clearGemsBtn" disabled>Undo</button>
-          <button class="btn-ornate primary" id="confirmGemsBtn" disabled>Take Gems</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Right Column: Local Player Guild Tableau -->
-  <section class="right-col">
-    <div class="panel human-panel" id="humanPanel">
-      <div>
-        <div class="player-header">
-          <div class="player-name">
-            <span id="humanCrown"></span>
-            <span id="humanNameLabel">You (Guild Master)</span>
+    <!-- Main Zero-Scroll 3-Column Table -->
+    <main class="table-layout">
+      <!-- Left Column: Opponents (Prioritized, No Scrollbar) & Compact Scrollable Ledger -->
+      <section class="left-col">
+        <div class="panel opponents-panel">
+          <div class="section-label">
+            <span>Rival Merchants</span>
+            <span id="hoverRuleLabel" style="font-size:0.63rem; color:var(--muted);">Hover Reserve: Off</span>
           </div>
-          <div class="vp-badge" id="humanVpBadge">0 <span>VP</span></div>
+          <div id="opponentsContainer"></div>
         </div>
 
-        <div class="section-label" style="margin-top:4px;">
-          <span>Discounts &amp; Collected Gems</span>
-          <span id="humanTokenTotal">0 / 10 Gems</span>
+        <div class="panel ledger-panel">
+          <div class="section-label">
+            <span>Merchant Ledger</span>
+            <span id="turnStatusLabel">Awaiting Deal</span>
+          </div>
+          <div class="log-box" id="logContainer"></div>
+        </div>
+      </section>
+
+      <!-- Center Column: Nobles, 3x4 Market, Royal Gem Bank -->
+      <section class="center-col">
+        <div class="panel nobles-panel">
+          <div class="section-label">
+            <span>Renaissance Nobles (3 VP • Auto-visit at end of turn)</span>
+            <span id="nobleCountLabel"></span>
+          </div>
+          <div class="nobles-row" id="noblesContainer"></div>
         </div>
 
-        <div class="tableau-columns" id="humanTableauCols"></div>
-
-        <div id="humanNoblesRow" style="font-size:0.72rem; color:var(--gold-bright); min-height:15px; margin-bottom:4px;"></div>
-      </div>
-
-      <div>
-        <div class="section-label">
-          <span>Your Reserved Cards</span>
-          <span id="humanReserveCount">0 / 3</span>
+        <div class="panel market-panel">
+          <div class="section-label">
+            <span>Development Market (Click card to Buy/Reserve • Click deck to Blind-Reserve)</span>
+            <span style="font-size:0.65rem; color:var(--muted);">🟢 Affordable &nbsp; 🟡 Uses Gold</span>
+          </div>
+          <div class="market-rows" id="marketContainer"></div>
         </div>
-        <div class="reserved-grid" id="humanReservedContainer"></div>
-      </div>
-    </div>
-  </section>
-</main>
+
+        <div class="panel bank-bar">
+          <div class="section-label">
+            <span>Royal Gem Bank (3 different colors OR 2 same if stack ≥ 4)</span>
+            <span id="bankHintLabel" style="font-size:0.65rem; color:var(--muted);">Tap chips to stage</span>
+          </div>
+          <div class="chips-row" id="bankChipsContainer"></div>
+          <div class="staging-controls">
+            <div class="staging-text" id="stagingStatusText">Configure and deal a game from the menu to begin.</div>
+            <div style="display:flex; gap:6px; flex:0 0 auto;">
+              <button class="btn-ornate" id="clearGemsBtn" disabled>Undo</button>
+              <button class="btn-ornate primary" id="confirmGemsBtn" disabled>Take Gems</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Local Player Guild Tableau -->
+      <section class="right-col">
+        <div class="panel human-panel" id="humanPanel">
+          <div>
+            <div class="player-header">
+              <div class="player-name">
+                <span id="humanCrown"></span>
+                <span id="humanNameLabel">You (Guild Master)</span>
+              </div>
+              <div class="vp-badge" id="humanVpBadge">0 <span>VP</span></div>
+            </div>
+
+            <div class="section-label" style="margin-top:4px;">
+              <span>Discounts &amp; Collected Gems</span>
+              <span id="humanTokenTotal">0 / 10 Gems</span>
+            </div>
+
+            <div class="tableau-columns" id="humanTableauCols"></div>
+
+            <div id="humanNoblesRow" style="font-size:0.72rem; color:var(--gold-bright); min-height:15px; margin-bottom:4px;"></div>
+          </div>
+
+          <div>
+            <div class="section-label">
+              <span>Your Reserved Cards</span>
+              <span id="humanReserveCount">0 / 3</span>
+            </div>
+            <div class="reserved-grid" id="humanReservedContainer"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
 
 <!-- Modal: Main Menu & Online P2P Lobby -->
 <div class="modal-backdrop" id="menuModal">
@@ -1473,7 +1570,7 @@
       <div class="form-row">
         <label>5-Character Room Code</label>
         <input type="text" id="joinCodeInput" class="text-input" maxlength="5"
-               style="text-transform:uppercase; letter-spacing:0.2em; font-weight:800; font-size:1.1rem;"
+               style="text-transform:uppercase; letter-spacing:0.2em; font-weight:800; font-size:1.05rem;"
                placeholder="E.G. K7M4P" />
       </div>
       <div id="clientLobbyStatus" style="font-size:0.84rem; color:var(--gold-bright); margin:8px 0; line-height:1.4;"></div>
@@ -1490,7 +1587,7 @@
       <p style="margin-bottom:7px; line-height:1.4;">
         Strict routers, VPNs, school/work Wi-Fi, or mobile hotspots block direct P2P. Disable VPNs first, or paste a free WebRTC <code>iceServers</code> JSON array (e.g. free 20GB tier from <strong>metered.ca/tools/openrelay</strong>)—or hardcode it once in <code>CUSTOM_TURN_SERVERS</code> inside <code>index.html</code> so every visitor gets it automatically:
       </p>
-      <textarea id="customTurnInput" class="text-input" rows="3" style="font-family:monospace; font-size:0.75rem;"
+      <textarea id="customTurnInput" class="text-input" rows="3" style="font-family:monospace; font-size:13px;"
         placeholder='[{"urls":"turn:standard.relay.metered.ca:80","username":"...","credential":"..."}]'></textarea>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
         <span id="turnSavedStatus" style="font-size:0.72rem; color:var(--green-ok);"></span>
@@ -1538,7 +1635,7 @@
     <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
       Only one Noble may visit per turn. Choose which Noble joins your court (+3 VP):
     </p>
-    <div class="nobles-row" id="nobleChoiceGrid"></div>
+    <div class="nobles-row" id="nobleChoiceGrid" style="flex-wrap:wrap;"></div>
   </div>
 </div>
 
@@ -1557,7 +1654,7 @@
         </ul>
       </div>
       <div><strong>10-Gem Limit &amp; Nobles:</strong> Return excess gems above 10 at turn end. If your permanent card bonuses match a Noble tile, they visit automatically (+3 VP; max 1 per turn).</div>
-      <div><strong>Online Disconnect Protection:</strong> Disconnected players have an 8-second turn grace period before an AI bot plays in their stead, and can rejoin seamlessly with the room code to reclaim their exact seat.</div>
+      <div><strong>Mobile &amp; Online Tips:</strong> Hold your phone sideways for automatic zero-scroll scaling (tap <em>Share → Add to Home Screen</em> on iPhone for full edge-to-edge view). Disconnected online players have an 8-second turn grace period before an AI Steward steps in, and can rejoin seamlessly anytime.</div>
     </div>
     <div class="modal-actions">
       <button class="btn-ornate primary" onclick="closeModal('rulesModal')">Got It</button>
@@ -1579,12 +1676,98 @@
 
 <script>
 /* =========================================================================
-   0. WEBRTC ICE / STUN / TURN CONFIGURATION (CROSS-NETWORK NAT TRAVERSAL)
+   0A. RESPONSIVE LANDSCAPE SCALE-TO-FIT & FULLSCREEN CONTROLLER
    -------------------------------------------------------------------------
-   TIP FOR GITHUB PAGES: If you or your friends play across cellular hotspots,
-   strict routers, or corporate/campus Wi-Fi, sign up for a free 20GB TURN key
-   at https://www.metered.ca/tools/openrelay/ and paste the TURN objects inside
-   CUSTOM_TURN_SERVERS below so every visitor automatically uses your relay!
+   Desktop viewports (>= 1240x700) render natively at 100% fluid width/height.
+   Smaller viewports (phones in landscape, compact tablets, split windows)
+   lock the board to a crisp 1360x740 reference canvas and scale it smoothly
+   to fit inside 100dvh with zero vertical or horizontal scrolling.
+   ========================================================================= */
+const REF_BOARD_W = 1360;
+const REF_BOARD_H = 740;
+let currentBoardScale = 1;
+
+function updateBoardViewportScale() {
+  const stage = document.getElementById('viewportStage');
+  const root = document.getElementById('boardScaleRoot');
+  if (!stage || !root) return;
+
+  const cs = window.getComputedStyle(stage);
+  const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+  const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+
+  const availW = Math.max(240, stage.clientWidth - padX);
+  const availH = Math.max(200, stage.clientHeight - padY);
+
+  // Full desktop window: use native 1:1 fluid layout
+  if (availW >= 1240 && availH >= 700) {
+    currentBoardScale = 1;
+    root.style.width = '100%';
+    root.style.height = '100%';
+    root.style.transform = 'none';
+    return;
+  }
+
+  // Phone landscape / small tablet: proportional scale-to-fit while expanding width to fill aspect ratio!
+  const scale = Math.min(availW / REF_BOARD_W, availH / REF_BOARD_H);
+  currentBoardScale = scale;
+
+  // Expand virtual width/height slightly if screen is wider (e.g. 20:9 modern phones) so there are no wasted side bars
+  const virtualW = Math.max(REF_BOARD_W, Math.round(availW / scale));
+  const virtualH = Math.max(REF_BOARD_H, Math.round(availH / scale));
+
+  root.style.width = virtualW + 'px';
+  root.style.height = virtualH + 'px';
+  root.style.transform = `scale(${scale.toFixed(4)})`;
+}
+
+window.addEventListener('resize', updateBoardViewportScale);
+window.addEventListener('orientationchange', () => {
+  setTimeout(updateBoardViewportScale, 80);
+  setTimeout(updateBoardViewportScale, 280);
+});
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', updateBoardViewportScale);
+}
+
+function toggleFullscreenMode() {
+  const doc = document;
+  const elem = doc.documentElement;
+  const isFS = doc.fullscreenElement || doc.webkitFullscreenElement;
+
+  if (!isFS) {
+    const req = elem.requestFullscreen || elem.webkitRequestFullscreen;
+    if (req) {
+      req.call(elem).then(() => {
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock('landscape').catch(() => {});
+        }
+        setTimeout(updateBoardViewportScale, 120);
+      }).catch(() => {
+        showToast('Tip: On iPhone Safari, tap Share → "Add to Home Screen" for full edge-to-edge screen!');
+      });
+    } else {
+      showToast('Tip: On iPhone Safari, tap Share → "Add to Home Screen" for full edge-to-edge screen!');
+    }
+  } else {
+    const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+    if (exit) exit.call(doc).catch(() => {});
+    setTimeout(updateBoardViewportScale, 120);
+  }
+}
+
+document.addEventListener('fullscreenchange', updateFullScreenBtnLabel);
+document.addEventListener('webkitfullscreenchange', updateFullScreenBtnLabel);
+
+function updateFullScreenBtnLabel() {
+  const isFS = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  const btn = document.getElementById('fullscreenBtn');
+  if (btn) btn.textContent = isFS ? '🗗 Exit Full' : '⛶ Fullscreen';
+  updateBoardViewportScale();
+}
+
+/* =========================================================================
+   0B. WEBRTC ICE / STUN / TURN CONFIGURATION (CROSS-NETWORK NAT TRAVERSAL)
    ========================================================================= */
 const DEFAULT_STUN_SERVERS = [
   { urls: 'stun:stun.l.google.com:19302' },
@@ -1724,7 +1907,7 @@ const BOT_PROFILES = [
 ];
 
 /* =========================================================================
-   2. FACETED GEM SVG, AUDIO SYNTH, TOASTS & SHUFFLE/DEAL/ACTION ANIMATIONS
+   2. FACETED GEM SVG, AUDIO SYNTH, TOASTS & SCALE-AWARE FLYING ANIMATIONS
    ========================================================================= */
 function gemSVG(color, size = 22) {
   const palettes = {
@@ -1804,6 +1987,7 @@ function showToast(text, duration = 4000) {
   setTimeout(() => { el.remove(); }, duration);
 }
 
+// getBoundingClientRect() naturally returns post-transform screen coordinates!
 function centerOfSelector(sel) {
   const el = document.querySelector(sel);
   if (!el) return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
@@ -1829,20 +2013,21 @@ function getPlayerReserveAnchor(seatIdx) {
 
 function spawnFlyingGem(fromPt, toPt, color, delayMs = 0) {
   setTimeout(() => {
+    const s = currentBoardScale;
     const layer = document.getElementById('fxLayer');
     const el = document.createElement('div');
     el.className = `fx-gem gem-bg-${color}`;
     el.innerHTML = gemSVG(color, 20);
     el.style.left = (fromPt.x - 17) + 'px';
     el.style.top = (fromPt.y - 17) + 'px';
-    el.style.transform = 'translate(0px, 0px) scale(1.08)';
+    el.style.transform = `translate(0px, 0px) scale(${(1.08 * s).toFixed(3)})`;
     layer.appendChild(el);
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         const dx = toPt.x - fromPt.x;
         const dy = toPt.y - fromPt.y;
-        el.style.transform = `translate(${dx}px, ${dy}px) scale(0.72)`;
+        el.style.transform = `translate(${dx}px, ${dy}px) scale(${(0.72 * s).toFixed(3)})`;
         el.style.opacity = '0.85';
       });
     });
@@ -1852,6 +2037,7 @@ function spawnFlyingGem(fromPt, toPt, color, delayMs = 0) {
 }
 
 function spawnFlyingCard(fromPt, toPt, bonusColor, tier, flipToBack = false) {
+  const s = currentBoardScale;
   const layer = document.getElementById('fxLayer');
   const el = document.createElement('div');
   if (flipToBack || !bonusColor) {
@@ -1863,7 +2049,7 @@ function spawnFlyingCard(fromPt, toPt, bonusColor, tier, flipToBack = false) {
   }
   el.style.left = (fromPt.x - 48) + 'px';
   el.style.top = (fromPt.y - 59) + 'px';
-  el.style.transform = 'translate(0px, -10px) scale(1.08)';
+  el.style.transform = `translate(0px, ${-10 * s}px) scale(${(1.06 * s).toFixed(3)})`;
   layer.appendChild(el);
 
   requestAnimationFrame(() => {
@@ -1871,7 +2057,7 @@ function spawnFlyingCard(fromPt, toPt, bonusColor, tier, flipToBack = false) {
       const dx = toPt.x - fromPt.x;
       const dy = toPt.y - fromPt.y;
       const rot = flipToBack ? 'rotateY(180deg)' : 'rotateZ(-4deg)';
-      el.style.transform = `translate(${dx}px, ${dy}px) scale(0.42) ${rot}`;
+      el.style.transform = `translate(${dx}px, ${dy}px) scale(${(0.42 * s).toFixed(3)}) ${rot}`;
       el.style.opacity = '0.82';
     });
   });
@@ -1915,8 +2101,9 @@ function runDealTableCeremony(onFinished) {
     viewState.nobles.forEach((noble, nIdx) => {
       const startDelay = 380 + nIdx * 115;
       dealTimeouts.push(setTimeout(() => {
+        const s = currentBoardScale;
         const targetEl = document.getElementById(`nobleTile-${noble.id}`);
-        const toPt = targetEl ? centerOfSelector(`#nobleTile-${noble.id}`) : { x: window.innerWidth / 2, y: 110 };
+        const toPt = targetEl ? centerOfSelector(`#nobleTile-${noble.id}`) : { x: window.innerWidth / 2, y: 90 * s };
         const fromPt = { x: window.innerWidth / 2, y: -60 };
 
         const layer = document.getElementById('fxLayer');
@@ -1924,14 +2111,14 @@ function runDealTableCeremony(onFinished) {
         fly.className = 'fx-noble';
         fly.textContent = noble.crest;
         fly.style.left = (fromPt.x - 54) + 'px';
-        fly.style.top = (fromPt.y - 46) + 'px';
-        fly.style.transform = 'translate(0px, 0px) scale(0.85)';
+        fly.style.top = (fromPt.y - 45) + 'px';
+        fly.style.transform = `translate(0px, 0px) scale(${(0.85 * s).toFixed(3)})`;
         layer.appendChild(fly);
         Sound.dealTick();
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
-            fly.style.transform = `translate(${toPt.x - fromPt.x}px, ${toPt.y - fromPt.y}px) scale(1)`;
+            fly.style.transform = `translate(${toPt.x - fromPt.x}px, ${toPt.y - fromPt.y}px) scale(${s.toFixed(3)})`;
           });
         });
 
@@ -1960,14 +2147,15 @@ function runDealTableCeremony(onFinished) {
       const fromPt = centerOfSelector(`#deckPile-${tier}`);
       const slotEl = document.getElementById(`marketSlot-${tier}-${slotIdx}`);
       const toPt = centerOfSelector(`#marketSlot-${tier}-${slotIdx}`);
-      const slotRect = slotEl ? slotEl.getBoundingClientRect() : { width: 96, height: 118 };
+      // slotRect already reflects visual post-scale screen dimensions!
+      const slotRect = slotEl ? slotEl.getBoundingClientRect() : { width: 96 * currentBoardScale, height: 112 * currentBoardScale };
 
       const layer = document.getElementById('fxLayer');
       const fly = document.createElement('div');
       fly.className = `fx-card deck-card tier-${tier}`;
       fly.style.width = slotRect.width + 'px';
       fly.style.height = slotRect.height + 'px';
-      fly.innerHTML = `<div class="deck-tier-title">Level ${roman(tier)}</div>`;
+      fly.innerHTML = `<div class="deck-tier-title" style="font-size:${Math.max(8, Math.round(11 * currentBoardScale))}px;">Level ${roman(tier)}</div>`;
       fly.style.left = (fromPt.x - slotRect.width / 2) + 'px';
       fly.style.top = (fromPt.y - slotRect.height / 2) + 'px';
       fly.style.transition = 'transform 0.36s cubic-bezier(0.2, 0.88, 0.28, 1)';
@@ -2171,7 +2359,6 @@ function openHostRoom(attempt = 0) {
   });
 
   peer.on('disconnected', () => {
-    // Keep signaling alive if public PeerJS broker drops idle WebSocket
     if (net.peer && !net.peer.destroyed) {
       try { net.peer.reconnect(); } catch (_) {}
     }
@@ -2203,7 +2390,6 @@ function returnHostToLobbyForRematch() {
 }
 
 function setupHostIncomingConnection(conn) {
-  // Monitor Host-side ICE negotiation so Host sees if a guest gets blocked by firewall/NAT
   setTimeout(() => {
     if (conn.peerConnection) {
       conn.peerConnection.addEventListener('iceconnectionstatechange', () => {
@@ -2466,7 +2652,6 @@ function joinOnlineRoom(rawCode) {
   const peer = new Peer(buildPeerJsOptions());
   net.peer = peer;
 
-  // 12-Second Watchdog so "Connecting..." NEVER hangs forever when blocked by Symmetric NAT / Firewall
   net.joinWatchdogTimer = setTimeout(() => {
     if (net.mode === 'client' && (!net.hostConn || !net.hostConn.open)) {
       const relayHint = hasTurnRelayConfigured()
@@ -2487,7 +2672,6 @@ function joinOnlineRoom(rawCode) {
     });
     net.hostConn = conn;
 
-    // Monitor underlying WebRTC ICE state for immediate feedback
     setTimeout(() => {
       if (conn.peerConnection) {
         conn.peerConnection.addEventListener('iceconnectionstatechange', () => {
@@ -2496,7 +2680,7 @@ function joinOnlineRoom(rawCode) {
             statusEl.textContent = `Negotiating peer route with Host (${code})...`;
           } else if (st === 'failed') {
             if (net.joinWatchdogTimer) clearTimeout(net.joinWatchdogTimer);
-            statusEl.innerHTML = `<span style="color:var(--danger);">⚠️ NAT/Firewall blocked direct P2P connection.</span><br/><span style="color:var(--muted); font-size:0.78rem;">Turn off VPNs / cellular hotspots, or configure a free TURN Relay in the drawer below on both computers.</span>`;
+            statusEl.innerHTML = `<span style="color:var(--danger);">⚠️ NAT/Firewall blocked direct P2P connection.</span><br/><span style="color:var(--muted); font-size:0.78rem;">Turn off VPNs / cellular hotspots, or configure a free TURN Relay in the drawer below on both devices.</span>`;
             document.getElementById('connectJoinBtn').disabled = false;
             document.getElementById('networkRelayDrawer').open = true;
           }
@@ -3542,7 +3726,7 @@ function renderAll() {
   if (viewState.isIdle || viewState.players.length <= 1) {
     document.getElementById('opponentsContainer').innerHTML = `
       <div style="padding:14px 10px; text-align:center; color:var(--muted); font-size:0.78rem; border:1px dashed rgba(212,175,95,0.22); border-radius:8px;">
-        No rivals seated yet.<br/>Click <strong>New Game / Online</strong> above to choose opponents and deal the cards.
+        No rivals seated yet.<br/>Tap <strong>New Game / Online</strong> above to choose opponents and deal the cards.
       </div>
     `;
   } else {
@@ -3609,7 +3793,7 @@ function renderAll() {
   }
 
   document.querySelectorAll('.res-mini-card.inspectable').forEach(el => {
-    el.addEventListener('mouseenter', e => {
+    const showTip = e => {
       const sIdx = Number(el.dataset.seat);
       const rIdx = Number(el.dataset.ridx);
       const entry = viewState.players[sIdx]?.reserved[rIdx];
@@ -3618,7 +3802,8 @@ function renderAll() {
       tip.innerHTML = `<div style="width:128px; height:152px;">${renderCardHTML(entry.card, me)}</div>`;
       tip.style.display = 'block';
       positionTooltip(e);
-    });
+    };
+    el.addEventListener('mouseenter', showTip);
     el.addEventListener('mousemove', positionTooltip);
     el.addEventListener('mouseleave', () => {
       document.getElementById('hoverCardTooltip').style.display = 'none';
@@ -3702,7 +3887,7 @@ function renderAll() {
            id="bankChip-${color}"
            onclick="onBankChipClick('${color}')"
            title="${COLOR_META[color].name} (${viewState.bank[color]} in bank)">
-        <div class="chip-inner">${gemSVG(color, 23)}</div>
+        <div class="chip-inner">${gemSVG(color, 22)}</div>
         <div class="chip-count-badge">${rem}</div>
         ${selectedCnt > 0 ? `<div class="chip-staged-badge">+${selectedCnt}</div>` : ''}
       </div>
@@ -3715,17 +3900,17 @@ function renderAll() {
 
   const stText = document.getElementById('stagingStatusText');
   if (viewState.isIdle) {
-    stText.textContent = 'Table awaits! Click "New Game / Online" to shuffle & deal.';
+    stText.textContent = 'Table awaits! Tap "New Game / Online" to shuffle & deal.';
   } else if (isDealingAnimationActive) {
     stText.textContent = 'Shuffling decks and dealing development cards & Nobles...';
   } else if (net.mode === 'host' && net.inOnlineLobby) {
-    stText.textContent = `Room ${net.roomCode} Lobby is open — click New Game / Online above to start.`;
+    stText.textContent = `Room ${net.roomCode} Lobby is open — tap New Game / Online above to start.`;
   } else if (!isLocalTurnInteractive()) {
     stText.textContent = viewState.gameOver
       ? 'Match finished.'
       : `Waiting for ${activePlayer.name} to complete their turn...`;
   } else if (stagedGems.length === 0) {
-    stText.textContent = 'Your Turn: Click gem chips to collect, or click a card/deck to buy or reserve.';
+    stText.textContent = 'Your Turn: Tap gem chips to collect, or tap a card/deck to buy or reserve.';
   } else {
     const names = stagedGems.map(c => COLOR_META[c].name).join(' + ');
     stText.textContent = validGems
@@ -3774,12 +3959,16 @@ function renderAll() {
   document.getElementById('logContainer').innerHTML = viewState.logs
     .map(l => `<div class="log-entry">${escapeHTML(l)}</div>`)
     .join('');
+
+  updateBoardViewportScale();
 }
 
 function positionTooltip(e) {
   const tip = document.getElementById('hoverCardTooltip');
-  tip.style.left = Math.min(window.innerWidth - 150, e.clientX + 14) + 'px';
-  tip.style.top = Math.min(window.innerHeight - 175, e.clientY - 20) + 'px';
+  const cx = e.touches ? e.touches[0].clientX : e.clientX;
+  const cy = e.touches ? e.touches[0].clientY : e.clientY;
+  tip.style.left = Math.min(window.innerWidth - 150, cx + 14) + 'px';
+  tip.style.top = Math.min(window.innerHeight - 175, cy - 20) + 'px';
 }
 
 /* =========================================================================
@@ -3951,7 +4140,7 @@ function renderDiscardModalState() {
   const needToDrop = netRemaining - 10;
 
   document.getElementById('discardPromptText').innerHTML = needToDrop > 0
-    ? `You hold <strong>${currentTotal}</strong> gems. Click chips below to return <strong>${needToDrop}</strong> more gem(s) to the bank.`
+    ? `You hold <strong>${currentTotal}</strong> gems. Tap chips below to return <strong>${needToDrop}</strong> more gem(s) to the bank.`
     : `Ready! Returning ${returnedCount} gem(s), leaving 10 gems.`;
 
   document.getElementById('discardChipsGrid').innerHTML = ALL_TOKENS.map(color => {
@@ -4069,6 +4258,13 @@ function copyTextWithToast(txt, msg) {
   }
 }
 
+document.getElementById('dismissRotateBtn').addEventListener('click', () => {
+  document.getElementById('rotateOverlay').classList.add('dismissed');
+  updateBoardViewportScale();
+});
+
+document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreenMode);
+
 document.getElementById('clearGemsBtn').addEventListener('click', () => {
   stagedGems = [];
   Sound.chip();
@@ -4133,7 +4329,6 @@ function switchMenuTab(tab) {
   document.getElementById('tabLocalSection').style.display = tab === 'local' ? 'block' : 'none';
   document.getElementById('tabHostSection').style.display  = tab === 'host'  ? 'block' : 'none';
   document.getElementById('tabJoinSection').style.display  = tab === 'join'  ? 'block' : 'none';
-  // Show TURN / Firewall drawer on Host & Join online tabs
   document.getElementById('networkRelayDrawer').style.display = (tab === 'host' || tab === 'join') ? 'block' : 'none';
 }
 
@@ -4141,7 +4336,6 @@ document.querySelectorAll('#modeTabGroup .seg-btn').forEach(btn => {
   btn.addEventListener('click', () => switchMenuTab(btn.dataset.tab));
 });
 
-// TURN Relay Config Save/Clear
 document.getElementById('saveTurnBtn').addEventListener('click', () => {
   const raw = document.getElementById('customTurnInput').value.trim();
   const status = document.getElementById('turnSavedStatus');
@@ -4257,7 +4451,6 @@ document.getElementById('leaveJoinBtn').addEventListener('click', () => {
   document.getElementById('leaveJoinBtn').style.display = 'none';
 });
 
-// Live Name Sync across Local, Host, and Connected Clients
 let nameSyncTimer = null;
 document.getElementById('playerNameInput').addEventListener('input', () => {
   const newName = getPlayerDisplayName();
@@ -4302,7 +4495,7 @@ document.getElementById('joinCodeInput').addEventListener('keydown', e => {
   }
 });
 
-/* Boot onto a clean, undealt table and open the Game Setup & Online Lobby modal */
+/* Boot onto a clean, undealt table, fit to viewport, and open the Game Setup & Online Lobby modal */
 (function boot() {
   const savedName = localStorage.getItem('splendor_player_name');
   if (savedName) document.getElementById('playerNameInput').value = savedName;
@@ -4311,6 +4504,7 @@ document.getElementById('joinCodeInput').addEventListener('keydown', e => {
   if (savedTurn) document.getElementById('customTurnInput').value = savedTurn;
 
   initIdleTable();
+  updateBoardViewportScale();
   openModal('menuModal');
 
   const params = new URLSearchParams(window.location.search);
@@ -4326,7 +4520,7 @@ document.getElementById('joinCodeInput').addEventListener('keydown', e => {
         joinOnlineRoom(clean);
       } else {
         document.getElementById('clientLobbyStatus').textContent =
-          `Invite code ${clean} loaded! Enter your Merchant Name above and click Join Room.`;
+          `Invite code ${clean} loaded! Enter your Merchant Name above and tap Join Room.`;
         setTimeout(() => {
           const nameInput = document.getElementById('playerNameInput');
           nameInput.focus();
