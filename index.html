@@ -48,7 +48,8 @@
     height: 100dvh;
     overflow: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-    background: radial-gradient(ellipse at 50% 42%, var(--bg-center) 0%, var(--bg-canvas) 65%, #0c0f14 100%);
+    background:
+      radial-gradient(ellipse at 50% 38%, #1c2432 0%, #121720 55%, #090c11 100%);
     color: var(--text);
     -webkit-font-smoothing: antialiased;
   }
@@ -639,28 +640,51 @@
     border-radius: 9px;
     position: relative;
     overflow: hidden;
-    border: 1.5px solid rgba(217, 177, 95, 0.5);
+    border: 1.5px solid #c99d4b;
     background:
       radial-gradient(circle at 65% 28%, rgba(226, 179, 98, 0.25), transparent 65%),
-      linear-gradient(155deg, #33251d 0%, #1d1614 100%);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+      linear-gradient(155deg, #2d1f16 0%, #150f0d 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 232, 168, 0.35),
+      0 10px 22px rgba(0, 0, 0, 0.58),
+      0 2px 6px rgba(0, 0, 0, 0.48);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 5px 7px;
+    justify-content: flex-end;
+    padding: 5px 6px;
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s, box-shadow 0.22s, opacity 0.2s;
+  }
+
+  .noble-tile:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 236, 180, 0.55),
+      0 14px 26px rgba(0, 0, 0, 0.68),
+      0 0 14px rgba(217, 177, 95, 0.25);
   }
 
   .noble-tile.close-claim {
     border-color: var(--gold-bright);
-    box-shadow: 0 0 16px rgba(244, 210, 132, 0.32), 0 8px 20px rgba(0,0,0,0.45);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 236, 180, 0.55),
+      0 0 18px rgba(244, 210, 132, 0.38),
+      0 10px 22px rgba(0, 0, 0, 0.58);
   }
 
   .noble-art-bg {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.72;
+    opacity: 1;
+  }
+
+  .noble-bottom-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 4px;
   }
 
   .noble-top {
@@ -672,37 +696,39 @@
   }
 
   .noble-vp-laurel {
-    font-family: "Palatino Linotype", Georgia, serif;
-    font-size: 0.92rem;
-    font-weight: 800;
-    color: var(--gold-bright);
-    background: rgba(12, 10, 10, 0.68);
-    border: 1px solid rgba(217, 177, 95, 0.48);
-    border-radius: 999px;
-    padding: 1px 7px;
-    line-height: 1.2;
+    width: 28px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+    flex: 0 0 auto;
   }
 
   .noble-reqs {
     position: relative;
     z-index: 2;
     display: flex;
-    gap: 4px;
+    gap: 3px;
     align-items: center;
+    flex-wrap: nowrap;
   }
 
   .noble-req-pip {
-    width: 22px;
-    height: 24px;
-    border-radius: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
     font-weight: 800;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1.5px solid rgba(255, 255, 255, 0.78);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+    border: 1.5px solid rgba(255, 240, 200, 0.88);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.4), 0 2px 5px rgba(0, 0, 0, 0.75);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.65);
   }
+
+  .noble-req-pip.gem-bg-white { text-shadow: none; }
 
   .noble-req-pip.met {
     outline: 2px solid var(--green-ok);
@@ -735,61 +761,91 @@
 
   .market-row {
     display: grid;
-    grid-template-columns: 62px repeat(4, minmax(0, 1fr));
+    grid-template-columns: 84px repeat(4, minmax(0, 1fr));
     gap: 12px;
     align-items: stretch;
     min-height: 0;
   }
 
-  /* Clean Minimal Level I / II / III Deck Stack Indicator */
+  /* Ornate Renaissance Card Deck Stack (Level I Green / II Amber / III Royal Blue) */
   .level-deck-slot {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    border-radius: 10px;
+    border-radius: 9px;
     cursor: pointer;
-    padding: 6px 4px;
-    border: 1px solid transparent;
-    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    padding: 0;
+    border: 1.5px solid #c99d4b;
+    overflow: hidden;
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.58),
+      -2px 2px 0 #262019,
+      -4px 4px 0 rgba(12, 10, 8, 0.85),
+      inset 0 0 0 1px rgba(255, 232, 168, 0.35);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
     position: relative;
+    background: #14181f;
+  }
+
+  .level-deck-slot .deck-back-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
   }
 
   .level-deck-slot:hover:not(.empty) {
-    background: rgba(255, 255, 255, 0.045);
-    border-color: rgba(217, 177, 95, 0.35);
-    transform: translateY(-2px);
+    border-color: var(--gold-bright);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+      0 14px 26px rgba(0, 0, 0, 0.68),
+      0 0 16px rgba(244, 210, 132, 0.32),
+      -2px 2px 0 #262019,
+      -4px 4px 0 rgba(12, 10, 8, 0.85);
   }
 
   .level-deck-slot.empty {
     opacity: 0.28;
     cursor: default;
-  }
-
-  .level-word {
-    font-size: 0.58rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    color: var(--text-dim);
-    text-transform: uppercase;
-  }
-
-  .level-roman {
-    font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: var(--gold-bright);
-    line-height: 1.05;
+    box-shadow: none;
   }
 
   .level-count-badge {
-    font-size: 0.68rem;
-    font-weight: 600;
-    color: var(--text-soft);
-    background: rgba(255, 255, 255, 0.05);
-    padding: 1px 7px;
-    border-radius: 999px;
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    z-index: 3;
+    min-width: 24px;
+    height: 19px;
+    padding: 0 5px;
+    font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #fff3d1;
+    background: linear-gradient(180deg, rgba(28, 22, 14, 0.94), rgba(14, 11, 8, 0.96));
+    border: 1px solid #d9b15f;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+    line-height: 1;
+  }
+
+  .level-tier-tag {
+    position: absolute;
+    left: 5px;
+    top: 4px;
+    z-index: 3;
+    font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: rgba(255, 240, 198, 0.92);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+    pointer-events: none;
   }
 
   @keyframes deckShuffleShake {
@@ -803,15 +859,18 @@
     animation: deckShuffleShake 0.3s ease-in-out 2;
   }
 
-  /* Renaissance Illustrated Development Card (VP top-left, Gem top-right, Costs bottom-right) */
+  /* Renaissance Illustrated Development Card (Gold Filigree Frame, Laurel VP Medal, Faceted Gem, Metallic Costs) */
   .dev-card {
     height: 100%;
     min-height: 112px;
     border-radius: 10px;
     position: relative;
     overflow: hidden;
-    border: 1.5px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    border: 1.5px solid #c99d4b;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 232, 168, 0.32),
+      0 12px 26px rgba(0, 0, 0, 0.58),
+      0 3px 8px rgba(0, 0, 0, 0.45);
     cursor: pointer;
     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.18s ease;
     transform-style: preserve-3d;
@@ -819,19 +878,34 @@
   }
 
   .dev-card:hover {
-    transform: translateY(-4px) scale(1.015);
-    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.62);
-    border-color: rgba(255, 255, 255, 0.48);
+    transform: translateY(-4px) scale(1.018);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 238, 185, 0.5),
+      0 18px 34px rgba(0, 0, 0, 0.72),
+      0 0 16px rgba(244, 210, 132, 0.25);
+    border-color: var(--gold-bright);
   }
 
   .dev-card.can-buy-direct {
-    border-color: rgba(74, 222, 128, 0.85);
-    box-shadow: 0 0 16px rgba(74, 222, 128, 0.22), 0 10px 24px rgba(0, 0, 0, 0.45);
+    border-color: rgba(74, 222, 128, 0.92);
+    box-shadow: 0 0 18px rgba(74, 222, 128, 0.28), 0 12px 26px rgba(0, 0, 0, 0.55);
   }
 
   .dev-card.can-buy-gold {
-    border-color: rgba(251, 191, 36, 0.85);
-    box-shadow: 0 0 15px rgba(251, 191, 36, 0.2), 0 10px 24px rgba(0, 0, 0, 0.45);
+    border-color: rgba(251, 191, 36, 0.92);
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.28), 0 12px 26px rgba(0, 0, 0, 0.55);
+  }
+
+  .card-filigree-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .card-filigree-frame svg {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 
   .concealed-deal {
@@ -897,50 +971,71 @@
 
   .card-top-bar {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    padding: 6px 8px;
+    padding: 5px 6px;
+  }
+
+  .card-vp-badge {
+    width: 34px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.88));
   }
 
   .card-vp-num {
     font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
     font-size: 1.35rem;
     font-weight: 800;
-    color: #ffffff;
+    color: #fff6dc;
     line-height: 1;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
   }
 
   .card-bonus-gem {
-    width: 24px;
-    height: 24px;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75));
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
   }
 
   .card-costs-stack {
     position: absolute;
-    right: 7px;
-    bottom: 7px;
-    z-index: 2;
+    left: 6px;
+    bottom: 6px;
+    z-index: 3;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
     align-items: center;
   }
 
   .cost-pip {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     font-weight: 800;
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1.5px solid rgba(255, 255, 255, 0.88);
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.72);
+    border: 1.5px solid rgba(255, 240, 200, 0.9);
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.45),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.35),
+      0 3px 6px rgba(0, 0, 0, 0.82);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+  }
+
+  .cost-pip.gem-bg-white,
+  .cost-pip.gem-bg-gold {
+    text-shadow: none;
   }
 
   .empty-card-slot {
@@ -994,10 +1089,10 @@
     gap: 8px;
   }
 
-  /* Pseudo-Realistic Glossy Tactile Gem Chip */
+  /* Realistic 3D Ornate Medallion Gem Chip */
   .gloss-chip {
-    width: 58px;
-    height: 58px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     position: relative;
     cursor: pointer;
@@ -1005,11 +1100,21 @@
     align-items: center;
     justify-content: center;
     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
-    filter: drop-shadow(0 7px 12px rgba(0, 0, 0, 0.52));
+    filter: drop-shadow(0 9px 14px rgba(0, 0, 0, 0.68)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
   }
 
   .gloss-chip:hover:not(.disabled) {
-    transform: translateY(-3px) scale(1.05);
+    transform: translateY(-4px) scale(1.07);
+    filter: drop-shadow(0 13px 18px rgba(0, 0, 0, 0.76)) drop-shadow(0 0 12px rgba(244, 210, 132, 0.42));
+  }
+  .gloss-chip:hover:not(.disabled)[data-color="white"] { filter: drop-shadow(0 13px 18px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 13px rgba(241, 245, 249, 0.52)); }
+  .gloss-chip:hover:not(.disabled)[data-color="blue"]  { filter: drop-shadow(0 13px 18px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 13px rgba(96, 165, 250, 0.6)); }
+  .gloss-chip:hover:not(.disabled)[data-color="green"] { filter: drop-shadow(0 13px 18px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 13px rgba(74, 222, 128, 0.55)); }
+  .gloss-chip:hover:not(.disabled)[data-color="red"]   { filter: drop-shadow(0 13px 18px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 13px rgba(248, 113, 113, 0.58)); }
+  .gloss-chip:hover:not(.disabled)[data-color="black"] { filter: drop-shadow(0 13px 18px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 12px rgba(217, 177, 95, 0.45)); }
+  .gloss-chip.gold-bank:hover:not(.disabled) {
+    transform: translateY(-2px) scale(1.03);
+    filter: drop-shadow(0 11px 16px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 12px rgba(250, 204, 21, 0.45));
   }
 
   .gloss-chip.disabled {
@@ -1147,8 +1252,13 @@
     align-items: center;
     justify-content: center;
     overflow: visible;
-    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.48));
+    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+    filter: drop-shadow(0 8px 13px rgba(0, 0, 0, 0.62)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+  }
+
+  .inv-chip-item:not(.zero-chip):hover {
+    transform: translateY(-2px) scale(1.05);
+    filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 10px rgba(244, 210, 132, 0.32));
   }
 
   .inv-chip-item.zero-chip {
@@ -1338,13 +1448,23 @@
   }
 
   .reserved-slots-row .cost-pip {
-    width: 19px;
-    height: 19px;
-    font-size: 0.68rem;
+    width: 18px;
+    height: 18px;
+    font-size: 0.64rem;
+  }
+
+  .reserved-slots-row .card-vp-badge {
+    width: 26px;
+    height: 23px;
   }
 
   .reserved-slots-row .card-vp-num {
     font-size: 1.05rem;
+  }
+
+  .reserved-slots-row .card-bonus-gem {
+    width: 20px;
+    height: 20px;
   }
 
   .reserved-footer-count {
@@ -1665,9 +1785,19 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-logo">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L20 9L12 22L4 9L12 2Z" fill="#f4d284" stroke="#fff7db" stroke-width="1.4"/>
-            <path d="M12 2L20 9H4L12 2Z" fill="#fff7db" opacity="0.55"/>
+          <svg width="24" height="24" viewBox="0 0 32 32" style="filter:drop-shadow(0 2px 5px rgba(244,210,132,0.45));">
+            <defs>
+              <radialGradient id="brandGoldGem" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#fff8d6"/>
+                <stop offset="45%" stop-color="#f4c553"/>
+                <stop offset="100%" stop-color="#8a5a10"/>
+              </radialGradient>
+            </defs>
+            <polygon points="16,2 27,8 30,19 22,29 10,29 2,19 5,8" fill="url(#brandGoldGem)" stroke="#fff3c4" stroke-width="1.2"/>
+            <polygon points="16,2 27,8 16,12 5,8" fill="#fffbe6" opacity="0.68"/>
+            <polygon points="27,8 30,19 22,18 16,12" fill="#b47818" opacity="0.45"/>
+            <polygon points="10,18 22,18 16,29" fill="#6b4208" opacity="0.42"/>
+            <polygon points="16,8 22,14 19,22 13,22 10,14" fill="#fff7d1" opacity="0.42"/>
           </svg>
           <span>SPLENDOR</span>
         </div>
@@ -1738,13 +1868,27 @@
             <div class="inv-nobles-sub" id="invNoblesSub">0 / 10 Chips Held</div>
           </div>
           <div class="laurel-vp-crest" id="invLaurelBadge">
-            <svg width="46" height="40" viewBox="0 0 46 40" fill="none">
-              <path d="M16 35C8 31 5 22 7 12C9 16 10 22 15 29" stroke="#d9b15f" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M30 35C38 31 41 22 39 12C37 16 36 22 31 29" stroke="#d9b15f" stroke-width="1.8" stroke-linecap="round"/>
-              <circle cx="23" cy="19" r="13.5" stroke="rgba(244,210,132,0.45)" stroke-width="1.3" fill="rgba(217,177,95,0.08)"/>
+            <svg width="50" height="44" viewBox="0 0 50 44" fill="none" style="filter:drop-shadow(0 2px 6px rgba(0,0,0,0.75));">
+              <defs>
+                <linearGradient id="laurelCrestGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fff0b8"/>
+                  <stop offset="50%" stop-color="#d9b15f"/>
+                  <stop offset="100%" stop-color="#7c5616"/>
+                </linearGradient>
+              </defs>
+              <g fill="url(#laurelCrestGold)">
+                <path d="M14 35C8 32 5 25 5 18C9 21 12 26 15 32Z"/>
+                <path d="M11 27C6 22 5 15 8 9C11 13 13 18 14 25Z"/>
+                <path d="M12 18C9 12 10 7 14 4C15 8 15 13 14 18Z"/>
+                <path d="M36 35C42 32 45 25 45 18C41 21 38 26 35 32Z"/>
+                <path d="M39 27C44 22 45 15 42 9C39 13 37 18 36 25Z"/>
+                <path d="M38 18C41 12 40 7 36 4C35 8 35 13 36 18Z"/>
+              </g>
+              <circle cx="25" cy="21" r="13.5" fill="rgba(22,18,12,0.88)" stroke="url(#laurelCrestGold)" stroke-width="1.6"/>
+              <circle cx="25" cy="21" r="11" fill="none" stroke="rgba(255,235,178,0.35)" stroke-width="0.8"/>
             </svg>
-            <span class="laurel-vp-num" id="invVpNum">0</span>
-            <span class="laurel-vp-lbl">VP</span>
+            <span class="laurel-vp-num" id="invVpNum" style="top:10px;">0</span>
+            <span class="laurel-vp-lbl" style="bottom:8px;">VP</span>
           </div>
         </div>
 
@@ -2177,160 +2321,673 @@ const BOT_PROFILES = [
 ];
 
 /* =========================================================================
-   2. PSEUDO-REALISTIC GLOSSY CHIPS, FACETED GEMS & RENAISSANCE CARD ART SVGs
+   2. HIGH-DEFINITION 3D MEDALLIONS, FACETED GEMS, DECK BACKS & RENAISSANCE ART
    ========================================================================= */
-function gemSVG(color, size = 22) {
-  const palettes = {
-    white: ['#ffffff', '#dce4ef', '#64748b'],
-    blue:  ['#93c5fd', '#2563eb', '#172554'],
-    green: ['#86efac', '#16a34a', '#14532d'],
-    red:   ['#fca5a5', '#dc2626', '#7f1d1d'],
-    black: ['#a1a1aa', '#3f3f46', '#09090b'],
-    gold:  ['#fef08a', '#eab308', '#854d0e']
-  };
-  const [hi, mid, lo] = palettes[color] || palettes.gold;
-  if (color === 'gold') {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 32 32">
-      <circle cx="16" cy="16" r="13" fill="${mid}" stroke="${hi}" stroke-width="2"/>
-      <polygon points="16,6.5 18.8,12.4 25.2,13.3 20.5,17.8 21.6,24.2 16,21 10.4,24.2 11.5,17.8 6.8,13.3 13.2,12.4" fill="${hi}"/>
-    </svg>`;
-  }
-  return `<svg width="${size}" height="${size}" viewBox="0 0 32 32">
-    <polygon points="16,2 28,10 24,28 8,28 4,10" fill="${mid}" stroke="${hi}" stroke-width="1.5"/>
-    <polygon points="16,2 28,10 16,13 4,10" fill="${hi}" opacity="0.92"/>
-    <polygon points="28,10 24,28 16,13" fill="${lo}" opacity="0.62"/>
-    <polygon points="4,10 16,13 8,28" fill="${mid}" opacity="0.92"/>
-    <polygon points="16,13 24,28 8,28" fill="${lo}" opacity="0.8"/>
-    <polygon points="16,7 22,12 19,23 13,23 10,12" fill="${hi}" opacity="0.4"/>
+function vpLaurelSVG(vp, size = 32) {
+  return `<svg width="${size}" height="${Math.round(size * 0.9)}" viewBox="0 0 40 36" fill="none">
+    <defs>
+      <linearGradient id="vplGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff2bd"/>
+        <stop offset="48%" stop-color="#d9b15f"/>
+        <stop offset="100%" stop-color="#7a5114"/>
+      </linearGradient>
+    </defs>
+    <g fill="url(#vplGold)" opacity="0.96">
+      <path d="M13 30C7 27 4 21 5 14C8 17 11 22 14 27Z"/>
+      <path d="M9.5 23C5.5 19 4.5 13 7 8C9.5 11.5 11 16 11.5 21.5Z"/>
+      <path d="M10.5 15C8.5 10.5 9.5 6 12.5 3.5C13.5 7 13.5 11 12.5 15Z"/>
+      <path d="M27 30C33 27 36 21 35 14C32 17 29 22 26 27Z"/>
+      <path d="M30.5 23C34.5 19 35.5 13 33 8C30.5 11.5 29 16 28.5 21.5Z"/>
+      <path d="M29.5 15C31.5 10.5 30.5 6 27.5 3.5C26.5 7 26.5 11 27.5 15Z"/>
+    </g>
+    <circle cx="20" cy="18" r="11.5" fill="rgba(16,12,8,0.86)" stroke="url(#vplGold)" stroke-width="1.4"/>
+    <circle cx="20" cy="18" r="9.3" fill="none" stroke="rgba(255,238,185,0.34)" stroke-width="0.7"/>
+    <text x="20" y="23.5" text-anchor="middle" font-family="Palatino Linotype, Book Antiqua, Georgia, serif" font-size="16" font-weight="800" fill="#fff5d6">${vp}</text>
   </svg>`;
 }
 
-// Pseudo-realistic glossy medallion chip SVG matching reference screenshot
+function cardFiligreeFrameSVG() {
+  return `<svg viewBox="0 0 160 200" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="cFilG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f7dfa0"/>
+        <stop offset="50%" stop-color="#c49540"/>
+        <stop offset="100%" stop-color="#7c5718"/>
+      </linearGradient>
+    </defs>
+    <rect x="4" y="4" width="152" height="192" rx="7" fill="none" stroke="url(#cFilG)" stroke-width="1.2" opacity="0.62"/>
+    <rect x="7" y="7" width="146" height="186" rx="5" fill="none" stroke="rgba(255,235,176,0.28)" stroke-width="0.7"/>
+    <g fill="none" stroke="url(#cFilG)" stroke-width="1.15" stroke-linecap="round" opacity="0.88">
+      <path d="M4,22 C4,10 10,4 22,4 M9,14 C10,10 12,9 15,8.5"/>
+      <path d="M138,4 C150,4 156,10 156,22 M145,8.5 C148,9 150,10 151,14"/>
+      <path d="M4,178 C4,190 10,196 22,196 M9,186 C10,190 12,191 15,191.5"/>
+      <path d="M138,196 C150,196 156,190 156,178 M145,191.5 C148,191 150,190 151,186"/>
+    </g>
+    <g fill="#f5d98e" opacity="0.8">
+      <circle cx="8" cy="8" r="1.4"/><circle cx="152" cy="8" r="1.4"/>
+      <circle cx="8" cy="192" r="1.4"/><circle cx="152" cy="192" r="1.4"/>
+    </g>
+  </svg>`;
+}
+
+function gemSVG(color, size = 22) {
+  const palettes = {
+    white: { rim1: '#ffffff', rim2: '#94a3b8', hi: '#ffffff', mid: '#e2e8f0', deep: '#64748b', core: '#f8fafc', spark: '#ffffff' },
+    blue:  { rim1: '#f5d482', rim2: '#1e3a8a', hi: '#93c5fd', mid: '#2563eb', deep: '#0f2159', core: '#60a5fa', spark: '#dbeafe' },
+    green: { rim1: '#e6c56e', rim2: '#0b4225', hi: '#86efac', mid: '#16a34a', deep: '#052e16', core: '#4ade80', spark: '#dcfce7' },
+    red:   { rim1: '#f2cb74', rim2: '#6b1218', hi: '#fca5a5', mid: '#dc2626', deep: '#450a0a', core: '#f87171', spark: '#fee2e2' },
+    black: { rim1: '#d4af64', rim2: '#18181b', hi: '#a1a1aa', mid: '#27272a', deep: '#09090b', core: '#52525b', spark: '#e4e4e7' },
+    gold:  { rim1: '#fff3b8', rim2: '#7a4f0e', hi: '#fef9c3', mid: '#eab308', deep: '#713f12', core: '#fde047', spark: '#ffffff' }
+  };
+  const p = palettes[color] || palettes.gold;
+  const gId = `gem_${color}`;
+
+  if (color === 'gold') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 36 36">
+      <defs>
+        <radialGradient id="${gId}_b" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fff8d1"/>
+          <stop offset="48%" stop-color="#eab308"/>
+          <stop offset="100%" stop-color="#7c4d0a"/>
+        </radialGradient>
+        <linearGradient id="${gId}_s" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fffbe6"/>
+          <stop offset="55%" stop-color="#facc15"/>
+          <stop offset="100%" stop-color="#92400e"/>
+        </linearGradient>
+      </defs>
+      <circle cx="18" cy="18" r="16" fill="url(#${gId}_b)" stroke="#fff0b3" stroke-width="1.4"/>
+      <circle cx="18" cy="18" r="12.6" fill="none" stroke="rgba(120,66,8,0.65)" stroke-width="1"/>
+      <polygon points="18,4.5 20.6,12.2 27.6,8.4 23.8,15.4 31.5,18 23.8,20.6 27.6,27.6 20.6,23.8 18,31.5 15.4,23.8 8.4,27.6 12.2,20.6 4.5,18 12.2,15.4 8.4,8.4 15.4,12.2" fill="url(#${gId}_s)" stroke="#fff7cc" stroke-width="0.6"/>
+      <polygon points="18,9.5 20.2,15.8 26.5,18 20.2,20.2 18,26.5 15.8,20.2 9.5,18 15.8,15.8" fill="#fffbeb" opacity="0.55"/>
+      <circle cx="18" cy="18" r="2.2" fill="#fff8d1"/>
+    </svg>`;
+  }
+
+  return `<svg width="${size}" height="${size}" viewBox="0 0 36 36">
+    <defs>
+      <radialGradient id="${gId}_g" cx="38%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="${p.hi}"/>
+        <stop offset="48%" stop-color="${p.mid}"/>
+        <stop offset="100%" stop-color="${p.deep}"/>
+      </radialGradient>
+      <linearGradient id="${gId}_r" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${p.rim1}"/>
+        <stop offset="100%" stop-color="${p.rim2}"/>
+      </linearGradient>
+    </defs>
+    <polygon points="18,2.5 29.5,9.2 32,22.2 23.5,33 12.5,33 4,22.2 6.5,9.2" fill="url(#${gId}_r)" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+    <polygon points="18,4.8 27.6,10.6 29.6,21.5 22.4,30.6 13.6,30.6 6.4,21.5 8.4,10.6" fill="url(#${gId}_g)"/>
+    <polygon points="18,4.8 27.6,10.6 22.2,14.2 13.8,14.2 8.4,10.6" fill="${p.hi}" opacity="0.78"/>
+    <polygon points="27.6,10.6 29.6,21.5 22.6,21.8 22.2,14.2" fill="${p.core}" opacity="0.45"/>
+    <polygon points="8.4,10.6 13.8,14.2 13.4,21.8 6.4,21.5" fill="${p.hi}" opacity="0.42"/>
+    <polygon points="29.6,21.5 22.4,30.6 18,25 22.6,21.8" fill="${p.deep}" opacity="0.68"/>
+    <polygon points="6.4,21.5 13.4,21.8 18,25 13.6,30.6" fill="${p.mid}" opacity="0.72"/>
+    <polygon points="13.6,30.6 22.4,30.6 18,25" fill="${p.deep}" opacity="0.82"/>
+    <polygon points="13.8,14.2 22.2,14.2 22.6,21.8 18,25 13.4,21.8" fill="${p.core}" opacity="0.35"/>
+    <path d="M12,11.2 L17.6,7.4 L21.2,9.2" stroke="${p.spark}" stroke-width="1.35" stroke-linecap="round" fill="none" opacity="0.9"/>
+    <circle cx="13.5" cy="11.5" r="1.4" fill="${p.spark}" opacity="0.95"/>
+  </svg>`;
+}
+
+// High-definition 3D Ornate Medallion Chips with Filigree Trim & Faceted Jewels
 function glossyChipSVG(color, size = 56) {
-  const uid = `${color}_${size}`;
+  const gId = `chip_${color}`;
   const themes = {
-    white: { rim1: '#f8fafc', rim2: '#94a3b8', body1: '#ffffff', body2: '#cbd5e1', core: '#94a3b8', hi: '#ffffff' },
-    blue:  { rim1: '#60a5fa', rim2: '#1e3a8a', body1: '#3b82f6', body2: '#1d4ed8', core: '#172554', hi: '#bfdbfe' },
-    green: { rim1: '#4ade80', rim2: '#14532d', body1: '#22c55e', body2: '#15803d', core: '#052e16', hi: '#bbf7d0' },
-    red:   { rim1: '#f87171', rim2: '#7f1d1d', body1: '#ef4444', body2: '#b91c1c', core: '#450a0a', hi: '#fecaca' },
-    black: { rim1: '#71717a', rim2: '#18181b', body1: '#3f3f46', body2: '#18181b', core: '#09090b', hi: '#d4d4d8' },
-    gold:  { rim1: '#fef08a', rim2: '#92400e', body1: '#facc15', body2: '#ca8a04', core: '#78350f', hi: '#fef9c3' }
+    white: {
+      rim1: '#ffffff', rim2: '#cbd5e1', rim3: '#64748b', fil: '#e2e8f0', filDark: '#475569',
+      hi: '#ffffff', mid: '#e2e8f0', core: '#94a3b8', deep: '#475569', spark: '#ffffff', ringBg: '#334155'
+    },
+    blue: {
+      rim1: '#fce39c', rim2: '#c9973e', rim3: '#6e4910', fil: '#fae2a2', filDark: '#69440c',
+      hi: '#bfdbfe', mid: '#2563eb', core: '#1d4ed8', deep: '#0b1947', spark: '#eff6ff', ringBg: '#10265c'
+    },
+    green: {
+      rim1: '#f5dc8e', rim2: '#b39543', rim3: '#1f4f32', fil: '#f2df9a', filDark: '#163f25',
+      hi: '#bbf7d0', mid: '#16a34a', core: '#15803d', deep: '#052e16', spark: '#f0fdf4', ringBg: '#0b361e'
+    },
+    red: {
+      rim1: '#fad78e', rim2: '#c48d3a', rim3: '#6e1419', fil: '#f9dca0', filDark: '#591015',
+      hi: '#fecaca', mid: '#dc2626', core: '#991b1b', deep: '#3f070a', spark: '#fef2f2', ringBg: '#4c0b10'
+    },
+    black: {
+      rim1: '#e0bf72', rim2: '#8a6c30', rim3: '#262019', fil: '#e0be70', filDark: '#272017',
+      hi: '#a1a1aa', mid: '#2c2f36', core: '#17191d', deep: '#060708', spark: '#f4f4f5', ringBg: '#111216'
+    },
+    gold: {
+      rim1: '#fff3ba', rim2: '#d9a432', rim3: '#6b420a', fil: '#fff2b2', filDark: '#784a0b',
+      hi: '#fff9d6', mid: '#eab308', core: '#ca8a04', deep: '#6b3f08', spark: '#ffffff', ringBg: '#85530d'
+    }
   };
   const t = themes[color] || themes.gold;
-  const centerMotif = color === 'gold'
-    ? `<polygon points="32,16 36.2,25.2 46.2,26.5 38.8,33.4 40.7,43.4 32,38.5 23.3,43.4 25.2,33.4 17.8,26.5 27.8,25.2" fill="${t.hi}" opacity="0.92"/>`
-    : `<g>
-         <polygon points="32,13 47,23 42,46 22,46 17,23" fill="${t.body1}" stroke="${t.hi}" stroke-width="1.3"/>
-         <polygon points="32,13 47,23 32,27 17,23" fill="${t.hi}" opacity="0.82"/>
-         <polygon points="47,23 42,46 32,27" fill="${t.core}" opacity="0.5"/>
-         <polygon points="32,27 42,46 22,46" fill="${t.core}" opacity="0.65"/>
-         <polygon points="32,19 40,25 37,39 27,39 24,25" fill="${t.hi}" opacity="0.34"/>
-       </g>`;
+
+  // Build 16-fold radial filigree scrollwork / bead ring
+  let filigree = '';
+  for (let i = 0; i < 16; i++) {
+    const a = (i * 22.5) * Math.PI / 180;
+    const bx = (32 + Math.cos(a) * 26.8).toFixed(2);
+    const by = (32 + Math.sin(a) * 26.8).toFixed(2);
+    const lx = (32 + Math.cos(a + 0.19) * 24.4).toFixed(2);
+    const ly = (32 + Math.sin(a + 0.19) * 24.4).toFixed(2);
+    filigree += `<circle cx="${bx}" cy="${by}" r="${i % 2 === 0 ? 1.15 : 0.8}" fill="${t.fil}" opacity="0.92"/>`;
+    if (i % 2 === 0) {
+      const a2 = ((i + 1) * 22.5) * Math.PI / 180;
+      const sx = (32 + Math.cos(a) * 24.2).toFixed(2);
+      const sy = (32 + Math.sin(a) * 24.2).toFixed(2);
+      const ex = (32 + Math.cos(a2) * 24.2).toFixed(2);
+      const ey = (32 + Math.sin(a2) * 24.2).toFixed(2);
+      filigree += `<path d="M${sx},${sy} Q${lx},${ly} ${ex},${ey}" stroke="${t.fil}" stroke-width="0.9" fill="none" opacity="0.72"/>`;
+    }
+  }
+
+  let centerHTML = '';
+  if (color === 'gold') {
+    centerHTML = `
+      <circle cx="32" cy="32" r="22.5" fill="url(#${gId}_gem)" stroke="${t.fil}" stroke-width="0.9"/>
+      <circle cx="32" cy="32" r="19.5" fill="none" stroke="${t.filDark}" stroke-width="0.8" stroke-dasharray="1.8 1.8" opacity="0.65"/>
+      <g opacity="0.96">
+        <polygon points="32,11 35.4,23.6 46.8,17.2 40.4,28.6 53,32 40.4,35.4 46.8,46.8 35.4,40.4 32,53 28.6,40.4 17.2,46.8 23.6,35.4 11,32 23.6,28.6 17.2,17.2 28.6,23.6" fill="url(#${gId}_star)" stroke="#fff7cc" stroke-width="0.75"/>
+        <polygon points="32,11 35.4,23.6 32,32 28.6,23.6" fill="#fffbe6" opacity="0.58"/>
+        <polygon points="53,32 40.4,35.4 32,32 40.4,28.6" fill="#7c4a0a" opacity="0.32"/>
+        <polygon points="32,53 28.6,40.4 32,32 35.4,40.4" fill="#6b3f08" opacity="0.45"/>
+        <polygon points="11,32 23.6,28.6 32,32 23.6,35.4" fill="#fff3b8" opacity="0.38"/>
+        <circle cx="32" cy="32" r="4.6" fill="url(#${gId}_rim)" stroke="#fff6cf" stroke-width="0.75"/>
+        <circle cx="31" cy="30.8" r="1.6" fill="#ffffff" opacity="0.88"/>
+      </g>`;
+  } else {
+    // 8-facet brilliant-cut jewel inside the ornate bezel
+    let facets = '';
+    const rOuter = 21.8, rMid = 14.5, rTable = 9.4;
+    for (let i = 0; i < 8; i++) {
+      const a0 = (i * 45 - 22.5) * Math.PI / 180;
+      const a1 = (i * 45 + 22.5) * Math.PI / 180;
+      const am = (i * 45) * Math.PI / 180;
+      const ox0 = (32 + Math.cos(a0) * rOuter).toFixed(2), oy0 = (32 + Math.sin(a0) * rOuter).toFixed(2);
+      const ox1 = (32 + Math.cos(a1) * rOuter).toFixed(2), oy1 = (32 + Math.sin(a1) * rOuter).toFixed(2);
+      const mx  = (32 + Math.cos(am) * rMid).toFixed(2),   my  = (32 + Math.sin(am) * rMid).toFixed(2);
+      const tx0 = (32 + Math.cos(a0) * rTable).toFixed(2), ty0 = (32 + Math.sin(a0) * rTable).toFixed(2);
+      const tx1 = (32 + Math.cos(a1) * rTable).toFixed(2), ty1 = (32 + Math.sin(a1) * rTable).toFixed(2);
+      const lightFacet = i === 5 || i === 6 || i === 4;
+      const darkFacet = i === 1 || i === 2;
+      const fill = lightFacet ? t.hi : (darkFacet ? t.deep : t.core);
+      const op = lightFacet ? 0.58 : (darkFacet ? 0.62 : 0.34);
+      facets += `<polygon points="${ox0},${oy0} ${ox1},${oy1} ${mx},${my}" fill="${fill}" opacity="${op}"/>`;
+      facets += `<polygon points="${tx0},${ty0} ${tx1},${ty1} ${mx},${my}" fill="${lightFacet ? t.spark : t.mid}" opacity="${lightFacet ? 0.42 : 0.28}"/>`;
+      facets += `<line x1="${ox0}" y1="${oy0}" x2="${tx0}" y2="${ty0}" stroke="${t.spark}" stroke-width="0.45" opacity="0.48"/>`;
+    }
+    const tablePts = [];
+    for (let i = 0; i < 8; i++) {
+      const a = (i * 45 - 22.5) * Math.PI / 180;
+      tablePts.push(`${(32 + Math.cos(a) * rTable).toFixed(2)},${(32 + Math.sin(a) * rTable).toFixed(2)}`);
+    }
+    centerHTML = `
+      <circle cx="32" cy="32" r="22.3" fill="url(#${gId}_gem)" stroke="${t.filDark}" stroke-width="1"/>
+      ${facets}
+      <polygon points="${tablePts.join(' ')}" fill="${t.hi}" opacity="${color === 'white' ? 0.58 : 0.26}" stroke="${t.spark}" stroke-width="0.7"/>
+      <path d="M22,20 L27,16 L34,15.5" stroke="${t.spark}" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.88"/>
+      <circle cx="24" cy="21" r="1.8" fill="${t.spark}" opacity="0.95"/>`;
+  }
 
   return `<svg width="${size}" height="${size}" viewBox="0 0 64 64">
     <defs>
-      <linearGradient id="rim_${uid}" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient id="${gId}_rim" x1="0.1" y1="0.05" x2="0.92" y2="0.95">
         <stop offset="0%" stop-color="${t.rim1}"/>
-        <stop offset="100%" stop-color="${t.rim2}"/>
+        <stop offset="48%" stop-color="${t.rim2}"/>
+        <stop offset="100%" stop-color="${t.rim3}"/>
       </linearGradient>
-      <radialGradient id="body_${uid}" cx="35%" cy="28%" r="70%">
-        <stop offset="0%" stop-color="${t.body1}"/>
-        <stop offset="70%" stop-color="${t.body2}"/>
-        <stop offset="100%" stop-color="${t.core}"/>
+      <radialGradient id="${gId}_gem" cx="34%" cy="28%" r="74%">
+        <stop offset="0%" stop-color="${t.hi}"/>
+        <stop offset="46%" stop-color="${t.mid}"/>
+        <stop offset="78%" stop-color="${t.core}"/>
+        <stop offset="100%" stop-color="${t.deep}"/>
       </radialGradient>
+      <linearGradient id="${gId}_star" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fffce0"/>
+        <stop offset="50%" stop-color="#f5c23b"/>
+        <stop offset="100%" stop-color="#9e6311"/>
+      </linearGradient>
     </defs>
-    <circle cx="32" cy="32" r="30" fill="url(#rim_${uid})" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
-    <circle cx="32" cy="32" r="24.5" fill="url(#body_${uid})" stroke="rgba(0,0,0,0.45)" stroke-width="1.4"/>
-    ${centerMotif}
-    <ellipse cx="26" cy="18" rx="13" ry="6.5" transform="rotate(-20 26 18)" fill="rgba(255,255,255,0.3)"/>
+    <circle cx="32" cy="32" r="30.8" fill="url(#${gId}_rim)" stroke="rgba(255,255,255,0.42)" stroke-width="0.9"/>
+    <circle cx="32" cy="32" r="28.3" fill="${t.ringBg}" stroke="${t.filDark}" stroke-width="0.8"/>
+    <circle cx="32" cy="32" r="23.4" fill="url(#${gId}_rim)"/>
+    ${filigree}
+    ${centerHTML}
+    <ellipse cx="26" cy="17.5" rx="13" ry="5.5" transform="rotate(-22 26 17.5)" fill="rgba(255,255,255,0.28)"/>
   </svg>`;
 }
 
-// Atmospheric Renaissance SVG artwork per Tier & Bonus Color (Mines/Canals, Vaulted Halls, Noble Portraits)
+// Ornate Renaissance Card Backs for Level I (Green), II (Gold/Amber), III (Royal Blue)
+function deckBackSVG(tier) {
+  const cfg = {
+    1: { bg1: '#1d6941', bg2: '#0c301d', bg3: '#05170e', gold1: '#f7df9c', gold2: '#c19036', gold3: '#6f4c12', accent: '#369a62' },
+    2: { bg1: '#b88228', bg2: '#7a4d11', bg3: '#3a2206', gold1: '#fff0be', gold2: '#dca844', gold3: '#6e450c', accent: '#e0a93e' },
+    3: { bg1: '#1e4a94', bg2: '#0f2857', bg3: '#07122b', gold1: '#fbe3a4', gold2: '#ca9a3f', gold3: '#6b470f', accent: '#356ac4' }
+  }[tier] || { bg1: '#1d6941', bg2: '#0c301d', bg3: '#05170e', gold1: '#f7df9c', gold2: '#c19036', gold3: '#6f4c12', accent: '#369a62' };
+
+  const id = `dBack_${tier}`;
+  let centerMotif = '';
+  if (tier === 1) {
+    // Level I: Ornate Shield / Rosette with Gold Filigree
+    centerMotif = `
+      <g transform="translate(50 66)">
+        <circle r="24" fill="${cfg.bg2}" stroke="url(#${id}_g)" stroke-width="1.8"/>
+        <circle r="20" fill="none" stroke="${cfg.gold1}" stroke-width="0.7" stroke-dasharray="2 2"/>
+        <path d="M0,-18 L12,-11 L12,4 C12,12 6,16.5 0,20 C-6,16.5 -12,12 -12,4 L-12,-11 Z" fill="url(#${id}_g)" opacity="0.92"/>
+        <path d="M0,-14 L9,-8.5 L9,3 C9,9 4.5,13 0,16 C-4.5,13 -9,9 -9,3 L-9,-8.5 Z" fill="${cfg.bg1}" stroke="${cfg.gold1}" stroke-width="0.8"/>
+        <polygon points="0,-9 5,0 0,9 -5,0" fill="url(#${id}_g)"/>
+        <circle r="2.6" fill="#fff6d4"/>
+      </g>`;
+  } else if (tier === 2) {
+    // Level II: Warm Amber Renaissance Quatrefoil / Medallion Scrollwork
+    centerMotif = `
+      <g transform="translate(50 66)">
+        <circle r="25" fill="${cfg.bg3}" opacity="0.5"/>
+        <path d="M0,-24 C10,-16 16,-10 24,0 C16,10 10,16 0,24 C-10,16 -16,10 -24,0 C-16,-10 -10,-16 0,-24 Z" fill="url(#${id}_g)"/>
+        <path d="M0,-19 C8,-12 12,-8 19,0 C12,8 8,12 0,19 C-8,12 -12,8 -19,0 C-12,-8 -8,-12 0,-19 Z" fill="${cfg.bg2}" stroke="${cfg.gold1}" stroke-width="0.9"/>
+        <path d="M0,-13 L4,-4 L13,0 L4,4 L0,13 L-4,4 L-13,0 L-4,-4 Z" fill="url(#${id}_g)"/>
+        <circle r="4.2" fill="${cfg.bg1}" stroke="${cfg.gold1}" stroke-width="1"/>
+        <circle r="1.8" fill="#fff8d6"/>
+      </g>`;
+  } else {
+    // Level III: Royal Blue Baroque Fleur-de-lis
+    centerMotif = `
+      <g transform="translate(50 66)">
+        <ellipse rx="22" ry="27" fill="${cfg.bg3}" opacity="0.55" stroke="url(#${id}_g)" stroke-width="1.3"/>
+        <ellipse rx="18" ry="23" fill="none" stroke="${cfg.gold1}" stroke-width="0.6" stroke-dasharray="1.8 2"/>
+        <g fill="url(#${id}_g)" stroke="${cfg.gold3}" stroke-width="0.45">
+          <path d="M0,-20 C5,-12 6,-3 3.5,5 L-3.5,5 C-6,-3 -5,-12 0,-20 Z"/>
+          <path d="M-2.5,3 C-8,0 -13,-4 -15,-10 C-17,-3 -13,5 -5,6 Z"/>
+          <path d="M2.5,3 C8,0 13,-4 15,-10 C17,-3 13,5 5,6 Z"/>
+          <rect x="-8.5" y="4.5" width="17" height="3.2" rx="1.4"/>
+          <path d="M-3,8 C-5,13 -8,16 -10,18 L-2,16 L0,20 L2,16 L10,18 C8,16 5,13 3,8 Z"/>
+        </g>
+        <circle cy="-6" r="1.8" fill="#fff6d4"/>
+      </g>`;
+  }
+
+  return `<svg class="deck-back-svg" viewBox="0 0 100 132" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="${id}_bg" cx="46%" cy="42%" r="72%">
+        <stop offset="0%" stop-color="${cfg.bg1}"/>
+        <stop offset="68%" stop-color="${cfg.bg2}"/>
+        <stop offset="100%" stop-color="${cfg.bg3}"/>
+      </radialGradient>
+      <linearGradient id="${id}_g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${cfg.gold1}"/>
+        <stop offset="50%" stop-color="${cfg.gold2}"/>
+        <stop offset="100%" stop-color="${cfg.gold3}"/>
+      </linearGradient>
+    </defs>
+    <rect width="100" height="132" fill="url(#${id}_bg)"/>
+    <g stroke="${cfg.accent}" stroke-width="0.6" opacity="0.22" fill="none">
+      <path d="M0,18 L18,0 M0,38 L38,0 M0,58 L58,0 M0,78 L78,0 M0,98 L98,0 M0,118 L100,18 M12,132 L100,44 M32,132 L100,64 M52,132 L100,84 M72,132 L100,104"/>
+      <path d="M100,18 L82,0 M100,38 L62,0 M100,58 L42,0 M100,78 L22,0 M100,98 L2,0 M100,118 L0,18 M88,132 L0,44 M68,132 L0,64 M48,132 L0,84 M28,132 L0,104"/>
+    </g>
+    <rect x="4" y="4" width="92" height="124" rx="5" fill="none" stroke="url(#${id}_g)" stroke-width="2.1"/>
+    <rect x="8.5" y="8.5" width="83" height="115" rx="3.5" fill="none" stroke="url(#${id}_g)" stroke-width="0.9" opacity="0.88"/>
+    <g fill="none" stroke="url(#${id}_g)" stroke-width="1.25" stroke-linecap="round">
+      <path d="M8.5,24 C17,22 22,17 24,8.5 M10,16 C14,16 16,14 16,10"/>
+      <path d="M91.5,24 C83,22 78,17 76,8.5 M90,16 C86,16 84,14 84,10"/>
+      <path d="M8.5,108 C17,110 22,115 24,123.5 M10,116 C14,116 16,118 16,122"/>
+      <path d="M91.5,108 C83,110 78,115 76,123.5 M90,116 C86,116 84,118 84,122"/>
+    </g>
+    <g fill="${cfg.gold1}" opacity="0.85">
+      <circle cx="50" cy="8.5" r="2.2"/><circle cx="50" cy="123.5" r="2.2"/>
+      <circle cx="8.5" cy="66" r="1.8"/><circle cx="91.5" cy="66" r="1.8"/>
+    </g>
+    ${centerMotif}
+  </svg>`;
+}
+
+// Rich Atmospheric Renaissance Oil-Painting Development Card Artwork (3 distinct scenes per Tier)
 function cardArtworkSVG(card) {
   const palettes = {
-    white: { sky: '#e2e8f0', mid: '#94a3b8', dark: '#334155', warm: '#f8fafc', acc: '#eab308' },
-    blue:  { sky: '#3b82f6', mid: '#1d4ed8', dark: '#0f172a', warm: '#93c5fd', acc: '#facc15' },
-    green: { sky: '#34d399', mid: '#15803d', dark: '#062415', warm: '#a7f3d0', acc: '#fbbf24' },
-    red:   { sky: '#f87171', mid: '#991b1b', dark: '#2a080a', warm: '#fde68a', acc: '#f59e0b' },
-    black: { sky: '#a1a1aa', mid: '#3f3f46', dark: '#111115', warm: '#fcd34d', acc: '#d97706' }
+    white: { skyTop: '#eef2f7', skyMid: '#c7d2df', stone: '#9ca8b8', shadow: '#2d3748', warm: '#fef3c7', glow: '#fde68a', tint: '#dce6f2' },
+    blue:  { skyTop: '#9fc5f0', skyMid: '#3b6ca8', stone: '#3c4c6b', shadow: '#0d1933', warm: '#bfdbfe', glow: '#ffd984', tint: '#6da2e0' },
+    green: { skyTop: '#b8e0cc', skyMid: '#3e7a5a', stone: '#345243', shadow: '#0b2217', warm: '#fde8aa', glow: '#fbbf24', tint: '#57ad7c' },
+    red:   { skyTop: '#f5cdb4', skyMid: '#a84b3e', stone: '#5e2c2b', shadow: '#220c0e', warm: '#ffe0a3', glow: '#fb923c', tint: '#d96b59' },
+    black: { skyTop: '#9aa0a8', skyMid: '#484a54', stone: '#2d2d35', shadow: '#0e0e13', warm: '#fcd98d', glow: '#f59e0b', tint: '#71717a' }
   };
   const p = palettes[card.bonus] || palettes.blue;
-  const variant = card.id % 2;
+  const uid = `art_${card.id}`;
+  const scene = card.id % 3;
 
-  if (card.tier === 3) {
-    // Tier III: Renaissance Noble / Merchant Prince Portrait Silhouette
+  // LEVEL I: Venetian Canal Vista, Bustling Marketplace Street, Merchant Workshop
+  if (card.tier === 1) {
+    if (scene === 0) {
+      // Venetian Canal Vista with domed basilica & gondola
+      return `<svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="${uid}_s" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${p.skyTop}"/>
+            <stop offset="48%" stop-color="${p.skyMid}"/>
+            <stop offset="100%" stop-color="${p.shadow}"/>
+          </linearGradient>
+          <linearGradient id="${uid}_w" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${p.warm}" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="${p.shadow}"/>
+          </linearGradient>
+        </defs>
+        <rect width="160" height="200" fill="url(#${uid}_s)"/>
+        <ellipse cx="102" cy="52" rx="42" ry="22" fill="#fff7e6" opacity="0.32"/>
+        <ellipse cx="48" cy="40" rx="34" ry="12" fill="#ffffff" opacity="0.22"/>
+        <path d="M88,118 L88,80 C88,58 128,58 128,80 L128,118 Z" fill="#e6dcc8"/>
+        <path d="M108,50 L108,63" stroke="#7d6448" stroke-width="2"/>
+        <circle cx="108" cy="49" r="3" fill="${p.glow}"/>
+        <rect x="82" y="84" width="52" height="54" fill="#d9cbb0"/>
+        <path d="M90,104 A5,6 0 0,1 100,104 L100,120 L90,120 Z" fill="#3a2f26" opacity="0.72"/>
+        <path d="M108,104 A5,6 0 0,1 118,104 L118,120 L108,120 Z" fill="#3a2f26" opacity="0.72"/>
+        <rect x="66" y="72" width="12" height="62" fill="#bfa78a"/>
+        <polygon points="64,72 72,50 80,72" fill="#7c4738"/>
+        <polygon points="0,34 52,66 52,150 0,168" fill="#8f624c"/>
+        <polygon points="0,34 52,66 52,72 0,41" fill="#5e3226"/>
+        <rect x="8" y="68" width="11" height="16" rx="2" fill="#2d1f19"/><rect x="27" y="80" width="10" height="14" rx="2" fill="${p.glow}" opacity="0.75"/>
+        <rect x="8" y="102" width="11" height="18" rx="2" fill="${p.glow}" opacity="0.6"/><rect x="27" y="112" width="10" height="16" rx="2" fill="#2d1f19"/>
+        <polygon points="160,52 132,76 132,148 160,158" fill="#6b4b3e"/>
+        <rect x="0" y="138" width="160" height="62" fill="url(#${uid}_w)"/>
+        <path d="M52,140 Q88,124 132,140 L132,149 Q88,136 52,149 Z" fill="#c8b99f" stroke="#594636" stroke-width="1"/>
+        <path d="M38,166 Q68,176 102,165 Q96,174 68,178 Q42,175 38,166 Z" fill="#171210"/>
+        <path d="M74,167 L78,154 L81,167 Z" fill="#171210"/>
+        <line x1="78" y1="158" x2="94" y2="174" stroke="#2c221d" stroke-width="1.2"/>
+        <g stroke="${p.warm}" stroke-width="1.2" opacity="0.48">
+          <line x1="18" y1="152" x2="48" y2="152"/><line x1="88" y1="150" x2="124" y2="150"/>
+          <line x1="112" y1="172" x2="146" y2="172"/><line x1="20" y1="186" x2="66" y2="186"/>
+        </g>
+      </svg>`;
+    }
+    if (scene === 1) {
+      // Bustling Renaissance Marketplace Street
+      return `<svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="${uid}_s" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${p.skyTop}"/>
+            <stop offset="55%" stop-color="${p.skyMid}"/>
+            <stop offset="100%" stop-color="${p.shadow}"/>
+          </linearGradient>
+        </defs>
+        <rect width="160" height="200" fill="url(#${uid}_s)"/>
+        <polygon points="0,24 64,74 64,158 0,188" fill="#a87c5b"/>
+        <polygon points="0,24 64,74 64,80 0,32" fill="#6b3428"/>
+        <polygon points="160,18 96,72 96,158 160,188" fill="#8b6246"/>
+        <polygon points="160,18 96,72 96,79 160,26" fill="#59281e"/>
+        <rect x="64" y="72" width="32" height="86" fill="#c9ae8c" opacity="0.88"/>
+        <path d="M71,158 L71,122 A9,10 0 0,1 89,122 L89,158 Z" fill="${p.shadow}" opacity="0.72"/>
+        <polygon points="0,188 64,152 96,152 160,188 160,200 0,200" fill="#4f433b"/>
+        <g stroke="#2c241e" stroke-width="0.9" opacity="0.5">
+          <line x1="20" y1="200" x2="72" y2="152"/><line x1="80" y1="200" x2="80" y2="152"/><line x1="140" y1="200" x2="88" y2="152"/>
+        </g>
+        <polygon points="4,126 42,134 38,148 0,141" fill="#8f2d24"/><polygon points="156,120 116,132 120,145 160,136" fill="#2c5942"/>
+        <rect x="10" y="66" width="12" height="19" fill="#2c201a"/><rect x="30" y="80" width="10" height="16" fill="${p.glow}" opacity="0.82"/>
+        <rect x="114" y="82" width="11" height="17" fill="${p.glow}" opacity="0.85"/><rect x="136" y="68" width="12" height="19" fill="#261a14"/>
+        <circle cx="52" cy="112" r="2.8" fill="#ffe4a1"/><circle cx="108" cy="114" r="2.8" fill="#ffe4a1"/>
+        <g fill="#211713">
+          <ellipse cx="48" cy="158" rx="4.5" ry="12"/><circle cx="48" cy="143" r="3.4"/>
+          <ellipse cx="102" cy="156" rx="4" ry="11"/><circle cx="102" cy="142" r="3"/>
+          <ellipse cx="122" cy="166" rx="5.2" ry="14"/><circle cx="122" cy="149" r="3.8"/>
+          <ellipse cx="76" cy="164" rx="3.4" ry="9"/><circle cx="76" cy="152" r="2.5"/>
+        </g>
+      </svg>`;
+    }
+    // Merchant Workshop Interior
     return `<svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <radialGradient id="halo_${card.id}" cx="50%" cy="38%" r="58%">
-          <stop offset="0%" stop-color="${p.warm}" stop-opacity="0.42"/>
-          <stop offset="100%" stop-color="${p.dark}" stop-opacity="0.92"/>
+        <radialGradient id="${uid}_l" cx="55%" cy="38%" r="65%">
+          <stop offset="0%" stop-color="#fff0c2" stop-opacity="0.95"/>
+          <stop offset="48%" stop-color="${p.skyMid}" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#17100c"/>
         </radialGradient>
       </defs>
-      <rect width="160" height="200" fill="url(#halo_${card.id})"/>
-      <path d="M12,200 C18,138 46,124 80,124 C114,124 142,138 148,200 Z" fill="${p.mid}" stroke="${p.acc}" stroke-width="2" opacity="0.92"/>
-      <path d="M46,134 Q80,158 114,134 L104,200 L56,200 Z" fill="${p.dark}" opacity="0.65"/>
-      <ellipse cx="80" cy="117" rx="28" ry="8" fill="#f1f5f9" opacity="0.86"/>
-      <ellipse cx="80" cy="82" rx="21" ry="26" fill="#dfb995"/>
-      <path d="M58,76 C58,50 102,50 102,76 C98,63 62,63 58,76 Z" fill="#2c1d14"/>
-      ${variant === 0
-        ? `<ellipse cx="80" cy="56" rx="27" ry="10" fill="${p.dark}" stroke="${p.acc}" stroke-width="1.5"/>`
-        : `<path d="M63,56 L70,44 L80,53 L90,44 L97,56 Z" fill="${p.acc}"/>`}
-      <circle cx="80" cy="148" r="5" fill="${p.acc}"/>
+      <rect width="160" height="200" fill="#231812"/>
+      <rect width="160" height="200" fill="url(#${uid}_l)"/>
+      <path d="M56,28 A34,36 0 0,1 124,28 L124,116 L56,116 Z" fill="${p.skyTop}" stroke="#4a2e1f" stroke-width="5"/>
+      <line x1="90" y1="0" x2="90" y2="116" stroke="#4a2e1f" stroke-width="3"/><line x1="56" y1="74" x2="124" y2="74" stroke="#4a2e1f" stroke-width="3"/>
+      <polygon points="56,116 124,116 160,185 18,185" fill="#fde3a7" opacity="0.16"/>
+      <rect x="0" y="0" width="160" height="16" fill="#2a1a10"/>
+      <rect x="0" y="138" width="160" height="62" fill="#422618"/><rect x="0" y="135" width="160" height="8" fill="#6b4029"/>
+      <path d="M84,135 L112,135 L112,118 L84,118 Z" fill="#efe2c4" stroke="#7c5636" stroke-width="1"/>
+      <path d="M40,136 L40,104 M28,112 L52,112" stroke="#d9b15f" stroke-width="2"/>
+      <circle cx="28" cy="119" r="5" fill="#d9b15f"/><circle cx="52" cy="119" r="5" fill="#d9b15f"/>
+      <ellipse cx="128" cy="126" rx="7" ry="11" fill="${p.tint}" opacity="0.88" stroke="#fff3c4" stroke-width="0.9"/>
+      <ellipse cx="70" cy="126" rx="5" ry="9" fill="#f59e0b" opacity="0.88"/>
+      <path d="M12,162 Q18,118 36,118 Q54,118 62,162 L62,200 L12,200 Z" fill="#1e1410"/>
+      <circle cx="37" cy="103" r="11" fill="#cfa078"/><path d="M26,99 C26,87 48,87 48,99 Z" fill="#3a2318"/>
     </svg>`;
   }
 
+  // LEVEL II: Cathedral Arches, Vaulted Library, Candlelit Merchant Map Chamber
   if (card.tier === 2) {
-    // Tier II: Renaissance Vaulted Colonnade & Cathedral Arches
+    if (scene === 0) {
+      // Cathedral Arches & Sunlit Cloister
+      return `<svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="${uid}_g" cx="54%" cy="44%" r="60%">
+            <stop offset="0%" stop-color="#fff4d1"/>
+            <stop offset="48%" stop-color="${p.skyMid}" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="${p.shadow}"/>
+          </radialGradient>
+        </defs>
+        <rect width="160" height="200" fill="url(#${uid}_g)"/>
+        <circle cx="80" cy="68" r="24" fill="${p.warm}" opacity="0.78" stroke="#59432c" stroke-width="3"/>
+        <circle cx="80" cy="68" r="16" fill="none" stroke="${p.tint}" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <path d="M0,200 L0,0 L160,0 L160,200 L128,200 L128,96 C128,50 32,50 32,96 L32,200 Z" fill="#2c241f" opacity="0.86"/>
+        <path d="M24,200 L24,96 C24,42 136,42 136,96 L136,200" fill="none" stroke="#c8ab7b" stroke-width="3" opacity="0.55"/>
+        <rect x="26" y="96" width="12" height="104" fill="#6b5642"/><rect x="122" y="96" width="12" height="104" fill="#6b5642"/>
+        <polygon points="0,200 32,158 128,158 160,200" fill="#3a2f28"/>
+        <g fill="#f0e2c8" opacity="0.34">
+          <polygon points="48,158 76,158 62,200 18,200"/><polygon points="86,158 112,158 142,200 98,200"/>
+        </g>
+        <polygon points="36,158 124,158 148,196 12,196" fill="${p.glow}" opacity="0.16"/>
+        <circle cx="80" cy="118" r="5" fill="#fff0b8" opacity="0.92"/>
+        <line x1="80" y1="0" x2="80" y2="114" stroke="#b08c4e" stroke-width="1"/>
+      </svg>`;
+    }
+    if (scene === 1) {
+      // Vaulted Scholar's Library
+      return `<svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="${uid}_v" cx="50%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#ffe7a8" stop-opacity="0.9"/>
+            <stop offset="52%" stop-color="#5e3e28"/>
+            <stop offset="100%" stop-color="#140c08"/>
+          </radialGradient>
+        </defs>
+        <rect width="160" height="200" fill="url(#${uid}_v)"/>
+        <path d="M52,22 C52,6 108,6 108,22 L108,122 L52,122 Z" fill="${p.skyTop}" opacity="0.88" stroke="#3b2517" stroke-width="3"/>
+        <polygon points="52,122 108,122 146,200 14,200" fill="#fde3a7" opacity="0.18"/>
+        <rect x="0" y="20" width="46" height="156" fill="#2d1a10"/><rect x="114" y="20" width="46" height="156" fill="#2d1a10"/>
+        <g stroke="#7a5130" stroke-width="1.6">
+          <line x1="0" y1="54" x2="46" y2="54"/><line x1="0" y1="88" x2="46" y2="88"/><line x1="0" y1="122" x2="46" y2="122"/>
+          <line x1="114" y1="54" x2="160" y2="54"/><line x1="114" y1="88" x2="160" y2="88"/><line x1="114" y1="122" x2="160" y2="122"/>
+        </g>
+        <g opacity="0.85">
+          <rect x="6" y="34" width="6" height="20" fill="#8f2d24"/><rect x="14" y="36" width="5" height="18" fill="#1e4d3a"/><rect x="22" y="32" width="7" height="22" fill="#29487d"/>
+          <rect x="120" y="68" width="6" height="20" fill="#a67c2e"/><rect x="129" y="66" width="7" height="22" fill="#7c2128"/><rect x="139" y="70" width="5" height="18" fill="#1e4d3a"/>
+          <rect x="8" y="102" width="7" height="20" fill="#a67c2e"/><rect x="18" y="100" width="5" height="22" fill="#7c2128"/>
+        </g>
+        <polygon points="18,162 142,162 154,200 6,200" fill="#4f2f1d"/>
+        <polygon points="56,158 104,158 112,174 48,174" fill="#f3e5c5"/>
+        <circle cx="122" cy="148" r="9" fill="#c9a56b" stroke="#593a1f" stroke-width="1"/>
+        <circle cx="38" cy="144" r="3" fill="#fff4bd"/><rect x="36.5" y="147" width="3" height="13" fill="#e6d3ad"/>
+      </svg>`;
+    }
+    // Candlelit Merchant Chamber / Scholars Studying Maps
     return `<svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="arch_${card.id}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="${p.sky}" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="${p.dark}" stop-opacity="0.95"/>
-        </linearGradient>
+        <radialGradient id="${uid}_c" cx="50%" cy="56%" r="58%">
+          <stop offset="0%" stop-color="#ffd97d" stop-opacity="0.95"/>
+          <stop offset="38%" stop-color="#b85d22" stop-opacity="0.68"/>
+          <stop offset="100%" stop-color="#170c09"/>
+        </radialGradient>
       </defs>
-      <rect width="160" height="200" fill="url(#arch_${card.id})"/>
-      <circle cx="82" cy="96" r="44" fill="${p.warm}" opacity="0.32"/>
-      <path d="M0,200 L0,30 L160,30 L160,200 L124,200 L124,95 A44,44 0 0,0 36,95 L36,200 Z" fill="${p.dark}" opacity="0.72"/>
-      <rect x="28" y="95" width="12" height="105" fill="${p.mid}" opacity="0.75"/>
-      <rect x="120" y="95" width="12" height="105" fill="${p.mid}" opacity="0.75"/>
-      <path d="M22,168 L138,168 L156,200 L4,200 Z" fill="${p.mid}" opacity="0.45"/>
-      <circle cx="80" cy="145" r="9" fill="${p.warm}" opacity="0.35"/>
+      <rect width="160" height="200" fill="#1c110d"/>
+      <rect width="160" height="200" fill="url(#${uid}_c)"/>
+      <path d="M10,200 L10,36 C10,12 150,12 150,36 L150,200" fill="none" stroke="#593923" stroke-width="4" opacity="0.6"/>
+      <polygon points="8,144 152,144 160,200 0,200" fill="#3a2014"/>
+      <polygon points="36,138 124,138 138,164 22,164" fill="#f0d9ab" stroke="#946234" stroke-width="1"/>
+      <path d="M52,150 Q80,142 110,152" stroke="#8a5a32" stroke-width="1" fill="none"/>
+      <circle cx="80" cy="134" r="14" fill="#ffdf80" opacity="0.45"/>
+      <rect x="78" y="128" width="4" height="12" fill="#f7e7c1"/><ellipse cx="80" cy="125" rx="3" ry="5" fill="#fff9db"/>
+      <path d="M14,158 C18,116 38,104 54,108 L64,156 L14,156 Z" fill="#6b2220"/>
+      <circle cx="44" cy="94" r="12" fill="#d9a176"/><path d="M31,90 C31,74 58,76 57,91 Z" fill="#3d1715"/>
+      <path d="M146,158 C142,116 122,104 106,108 L96,156 L146,156 Z" fill="#2c1d18"/>
+      <circle cx="116" cy="95" r="11.5" fill="#cfa078"/><path d="M104,91 C104,77 128,77 128,92 Z" fill="#1e1612"/>
     </svg>`;
   }
 
-  // Tier I: Venetian Canal / Palazzo Street / Workshop Scene
+  // LEVEL III: Lantern-lit Mining Cavern, Grand Palazzo Hall, Royal Court Scene
+  if (scene === 0) {
+    // Mining Cavern Tunnel with Hanging Lanterns
+    return `<svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="${uid}_m" cx="52%" cy="46%" r="62%">
+          <stop offset="0%" stop-color="${p.skyTop}" stop-opacity="0.88"/>
+          <stop offset="45%" stop-color="${p.stone}"/>
+          <stop offset="100%" stop-color="#0b0c10"/>
+        </radialGradient>
+        <radialGradient id="${uid}_lt" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff4bf"/>
+          <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="160" height="200" fill="url(#${uid}_m)"/>
+      <path d="M0,0 L48,0 L28,78 L42,138 L0,185 Z" fill="#16181f"/>
+      <path d="M160,0 L114,0 L132,74 L118,142 L160,185 Z" fill="#16181f"/>
+      <path d="M36,200 L66,108 L98,108 L128,200 Z" fill="#23242b"/>
+      <line x1="28" y1="36" x2="132" y2="36" stroke="#4f3320" stroke-width="8"/>
+      <line x1="36" y1="36" x2="36" y2="180" stroke="#422a19" stroke-width="7"/>
+      <line x1="124" y1="36" x2="124" y2="180" stroke="#422a19" stroke-width="7"/>
+      <circle cx="52" cy="78" r="22" fill="url(#${uid}_lt)"/>
+      <circle cx="52" cy="78" r="3.4" fill="#fff8d6"/>
+      <line x1="52" y1="38" x2="52" y2="75" stroke="#2c241f" stroke-width="1.2"/>
+      <circle cx="106" cy="96" r="17" fill="url(#${uid}_lt)"/>
+      <circle cx="106" cy="96" r="2.8" fill="#fff8d6"/>
+      <polygon points="16,138 24,132 22,146" fill="${p.tint}" opacity="0.88"/>
+      <polygon points="136,120 146,112 142,128" fill="${p.tint}" opacity="0.88"/>
+      <polygon points="128,154 138,146 136,162" fill="${p.tint}" opacity="0.72"/>
+      <g fill="#181210">
+        <ellipse cx="78" cy="148" rx="7" ry="16"/><circle cx="78" cy="127" r="5"/>
+        <line x1="68" y1="142" x2="94" y2="122" stroke="#181210" stroke-width="2.5"/>
+      </g>
+    </svg>`;
+  }
+  if (scene === 1) {
+    // Grand Palazzo Hall with Marble Columns & Chandelier
+    return `<svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="${uid}_p" cx="50%" cy="34%" r="68%">
+          <stop offset="0%" stop-color="#fff0c4"/>
+          <stop offset="48%" stop-color="${p.skyMid}" stop-opacity="0.78"/>
+          <stop offset="100%" stop-color="${p.shadow}"/>
+        </radialGradient>
+      </defs>
+      <rect width="160" height="200" fill="url(#${uid}_p)"/>
+      <rect x="0" y="0" width="160" height="32" fill="#4f3518"/>
+      <g stroke="#d9b15f" stroke-width="1.2" opacity="0.65">
+        <rect x="12" y="6" width="32" height="18" fill="none"/><rect x="64" y="6" width="32" height="18" fill="none"/><rect x="116" y="6" width="32" height="18" fill="none"/>
+      </g>
+      <rect x="18" y="32" width="14" height="132" fill="#e6dcc6"/><rect x="128" y="32" width="14" height="132" fill="#e6dcc6"/>
+      <rect x="44" y="38" width="9" height="122" fill="#c7bba2"/><rect x="107" y="38" width="9" height="122" fill="#c7bba2"/>
+      <path d="M58,156 L58,80 A22,22 0 0,1 102,80 L102,156 Z" fill="${p.skyTop}" opacity="0.82"/>
+      <path d="M0,32 Q26,88 0,126 Z" fill="#6b1d20" opacity="0.85"/><path d="M160,32 Q134,88 160,126 Z" fill="#6b1d20" opacity="0.85"/>
+      <polygon points="0,160 160,160 160,200 0,200" fill="#2c241e"/>
+      <g fill="#ede0c7" opacity="0.45">
+        <polygon points="40,160 80,160 60,200 0,200"/><polygon points="80,160 120,160 160,200 100,200"/>
+      </g>
+      <line x1="80" y1="0" x2="80" y2="56" stroke="#d9b15f" stroke-width="1.5"/>
+      <path d="M56,56 Q80,68 104,56" stroke="#d9b15f" stroke-width="2" fill="none"/>
+      <circle cx="58" cy="54" r="3.5" fill="#fff8d6"/><circle cx="80" cy="61" r="4" fill="#fff8d6"/><circle cx="102" cy="54" r="3.5" fill="#fff8d6"/>
+    </svg>`;
+  }
+  // Royal Court Throne Chamber
   return `<svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice">
     <defs>
-      <linearGradient id="sky_${card.id}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="${p.warm}" stop-opacity="0.62"/>
-        <stop offset="60%" stop-color="${p.mid}" stop-opacity="0.6"/>
-        <stop offset="100%" stop-color="${p.dark}" stop-opacity="0.95"/>
-      </linearGradient>
+      <radialGradient id="${uid}_r" cx="50%" cy="38%" r="64%">
+        <stop offset="0%" stop-color="#ffeab3"/>
+        <stop offset="48%" stop-color="${p.skyMid}" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="${p.shadow}"/>
+      </radialGradient>
     </defs>
-    <rect width="160" height="200" fill="url(#sky_${card.id})"/>
-    <polygon points="0,68 54,92 54,175 0,185" fill="${p.dark}" opacity="0.68"/>
-    <polygon points="160,58 104,88 104,175 160,185" fill="${p.dark}" opacity="0.75"/>
-    <path d="M68,125 L80,82 L92,125 Z" fill="${p.mid}" opacity="0.7"/>
-    <circle cx="80" cy="122" r="14" fill="${p.dark}" opacity="0.55"/>
-    <rect x="0" y="168" width="160" height="32" fill="${p.sky}" opacity="0.32"/>
-    <path d="M52,182 Q80,192 108,182" stroke="${p.warm}" stroke-width="2" fill="none" opacity="0.65"/>
+    <rect width="160" height="200" fill="url(#${uid}_r)"/>
+    <path d="M0,200 L0,0 L160,0 L160,200 L126,200 L126,74 C126,34 34,34 34,74 L34,200 Z" fill="#241918" opacity="0.82"/>
+    <path d="M52,32 L108,32 L116,144 L44,144 Z" fill="#6b1d24" stroke="#d9b15f" stroke-width="1.4"/>
+    <polygon points="62,24 80,14 98,24 94,34 66,34" fill="#e6b952"/>
+    <polygon points="28,176 132,176 150,200 10,200" fill="#4a1d1f"/>
+    <rect x="44" y="158" width="72" height="10" fill="#6b322b"/><rect x="34" y="168" width="92" height="10" fill="#522521"/>
+    <path d="M64,158 L64,104 C64,92 96,92 96,104 L96,158 Z" fill="#1e1513" stroke="#d9b15f" stroke-width="1.2"/>
+    <circle cx="80" cy="96" r="10.5" fill="#e3b68d"/>
+    <path d="M70,86 L74,77 L80,83 L86,77 L90,86 Z" fill="#f4d284"/>
+    <ellipse cx="42" cy="148" rx="9" ry="20" fill="#18233a"/><circle cx="42" cy="123" r="6" fill="#d9b08a"/>
+    <ellipse cx="118" cy="148" rx="9" ry="20" fill="#3a1c1e"/><circle cx="118" cy="123" r="6" fill="#d9b08a"/>
   </svg>`;
 }
 
+// 10 Distinct Renaissance Oil-Painting Noble Portraits matching ALL_NOBLES
 function noblePortraitSVG(noble) {
-  return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+  const profiles = {
+    N1:  { bg1: '#593338', bg2: '#140c0f', robe: '#1c1921', trim: '#e6be6a', skin: '#e6c2a2', hair: '#593524', style: 'stuartCap', ruff: true,  beard: false, jewel: '#f4d284' },
+    N2:  { bg1: '#63412b', bg2: '#170f0b', robe: '#6b1c24', trim: '#f2ca6b', skin: '#e5bf9d', hair: '#402619', style: 'crown',     ruff: false, beard: false, jewel: '#dc2626' },
+    N3:  { bg1: '#3b4036', bg2: '#121310', robe: '#1b1d21', trim: '#8c7244', skin: '#d8b08e', hair: '#2c221b', style: 'flatCap',   ruff: false, beard: false, jewel: null },
+    N4:  { bg1: '#234247', bg2: '#0b1519', robe: '#7a1f24', trim: '#f2cf78', skin: '#d6a47d', hair: '#2c1c13', style: 'turban',    ruff: false, beard: true,  jewel: '#22c55e' },
+    N5:  { bg1: '#5e2e24', bg2: '#170c0b', robe: '#61191d', trim: '#f2cf78', skin: '#e3b38c', hair: '#753920', style: 'tudorCap',  ruff: false, beard: true,  jewel: '#2563eb' },
+    N6:  { bg1: '#383a47', bg2: '#0f1014', robe: '#1a1a21', trim: '#e0b860', skin: '#dfc0a0', hair: '#3d281c', style: 'flatCap',   ruff: true,  beard: true,  jewel: '#facc15' },
+    N7:  { bg1: '#422c38', bg2: '#120c10', robe: '#1b171f', trim: '#d9b15f', skin: '#e8c9ad', hair: '#2b1b14', style: 'frenchHood',ruff: true,  beard: false, jewel: '#f8fafc' },
+    N8:  { bg1: '#294537', bg2: '#0c1611', robe: '#194d35', trim: '#f0ca72', skin: '#e7c5a4', hair: '#4a2e1f', style: 'gableHood', ruff: false, beard: false, jewel: '#f4d284' },
+    N9:  { bg1: '#543526', bg2: '#140c0a', robe: '#7d2028', trim: '#f2cf78', skin: '#deb490', hair: '#382216', style: 'tudorCap',  ruff: false, beard: true,  jewel: '#e2e8f0' },
+    N10: { bg1: '#2e3b52', bg2: '#0d111a', robe: '#1d3561', trim: '#e6c57a', skin: '#ebcab0', hair: '#523420', style: 'frenchHood',ruff: true,  beard: false, jewel: '#93c5fd' }
+  };
+  const p = profiles[noble.id] || profiles.N1;
+  const uid = `nb_${noble.id}`;
+
+  let headgear = '';
+  if (p.style === 'stuartCap') {
+    headgear = `<path d="M40,26 C40,12 72,12 72,26 C64,17 48,17 40,26 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9"/><circle cx="56" cy="18" r="2.2" fill="#f4d284"/>`;
+  } else if (p.style === 'crown') {
+    headgear = `<path d="M39,24 L42,10 L49,18 L56,8 L63,18 L70,10 L73,24 Z" fill="url(#${uid}_g)" stroke="#fff0b8" stroke-width="0.7"/><circle cx="56" cy="19" r="2" fill="#dc2626"/>`;
+  } else if (p.style === 'turban') {
+    headgear = `<ellipse cx="56" cy="18" rx="22" ry="14" fill="#f1ece1" stroke="#c9b99c" stroke-width="1"/><path d="M36,20 Q56,8 76,20" fill="none" stroke="#c9b99c" stroke-width="1"/><path d="M38,14 Q56,22 74,14" fill="none" stroke="#d9cbb0" stroke-width="1"/><ellipse cx="56" cy="14" rx="3.4" ry="4.5" fill="${p.jewel}" stroke="#f4d284" stroke-width="1"/>`;
+  } else if (p.style === 'tudorCap') {
+    headgear = `<ellipse cx="56" cy="18" rx="24" ry="8.5" fill="#1e1514" stroke="${p.trim}" stroke-width="1.2"/><path d="M68,14 Q82,9 84,21" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0.88"/>`;
+  } else if (p.style === 'flatCap') {
+    headgear = `<path d="M36,24 C36,11 76,11 76,24 Z" fill="#1a1617" stroke="${p.trim}" stroke-width="0.8"/><ellipse cx="56" cy="24" rx="20" ry="4" fill="#121011"/>`;
+  } else if (p.style === 'frenchHood') {
+    headgear = `<path d="M36,36 C36,11 76,11 76,36" fill="#16131a" stroke="#f8fafc" stroke-width="1.8"/><path d="M40,28 C40,14 72,14 72,28" fill="none" stroke="${p.trim}" stroke-width="1.5"/>`;
+  } else {
+    headgear = `<polygon points="36,32 42,13 56,8 70,13 76,32 68,26 56,16 44,26" fill="url(#${uid}_g)" stroke="#4a3110" stroke-width="0.8"/>`;
+  }
+
+  return `<svg viewBox="0 0 112 82" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
     <defs>
-      <radialGradient id="nb_${noble.id}" cx="62%" cy="36%" r="60%">
-        <stop offset="0%" stop-color="#e7c37a" stop-opacity="0.35"/>
-        <stop offset="100%" stop-color="#191311" stop-opacity="0.9"/>
+      <radialGradient id="${uid}_bg" cx="50%" cy="38%" r="64%">
+        <stop offset="0%" stop-color="${p.bg1}"/>
+        <stop offset="100%" stop-color="${p.bg2}"/>
       </radialGradient>
+      <linearGradient id="${uid}_g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff0b8"/>
+        <stop offset="50%" stop-color="#d4a44a"/>
+        <stop offset="100%" stop-color="#704a12"/>
+      </linearGradient>
     </defs>
-    <rect width="120" height="90" fill="url(#nb_${noble.id})"/>
-    <path d="M36,90 C42,60 56,54 72,54 C88,54 102,60 108,90 Z" fill="#5c2822" stroke="#d9b15f" stroke-width="1.2"/>
-    <ellipse cx="72" cy="51" rx="16" ry="5" fill="#f1f5f9" opacity="0.88"/>
-    <ellipse cx="72" cy="34" rx="11" ry="14" fill="#dfb895"/>
-    <path d="M60,30 C60,17 84,17 84,30 Z" fill="#2d1e16"/>
+    <rect width="112" height="82" fill="url(#${uid}_bg)"/>
+    <ellipse cx="56" cy="34" rx="34" ry="28" fill="${p.trim}" opacity="0.12"/>
+    <path d="M16,84 C20,56 36,48 56,48 C76,48 92,56 96,84 Z" fill="${p.robe}" stroke="${p.trim}" stroke-width="1.3"/>
+    <path d="M36,52 Q56,64 76,52 L68,84 L44,84 Z" fill="rgba(0,0,0,0.34)"/>
+    <path d="M34,54 Q56,68 78,54" fill="none" stroke="${p.trim}" stroke-width="1.8" stroke-dasharray="3 2" opacity="0.88"/>
+    ${p.jewel ? `<circle cx="56" cy="64" r="3.2" fill="${p.jewel}" stroke="#fff3c4" stroke-width="0.9"/>` : ''}
+    ${p.ruff ? `<ellipse cx="56" cy="49" rx="19" ry="6.2" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>` : `<path d="M44,48 Q56,56 68,48" fill="none" stroke="#f1ece1" stroke-width="2.5" opacity="0.85"/>`}
+    <rect x="51" y="40" width="10" height="10" fill="${p.skin}"/>
+    <ellipse cx="56" cy="31" rx="11.5" ry="14.5" fill="${p.skin}"/>
+    <ellipse cx="56" cy="31" rx="11.5" ry="14.5" fill="rgba(0,0,0,0.08)"/>
+    <path d="M44,29 C44,16 68,16 68,29 C65,22 47,22 44,29 Z" fill="${p.hair}"/>
+    ${p.beard ? `<path d="M46,35 C46,46 66,46 66,35 C63,40 49,40 46,35 Z" fill="${p.hair}"/>` : ''}
+    <g fill="#2d1e16">
+      <ellipse cx="51.5" cy="30.5" rx="1.4" ry="1.1"/><ellipse cx="60.5" cy="30.5" rx="1.4" ry="1.1"/>
+      <path d="M49,27.8 Q51.5,26.6 54,27.8 M58,27.8 Q60.5,26.6 63,27.8" stroke="#2d1e16" stroke-width="0.8" fill="none"/>
+    </g>
+    <path d="M56,30.5 L55,35 L57.5,35" stroke="rgba(120,70,45,0.45)" stroke-width="0.9" fill="none"/>
+    <path d="M52.5,38.8 Q56,40.4 59.5,38.8" stroke="#8a443c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    ${headgear}
+    <rect x="3" y="3" width="106" height="76" rx="6" fill="none" stroke="url(#${uid}_g)" stroke-width="1" opacity="0.58"/>
   </svg>`;
 }
 
@@ -2457,11 +3114,15 @@ function makeFlyingCardNode(bonusColor, tier, vp = 0, w = 92, h = 118, goldenGlo
   wrap.style.boxShadow = goldenGlow
     ? '0 0 26px rgba(244,210,132,0.85), 0 18px 36px rgba(0,0,0,0.85)'
     : '0 18px 34px rgba(0,0,0,0.8)';
-  wrap.innerHTML = `
+  wrap.innerHTML = goldenGlow
+    ? `<div class="card-art-layer">${deckBackSVG(tier || 3)}</div>`
+    : `
+    <div class="card-art-layer">${cardArtworkSVG({ id: (tier || 1) * 7, tier: tier || 1, bonus: bonusColor || 'blue' })}</div>
     <div class="card-vignette"></div>
+    <div class="card-filigree-frame">${cardFiligreeFrameSVG()}</div>
     <div class="card-top-bar">
-      <div class="card-vp-num">${vp > 0 ? vp : ''}</div>
-      <div class="card-bonus-gem">${gemSVG(bonusColor || 'gold', 20)}</div>
+      <div class="card-vp-badge">${vp > 0 ? vpLaurelSVG(vp, 30) : ''}</div>
+      <div class="card-bonus-gem">${gemSVG(bonusColor || 'gold', 22)}</div>
     </div>
   `;
   return wrap;
@@ -4238,13 +4899,18 @@ function renderCardHTML(card, viewerPlayer, extraAttrs = '', extraClass = '') {
     .map(c => `<div class="cost-pip gem-bg-${c}">${card.cost[c]}</div>`)
     .join('');
 
+  const vpBadgeHTML = card.vp > 0
+    ? `<div class="card-vp-badge">${vpLaurelSVG(card.vp, 32)}</div>`
+    : `<div class="card-vp-num"></div>`;
+
   return `
     <div class="dev-card theme-${card.bonus} ${affordClass} ${extraClass}" ${extraAttrs}>
       <div class="card-art-layer">${cardArtworkSVG(card)}</div>
       <div class="card-vignette"></div>
+      <div class="card-filigree-frame">${cardFiligreeFrameSVG()}</div>
       <div class="card-top-bar">
-        <div class="card-vp-num">${card.vp > 0 ? card.vp : ''}</div>
-        <div class="card-bonus-gem">${gemSVG(card.bonus, 22)}</div>
+        ${vpBadgeHTML}
+        <div class="card-bonus-gem">${gemSVG(card.bonus, 24)}</div>
       </div>
       <div class="card-costs-stack">${costPips}</div>
     </div>
@@ -4509,10 +5175,10 @@ function renderAll() {
         <div class="noble-tile ${missingTotal <= 2 ? 'close-claim' : ''} ${hideDuringDeal ? 'concealed-deal' : ''}"
              id="nobleTile-${noble.id}" title="${escapeHTML(noble.name)} (3 VP)">
           <div class="noble-art-bg">${noblePortraitSVG(noble)}</div>
-          <div class="noble-top">
-            <div class="noble-vp-laurel">3</div>
+          <div class="noble-bottom-bar">
+            <div class="noble-reqs">${reqPips}</div>
+            <div class="noble-vp-laurel">${vpLaurelSVG(noble.vp || 3, 28)}</div>
           </div>
-          <div class="noble-reqs">${reqPips}</div>
         </div>
       `;
     }).join('');
@@ -4534,9 +5200,9 @@ function renderAll() {
       <div class="level-deck-slot ${deckCnt === 0 || viewState.isIdle ? 'empty' : ''}"
            id="deckPile-${tier}" onclick="onDeckClick(${tier})"
            title="Level ${roman(tier)} Deck (${deckCnt} remaining — click to blind-reserve)">
-        <span class="level-word">LEVEL</span>
-        <span class="level-roman">${roman(tier)}</span>
-        <span class="level-count-badge">(${deckCnt})</span>
+        ${deckBackSVG(tier)}
+        <span class="level-tier-tag">${roman(tier)}</span>
+        <span class="level-count-badge">${deckCnt}</span>
       </div>
     `;
 
@@ -4574,7 +5240,7 @@ function renderAll() {
            data-color="${color}"
            onclick="onBankChipClick('${color}')"
            title="${COLOR_META[color].name} (${viewState.bank[color]} available)">
-        ${glossyChipSVG(color, 58)}
+        ${glossyChipSVG(color, 60)}
         <div class="chip-qty-badge">${rem}</div>
         ${selectedCnt > 0 ? `<div class="chip-staged-pill">+${selectedCnt}</div>` : ''}
       </div>
@@ -4678,10 +5344,10 @@ function onDeckClick(tier) {
 
   document.getElementById('cardModalTitle').textContent = `Blind-Reserve Level ${roman(tier)} Card`;
   document.getElementById('cardModalPreview').innerHTML = `
-    <div class="level-deck-slot" style="width:120px; height:150px; background:rgba(255,255,255,0.04); border:1px solid var(--hairline-strong); cursor:default;">
-      <span class="level-word">LEVEL</span>
-      <span class="level-roman">${roman(tier)}</span>
-      <span class="level-count-badge">(${viewState.deckCounts[tier]})</span>
+    <div class="level-deck-slot" style="width:120px; height:156px; cursor:default;">
+      ${deckBackSVG(tier)}
+      <span class="level-tier-tag" style="font-size:0.78rem;">${roman(tier)}</span>
+      <span class="level-count-badge">${viewState.deckCounts[tier]}</span>
     </div>
   `;
   const goldMsg = viewState.bank.gold > 0
@@ -4814,10 +5480,12 @@ function openNobleChoiceModal(eligible) {
       .map(([col, cnt]) => `<div class="noble-req-pip gem-bg-${col} met">${cnt}</div>`)
       .join('');
     return `
-      <div class="noble-tile close-claim" style="cursor:pointer;" onclick="selectHumanNoble('${noble.id}')">
+      <div class="noble-tile close-claim" style="cursor:pointer;" onclick="selectHumanNoble('${noble.id}')" title="${escapeHTML(noble.name)} (3 VP)">
         <div class="noble-art-bg">${noblePortraitSVG(noble)}</div>
-        <div class="noble-top"><div class="noble-vp-laurel">3</div></div>
-        <div class="noble-reqs">${reqPips}</div>
+        <div class="noble-bottom-bar">
+          <div class="noble-reqs">${reqPips}</div>
+          <div class="noble-vp-laurel">${vpLaurelSVG(noble.vp || 3, 28)}</div>
+        </div>
       </div>
     `;
   }).join('');
