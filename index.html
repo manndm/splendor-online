@@ -839,24 +839,35 @@
     pointer-events: none !important;
   }
 
-  /* 3D Flip-In Replenish Animation from Deck */
+  /* 3D Flip-In Replenish Animation from Deck + Subtle Fade-In on Landing */
   @keyframes cardFlipSettle {
     0% {
-      opacity: 0.3;
       transform: translateX(-34px) perspective(640px) rotateY(88deg) scale(0.92);
     }
     68% {
-      opacity: 1;
       transform: translateX(3px) perspective(640px) rotateY(-6deg) scale(1.02);
     }
     100% {
-      opacity: 1;
       transform: translateX(0) perspective(640px) rotateY(0deg) scale(1);
     }
   }
 
+  @keyframes cardReplenishFade {
+    0% {
+      opacity: 0;
+    }
+    35% {
+      opacity: 0.45;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
   .dev-card.flip-replenish {
-    animation: cardFlipSettle 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation:
+      cardFlipSettle 0.48s cubic-bezier(0.22, 1, 0.36, 1) backwards,
+      cardReplenishFade 0.62s ease-out backwards;
   }
 
   .card-art-layer {
@@ -2586,7 +2597,7 @@ function runDealTableCeremony(onFinished) {
           if (domCard) {
             domCard.classList.remove('concealed-deal');
             domCard.classList.add('flip-replenish');
-            setTimeout(() => domCard.classList.remove('flip-replenish'), 500);
+            setTimeout(() => domCard.classList.remove('flip-replenish'), 640);
           }
         }
       });
