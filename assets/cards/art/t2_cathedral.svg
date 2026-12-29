@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="art_0_g" cx="54%" cy="44%" r="60%">
+            <stop offset="0%" stop-color="#fff4d1"/>
+            <stop offset="48%" stop-color="#3e7a5a" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#0b2217"/>
+          </radialGradient>
+        </defs>
+        <rect width="160" height="200" fill="url(#art_0_g)"/>
+        <circle cx="80" cy="68" r="24" fill="#fde8aa" opacity="0.78" stroke="#59432c" stroke-width="3"/>
+        <circle cx="80" cy="68" r="16" fill="none" stroke="#57ad7c" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <path d="M0,200 L0,0 L160,0 L160,200 L128,200 L128,96 C128,50 32,50 32,96 L32,200 Z" fill="#2c241f" opacity="0.86"/>
+        <path d="M24,200 L24,96 C24,42 136,42 136,96 L136,200" fill="none" stroke="#c8ab7b" stroke-width="3" opacity="0.55"/>
+        <rect x="26" y="96" width="12" height="104" fill="#6b5642"/><rect x="122" y="96" width="12" height="104" fill="#6b5642"/>
+        <polygon points="0,200 32,158 128,158 160,200" fill="#3a2f28"/>
+        <g fill="#f0e2c8" opacity="0.34">
+          <polygon points="48,158 76,158 62,200 18,200"/><polygon points="86,158 112,158 142,200 98,200"/>
+        </g>
+        <polygon points="36,158 124,158 148,196 12,196" fill="#fbbf24" opacity="0.16"/>
+        <circle cx="80" cy="118" r="5" fill="#fff0b8" opacity="0.92"/>
+        <line x1="80" y1="0" x2="80" y2="114" stroke="#b08c4e" stroke-width="1"/>
+      </svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="art_0_s" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9fc5f0"/>
+            <stop offset="48%" stop-color="#3b6ca8"/>
+            <stop offset="100%" stop-color="#0d1933"/>
+          </linearGradient>
+          <linearGradient id="art_0_w" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#bfdbfe" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#0d1933"/>
+          </linearGradient>
+        </defs>
+        <rect width="160" height="200" fill="url(#art_0_s)"/>
+        <ellipse cx="102" cy="52" rx="42" ry="22" fill="#fff7e6" opacity="0.32"/>
+        <ellipse cx="48" cy="40" rx="34" ry="12" fill="#ffffff" opacity="0.22"/>
+        <path d="M88,118 L88,80 C88,58 128,58 128,80 L128,118 Z" fill="#e6dcc8"/>
+        <path d="M108,50 L108,63" stroke="#7d6448" stroke-width="2"/>
+        <circle cx="108" cy="49" r="3" fill="#ffd984"/>
+        <rect x="82" y="84" width="52" height="54" fill="#d9cbb0"/>
+        <path d="M90,104 A5,6 0 0,1 100,104 L100,120 L90,120 Z" fill="#3a2f26" opacity="0.72"/>
+        <path d="M108,104 A5,6 0 0,1 118,104 L118,120 L108,120 Z" fill="#3a2f26" opacity="0.72"/>
+        <rect x="66" y="72" width="12" height="62" fill="#bfa78a"/>
+        <polygon points="64,72 72,50 80,72" fill="#7c4738"/>
+        <polygon points="0,34 52,66 52,150 0,168" fill="#8f624c"/>
+        <polygon points="0,34 52,66 52,72 0,41" fill="#5e3226"/>
+        <rect x="8" y="68" width="11" height="16" rx="2" fill="#2d1f19"/><rect x="27" y="80" width="10" height="14" rx="2" fill="#ffd984" opacity="0.75"/>
+        <rect x="8" y="102" width="11" height="18" rx="2" fill="#ffd984" opacity="0.6"/><rect x="27" y="112" width="10" height="16" rx="2" fill="#2d1f19"/>
+        <polygon points="160,52 132,76 132,148 160,158" fill="#6b4b3e"/>
+        <rect x="0" y="138" width="160" height="62" fill="url(#art_0_w)"/>
+        <path d="M52,140 Q88,124 132,140 L132,149 Q88,136 52,149 Z" fill="#c8b99f" stroke="#594636" stroke-width="1"/>
+        <path d="M38,166 Q68,176 102,165 Q96,174 68,178 Q42,175 38,166 Z" fill="#171210"/>
+        <path d="M74,167 L78,154 L81,167 Z" fill="#171210"/>
+        <line x1="78" y1="158" x2="94" y2="174" stroke="#2c221d" stroke-width="1.2"/>
+        <g stroke="#bfdbfe" stroke-width="1.2" opacity="0.48">
+          <line x1="18" y1="152" x2="48" y2="152"/><line x1="88" y1="150" x2="124" y2="150"/>
+          <line x1="112" y1="172" x2="146" y2="172"/><line x1="20" y1="186" x2="66" y2="186"/>
+        </g>
+      </svg>

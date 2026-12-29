@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="cFilG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f7dfa0"/>
+        <stop offset="50%" stop-color="#c49540"/>
+        <stop offset="100%" stop-color="#7c5718"/>
+      </linearGradient>
+    </defs>
+    <rect x="4" y="4" width="152" height="192" rx="7" fill="none" stroke="url(#cFilG)" stroke-width="1.2" opacity="0.62"/>
+    <rect x="7" y="7" width="146" height="186" rx="5" fill="none" stroke="rgba(255,235,176,0.28)" stroke-width="0.7"/>
+    <g fill="none" stroke="url(#cFilG)" stroke-width="1.15" stroke-linecap="round" opacity="0.88">
+      <path d="M4,22 C4,10 10,4 22,4 M9,14 C10,10 12,9 15,8.5"/>
+      <path d="M138,4 C150,4 156,10 156,22 M145,8.5 C148,9 150,10 151,14"/>
+      <path d="M4,178 C4,190 10,196 22,196 M9,186 C10,190 12,191 15,191.5"/>
+      <path d="M138,196 C150,196 156,190 156,178 M145,191.5 C148,191 150,190 151,186"/>
+    </g>
+    <g fill="#f5d98e" opacity="0.8">
+      <circle cx="8" cy="8" r="1.4"/><circle cx="152" cy="8" r="1.4"/>
+      <circle cx="8" cy="192" r="1.4"/><circle cx="152" cy="192" r="1.4"/>
+    </g>
+  </svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+    <defs>
+      <linearGradient id="chip_gold_rim" x1="0.1" y1="0.05" x2="0.92" y2="0.95">
+        <stop offset="0%" stop-color="#fff3ba"/>
+        <stop offset="48%" stop-color="#d9a432"/>
+        <stop offset="100%" stop-color="#6b420a"/>
+      </linearGradient>
+      <radialGradient id="chip_gold_gem" cx="34%" cy="28%" r="74%">
+        <stop offset="0%" stop-color="#fff9d6"/>
+        <stop offset="46%" stop-color="#eab308"/>
+        <stop offset="78%" stop-color="#ca8a04"/>
+        <stop offset="100%" stop-color="#6b3f08"/>
+      </radialGradient>
+      <linearGradient id="chip_gold_star" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fffce0"/>
+        <stop offset="50%" stop-color="#f5c23b"/>
+        <stop offset="100%" stop-color="#9e6311"/>
+      </linearGradient>
+    </defs>
+    <circle cx="32" cy="32" r="30.8" fill="url(#chip_gold_rim)" stroke="rgba(255,255,255,0.42)" stroke-width="0.9"/>
+    <circle cx="32" cy="32" r="28.3" fill="#85530d" stroke="#784a0b" stroke-width="0.8"/>
+    <circle cx="32" cy="32" r="23.4" fill="url(#chip_gold_rim)"/>
+    <circle cx="58.80" cy="32.00" r="1.15" fill="#fff2b2" opacity="0.92"/><path d="M56.20,32.00 Q55.96,36.61 54.36,41.26" stroke="#fff2b2" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="56.76" cy="42.26" r="0.8" fill="#fff2b2" opacity="0.92"/><circle cx="50.95" cy="50.95" r="1.15" fill="#fff2b2" opacity="0.92"/><path d="M49.11,49.11 Q45.68,52.20 41.26,54.36" stroke="#fff2b2" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="42.26" cy="56.76" r="0.8" fill="#fff2b2" opacity="0.92"/><circle cx="32.00" cy="58.80" r="1.15" fill="#fff2b2" opacity="0.92"/><path d="M32.00,56.20 Q27.39,55.96 22.74,54.36" stroke="#fff2b2" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="21.74" cy="56.76" r="0.8" fill="#fff2b2" opacity="0.92"/><circle cx="13.05" cy="50.95" r="1.15" fill="#fff2b2" opacity="0.92"/><path d="M14.89,49.11 Q11.80,45.68 9.64,41.26" stroke="#fff2b2" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="7.24" cy="42.26" r="0.8" fill="#fff2b2" opacity="0.92"/><circle cx="5.20" cy="32.00" r="1.15" fill="#fff2b2" opacity="0.92"/><path d="M7.80,32.00 Q8.04,27.39 9.64,22.74" stroke="#fff2b2" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="7.24" cy="21.74" r="0.8" fill="#fff2b2" opacity="0.92"/><circle cx="13.05" cy="13.05" r="1.15" fill="#fff2b2" opacity="0.92"/><path d="M14.89,14.89 Q18.32,11.80 22.74,9.64" stroke="#fff2b2" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="21.74" cy="7.24" r="0.8" fill="#fff2b2" opacity="0.92"/><circle cx="32.00" cy="5.20" r="1.15" fill="#fff2b2" opacity="0.92"/><path d="M32.00,7.80 Q36.61,8.04 41.26,9.64" stroke="#fff2b2" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="42.26" cy="7.24" r="0.8" fill="#fff2b2" opacity="0.92"/><circle cx="50.95" cy="13.05" r="1.15" fill="#fff2b2" opacity="0.92"/><path d="M49.11,14.89 Q52.20,18.32 54.36,22.74" stroke="#fff2b2" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="56.76" cy="21.74" r="0.8" fill="#fff2b2" opacity="0.92"/>
+    
+      <circle cx="32" cy="32" r="22.5" fill="url(#chip_gold_gem)" stroke="#fff2b2" stroke-width="0.9"/>
+      <circle cx="32" cy="32" r="19.5" fill="none" stroke="#784a0b" stroke-width="0.8" stroke-dasharray="1.8 1.8" opacity="0.65"/>
+      <g opacity="0.96">
+        <polygon points="32,11 35.4,23.6 46.8,17.2 40.4,28.6 53,32 40.4,35.4 46.8,46.8 35.4,40.4 32,53 28.6,40.4 17.2,46.8 23.6,35.4 11,32 23.6,28.6 17.2,17.2 28.6,23.6" fill="url(#chip_gold_star)" stroke="#fff7cc" stroke-width="0.75"/>
+        <polygon points="32,11 35.4,23.6 32,32 28.6,23.6" fill="#fffbe6" opacity="0.58"/>
+        <polygon points="53,32 40.4,35.4 32,32 40.4,28.6" fill="#7c4a0a" opacity="0.32"/>
+        <polygon points="32,53 28.6,40.4 32,32 35.4,40.4" fill="#6b3f08" opacity="0.45"/>
+        <polygon points="11,32 23.6,28.6 32,32 23.6,35.4" fill="#fff3b8" opacity="0.38"/>
+        <circle cx="32" cy="32" r="4.6" fill="url(#chip_gold_rim)" stroke="#fff6cf" stroke-width="0.75"/>
+        <circle cx="31" cy="30.8" r="1.6" fill="#ffffff" opacity="0.88"/>
+      </g>
+    <ellipse cx="26" cy="17.5" rx="13" ry="5.5" transform="rotate(-22 26 17.5)" fill="rgba(255,255,255,0.28)"/>
+  </svg>

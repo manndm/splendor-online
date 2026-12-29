@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "note": "Single asset manifest for Splendor Online. Swap painterly .svg paths for final .webp files here with zero code changes.",
+  "ui": {
+    "logoGem": "assets/ui/logo_gem.svg",
+    "dividerFiligree": "assets/ui/divider_filigree.svg",
+    "laurelCrest": "assets/ui/laurel_crest.svg",
+    "vpLaurel": "assets/ui/vp_laurel.svg",
+    "cardFrame": "assets/ui/card_frame.svg"
+  },
+  "chips": {
+    "white": "assets/chips/diamond.svg",
+    "blue": "assets/chips/sapphire.svg",
+    "green": "assets/chips/emerald.svg",
+    "red": "assets/chips/ruby.svg",
+    "black": "assets/chips/onyx.svg",
+    "gold": "assets/chips/gold.svg"
+  },
+  "gems": {
+    "white": "assets/chips/gem_diamond.svg",
+    "blue": "assets/chips/gem_sapphire.svg",
+    "green": "assets/chips/gem_emerald.svg",
+    "red": "assets/chips/gem_ruby.svg",
+    "black": "assets/chips/gem_onyx.svg",
+    "gold": "assets/chips/gem_gold.svg"
+  },
+  "cardBacks": {
+    "1": "assets/cards/backs/tier1.svg",
+    "2": "assets/cards/backs/tier2.svg",
+    "3": "assets/cards/backs/tier3.svg"
+  },
+  "cardArt": {
+    "1": [
+      "assets/cards/art/t1_canal.svg",
+      "assets/cards/art/t1_market.svg",
+      "assets/cards/art/t1_workshop.svg"
+    ],
+    "2": [
+      "assets/cards/art/t2_cathedral.svg",
+      "assets/cards/art/t2_library.svg",
+      "assets/cards/art/t2_map_study.svg"
+    ],
+    "3": [
+      "assets/cards/art/t3_mine.svg",
+      "assets/cards/art/t3_palazzo.svg",
+      "assets/cards/art/t3_court.svg"
+    ]
+  },
+  "nobles": {
+    "N1": "assets/nobles/n1_mary_stuart.svg",
+    "N2": "assets/nobles/n2_isabella.svg",
+    "N3": "assets/nobles/n3_machiavelli.svg",
+    "N4": "assets/nobles/n4_suleiman.svg",
+    "N5": "assets/nobles/n5_henry_viii.svg",
+    "N6": "assets/nobles/n6_charles_v.svg",
+    "N7": "assets/nobles/n7_catherine_medici.svg",
+    "N8": "assets/nobles/n8_anne_brittany.svg",
+    "N9": "assets/nobles/n9_francis_i.svg",
+    "N10": "assets/nobles/n10_elizabeth_austria.svg"
+  },
+  "portraits": {
+    "guild_master": "assets/portraits/guild_master.svg",
+    "lorenzo": "assets/portraits/lorenzo.svg",
+    "beatrice": "assets/portraits/beatrice.svg",
+    "cosimo": "assets/portraits/cosimo.svg",
+    "default": "assets/portraits/default.svg"
+  }
+}

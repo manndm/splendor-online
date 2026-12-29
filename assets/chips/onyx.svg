@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+    <defs>
+      <linearGradient id="chip_black_rim" x1="0.1" y1="0.05" x2="0.92" y2="0.95">
+        <stop offset="0%" stop-color="#e0bf72"/>
+        <stop offset="48%" stop-color="#8a6c30"/>
+        <stop offset="100%" stop-color="#262019"/>
+      </linearGradient>
+      <radialGradient id="chip_black_gem" cx="34%" cy="28%" r="74%">
+        <stop offset="0%" stop-color="#a1a1aa"/>
+        <stop offset="46%" stop-color="#2c2f36"/>
+        <stop offset="78%" stop-color="#17191d"/>
+        <stop offset="100%" stop-color="#060708"/>
+      </radialGradient>
+      <linearGradient id="chip_black_star" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fffce0"/>
+        <stop offset="50%" stop-color="#f5c23b"/>
+        <stop offset="100%" stop-color="#9e6311"/>
+      </linearGradient>
+    </defs>
+    <circle cx="32" cy="32" r="30.8" fill="url(#chip_black_rim)" stroke="rgba(255,255,255,0.42)" stroke-width="0.9"/>
+    <circle cx="32" cy="32" r="28.3" fill="#111216" stroke="#272017" stroke-width="0.8"/>
+    <circle cx="32" cy="32" r="23.4" fill="url(#chip_black_rim)"/>
+    <circle cx="58.80" cy="32.00" r="1.15" fill="#e0be70" opacity="0.92"/><path d="M56.20,32.00 Q55.96,36.61 54.36,41.26" stroke="#e0be70" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="56.76" cy="42.26" r="0.8" fill="#e0be70" opacity="0.92"/><circle cx="50.95" cy="50.95" r="1.15" fill="#e0be70" opacity="0.92"/><path d="M49.11,49.11 Q45.68,52.20 41.26,54.36" stroke="#e0be70" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="42.26" cy="56.76" r="0.8" fill="#e0be70" opacity="0.92"/><circle cx="32.00" cy="58.80" r="1.15" fill="#e0be70" opacity="0.92"/><path d="M32.00,56.20 Q27.39,55.96 22.74,54.36" stroke="#e0be70" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="21.74" cy="56.76" r="0.8" fill="#e0be70" opacity="0.92"/><circle cx="13.05" cy="50.95" r="1.15" fill="#e0be70" opacity="0.92"/><path d="M14.89,49.11 Q11.80,45.68 9.64,41.26" stroke="#e0be70" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="7.24" cy="42.26" r="0.8" fill="#e0be70" opacity="0.92"/><circle cx="5.20" cy="32.00" r="1.15" fill="#e0be70" opacity="0.92"/><path d="M7.80,32.00 Q8.04,27.39 9.64,22.74" stroke="#e0be70" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="7.24" cy="21.74" r="0.8" fill="#e0be70" opacity="0.92"/><circle cx="13.05" cy="13.05" r="1.15" fill="#e0be70" opacity="0.92"/><path d="M14.89,14.89 Q18.32,11.80 22.74,9.64" stroke="#e0be70" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="21.74" cy="7.24" r="0.8" fill="#e0be70" opacity="0.92"/><circle cx="32.00" cy="5.20" r="1.15" fill="#e0be70" opacity="0.92"/><path d="M32.00,7.80 Q36.61,8.04 41.26,9.64" stroke="#e0be70" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="42.26" cy="7.24" r="0.8" fill="#e0be70" opacity="0.92"/><circle cx="50.95" cy="13.05" r="1.15" fill="#e0be70" opacity="0.92"/><path d="M49.11,14.89 Q52.20,18.32 54.36,22.74" stroke="#e0be70" stroke-width="0.9" fill="none" opacity="0.72"/><circle cx="56.76" cy="21.74" r="0.8" fill="#e0be70" opacity="0.92"/>
+    
+      <circle cx="32" cy="32" r="22.3" fill="url(#chip_black_gem)" stroke="#272017" stroke-width="1"/>
+      <polygon points="52.14,23.66 52.14,40.34 46.50,32.00" fill="#17191d" opacity="0.34"/><polygon points="40.68,28.40 40.68,35.60 46.50,32.00" fill="#2c2f36" opacity="0.28"/><line x1="52.14" y1="23.66" x2="40.68" y2="28.40" stroke="#f4f4f5" stroke-width="0.45" opacity="0.48"/><polygon points="52.14,40.34 40.34,52.14 42.25,42.25" fill="#060708" opacity="0.62"/><polygon points="40.68,35.60 35.60,40.68 42.25,42.25" fill="#2c2f36" opacity="0.28"/><line x1="52.14" y1="40.34" x2="40.68" y2="35.60" stroke="#f4f4f5" stroke-width="0.45" opacity="0.48"/><polygon points="40.34,52.14 23.66,52.14 32.00,46.50" fill="#060708" opacity="0.62"/><polygon points="35.60,40.68 28.40,40.68 32.00,46.50" fill="#2c2f36" opacity="0.28"/><line x1="40.34" y1="52.14" x2="35.60" y2="40.68" stroke="#f4f4f5" stroke-width="0.45" opacity="0.48"/><polygon points="23.66,52.14 11.86,40.34 21.75,42.25" fill="#17191d" opacity="0.34"/><polygon points="28.40,40.68 23.32,35.60 21.75,42.25" fill="#2c2f36" opacity="0.28"/><line x1="23.66" y1="52.14" x2="28.40" y2="40.68" stroke="#f4f4f5" stroke-width="0.45" opacity="0.48"/><polygon points="11.86,40.34 11.86,23.66 17.50,32.00" fill="#a1a1aa" opacity="0.58"/><polygon points="23.32,35.60 23.32,28.40 17.50,32.00" fill="#f4f4f5" opacity="0.42"/><line x1="11.86" y1="40.34" x2="23.32" y2="35.60" stroke="#f4f4f5" stroke-width="0.45" opacity="0.48"/><polygon points="11.86,23.66 23.66,11.86 21.75,21.75" fill="#a1a1aa" opacity="0.58"/><polygon points="23.32,28.40 28.40,23.32 21.75,21.75" fill="#f4f4f5" opacity="0.42"/><line x1="11.86" y1="23.66" x2="23.32" y2="28.40" stroke="#f4f4f5" stroke-width="0.45" opacity="0.48"/><polygon points="23.66,11.86 40.34,11.86 32.00,17.50" fill="#a1a1aa" opacity="0.58"/><polygon points="28.40,23.32 35.60,23.32 32.00,17.50" fill="#f4f4f5" opacity="0.42"/><line x1="23.66" y1="11.86" x2="28.40" y2="23.32" stroke="#f4f4f5" stroke-width="0.45" opacity="0.48"/><polygon points="40.34,11.86 52.14,23.66 42.25,21.75" fill="#17191d" opacity="0.34"/><polygon points="35.60,23.32 40.68,28.40 42.25,21.75" fill="#2c2f36" opacity="0.28"/><line x1="40.34" y1="11.86" x2="35.60" y2="23.32" stroke="#f4f4f5" stroke-width="0.45" opacity="0.48"/>
+      <polygon points="40.68,28.40 40.68,35.60 35.60,40.68 28.40,40.68 23.32,35.60 23.32,28.40 28.40,23.32 35.60,23.32" fill="#a1a1aa" opacity="0.26" stroke="#f4f4f5" stroke-width="0.7"/>
+      <path d="M22,20 L27,16 L34,15.5" stroke="#f4f4f5" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.88"/>
+      <circle cx="24" cy="21" r="1.8" fill="#f4f4f5" opacity="0.95"/>
+    <ellipse cx="26" cy="17.5" rx="13" ry="5.5" transform="rotate(-22 26 17.5)" fill="rgba(255,255,255,0.28)"/>
+  </svg>

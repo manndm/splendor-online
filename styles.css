@@ -1,0 +1,2118 @@
+:root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    --font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+
+    --bg-canvas: #0e131b;
+    --bg-center: #1b2434;
+    --bg-card: #1a212c;
+    --bg-card-active: #27251d;
+    --panel-bg: rgba(16, 22, 31, 0.78);
+    --table-radial: radial-gradient(ellipse at 50% 36%, var(--bg-center) 0%, #111722 56%, #080b10 100%);
+
+    --hairline: rgba(255, 255, 255, 0.075);
+    --hairline-strong: rgba(255, 255, 255, 0.14);
+    --gold: #d9b15f;
+    --gold-bright: #f4d284;
+    --gold-border: #c99d4b;
+    --gold-border-soft: rgba(217, 177, 95, 0.42);
+    --gold-border-bright: rgba(244, 210, 132, 0.85);
+    --gold-glow: rgba(226, 182, 89, 0.34);
+
+    --text: #eef1f6;
+    --text-soft: #9aa4b4;
+    --text-dim: #667285;
+    --green-ok: #4ade80;
+    --amber-ok: #fbbf24;
+    --danger: #f87171;
+
+    --c-white: #eef2f7;
+    --c-blue: #2563eb;
+    --c-green: #16a34a;
+    --c-red: #dc2626;
+    --c-black: #262930;
+    --c-gold: #eab308;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background:
+      radial-gradient(ellipse at 50% 38%, #1c2432 0%, #121720 55%, #090c11 100%);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .serif-display {
+    font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  }
+
+  #viewportStage {
+    position: fixed;
+    inset: 0;
+    padding:
+      env(safe-area-inset-top, 0px)
+      env(safe-area-inset-right, 0px)
+      env(safe-area-inset-bottom, 0px)
+      env(safe-area-inset-left, 0px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  #boardScaleRoot {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform-origin: center center;
+    will-change: transform;
+  }
+
+  button, input, textarea {
+    font-family: inherit;
+    outline: none;
+  }
+
+  input, textarea { user-select: text; }
+  button { cursor: pointer; border: none; background: none; color: inherit; }
+
+  /* Portrait Phone Rotate Overlay */
+  .rotate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(12, 15, 20, 0.97);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 28px;
+    gap: 14px;
+  }
+
+  @media (orientation: portrait) and (max-width: 760px) {
+    .rotate-overlay:not(.dismissed) { display: flex; }
+  }
+
+  .rotate-phone-icon {
+    font-size: 3rem;
+    display: inline-block;
+    animation: tiltPhone 2.1s ease-in-out infinite;
+  }
+
+  @keyframes tiltPhone {
+    0%, 15%   { transform: rotate(0deg); }
+    55%, 80%  { transform: rotate(-90deg); }
+    100%      { transform: rotate(0deg); }
+  }
+
+  /* -------------------------------------------------------------------------
+     1. MINIMAL TOP BAR
+     ------------------------------------------------------------------------- */
+  .topbar {
+    flex: 0 0 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--hairline);
+    background: rgba(14, 18, 24, 0.72);
+    backdrop-filter: blur(8px);
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    color: var(--gold-bright);
+  }
+
+  .top-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid var(--hairline-strong);
+    color: var(--text-soft);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .top-pill.round-pill {
+    color: var(--gold-bright);
+    border-color: rgba(217, 177, 95, 0.3);
+    background: rgba(217, 177, 95, 0.09);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  .top-pill.final-round {
+    background: rgba(220, 38, 38, 0.22);
+    border-color: rgba(248, 113, 113, 0.6);
+    color: #fecaca;
+    animation: pulseFinal 1.6s infinite;
+  }
+
+  @keyframes pulseFinal {
+    0%, 100% { box-shadow: 0 0 0 rgba(239,68,68,0); }
+    50% { box-shadow: 0 0 12px rgba(239,68,68,0.45); }
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-top {
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 7px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--text-soft);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--hairline-strong);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    white-space: nowrap;
+  }
+
+  .btn-top:hover:not(:disabled) {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+
+  .btn-top.icon-only {
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .btn-ui {
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--hairline-strong);
+    transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    white-space: nowrap;
+  }
+
+  .btn-ui:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-1px);
+  }
+
+  .btn-ui.gold {
+    background: linear-gradient(180deg, #e5be6b 0%, #ba8d38 100%);
+    color: #17120a;
+    border-color: #f4d58d;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: 0 4px 14px rgba(217, 177, 95, 0.22);
+  }
+
+  .btn-ui.gold:hover:not(:disabled) {
+    filter: brightness(1.06);
+    box-shadow: 0 6px 18px rgba(217, 177, 95, 0.35);
+  }
+
+  .btn-ui.danger {
+    background: rgba(185, 28, 28, 0.25);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+  }
+
+  .btn-ui:disabled {
+    opacity: 0.34;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* -------------------------------------------------------------------------
+     2. SEAMLESS 3-COLUMN BORDERLESS TABLE LAYOUT
+     ------------------------------------------------------------------------- */
+  .table-layout {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    padding: 14px 24px 14px;
+    display: grid;
+    grid-template-columns: 266px minmax(0, 1fr) 288px;
+    gap: 36px;
+    align-items: stretch;
+  }
+
+  .zone-header {
+    font-size: 0.67rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .zone-header.centered {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .zone-header.centered::before,
+  .zone-header.centered::after {
+    content: "";
+    height: 1px;
+    width: 48px;
+    background: var(--hairline);
+  }
+
+  /* -------------------------------------------------------------------------
+     3. LEFT SIDEBAR: UNIFIED SORTED PLAYERS (TURN ORDER) + COMPACT RECENT LOG
+     ------------------------------------------------------------------------- */
+  .left-sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-right: 18px;
+    border-right: 1px solid var(--hairline);
+    min-height: 0;
+  }
+
+  .players-turn-section {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .players-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    position: relative;
+  }
+
+  .p-card {
+    background: rgba(25, 32, 43, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 11px;
+    padding: 9px 11px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    transition: border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+    will-change: transform;
+  }
+
+  .p-card.is-active {
+    background: linear-gradient(155deg, rgba(44, 43, 34, 0.78) 0%, rgba(27, 32, 41, 0.88) 100%);
+    border-color: rgba(235, 193, 104, 0.78);
+    box-shadow: 0 0 22px rgba(226, 182, 89, 0.2), 0 8px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .p-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .p-ident {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .p-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #384459, #1d2430);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    flex: 0 0 auto;
+    position: relative;
+  }
+
+  .p-conn-dot {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid #161c26;
+  }
+  .p-conn-dot.online { background: #4ade80; }
+  .p-conn-dot.bot    { background: #60a5fa; }
+  .p-conn-dot.offline{ background: #f87171; }
+
+  .p-title-wrap {
+    min-width: 0;
+  }
+
+  .p-name-line {
+    font-size: 0.81rem;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .p-turn-sub {
+    font-size: 0.63rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    margin-top: 1px;
+  }
+
+  .p-card.is-active .p-turn-sub {
+    color: var(--gold-bright);
+    text-transform: uppercase;
+  }
+
+  .p-vp-pill {
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: var(--gold-bright);
+    white-space: nowrap;
+  }
+
+  /* Scannable 6-column player resource matrix (top: card discount rect, bottom: gem circle) */
+  .p-matrix {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .p-res-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .p-disc-pip {
+    width: 22px;
+    height: 17px;
+    border-radius: 4px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    transition: opacity 0.2s, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .p-gem-pip {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    font-size: 0.66rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+    transition: opacity 0.2s, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .is-zero {
+    opacity: 0.17 !important;
+    filter: saturate(0.45);
+    box-shadow: none !important;
+  }
+
+  .p-extra-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
+    font-size: 0.64rem;
+    color: var(--text-dim);
+  }
+
+  .p-res-minis {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+  }
+
+  .res-mini-badge {
+    padding: 0 5px;
+    height: 15px;
+    border-radius: 3px;
+    font-size: 0.58rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #e2e8f0;
+  }
+  .res-mini-badge.tier-1 { background: #17492d; }
+  .res-mini-badge.tier-2 { background: #785012; }
+  .res-mini-badge.tier-3 { background: #1b3875; }
+  .res-mini-badge.inspectable {
+    cursor: pointer;
+    border-color: var(--gold-bright);
+  }
+
+  /* Compact 2-Line Recent Log at Bottom Left */
+  .recent-log-zone {
+    flex: 0 0 auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .recent-log-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.71rem;
+    color: var(--text-soft);
+    line-height: 1.35;
+  }
+
+  .recent-log-line {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .recent-log-line:first-child {
+    color: var(--text);
+  }
+
+  .log-drawer-btn {
+    font-size: 0.66rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--hairline-strong);
+    color: var(--text-soft);
+    letter-spacing: 0.03em;
+    text-transform: none;
+  }
+  .log-drawer-btn:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Slide-out History Drawer */
+  .history-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 12, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 950;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+  }
+  .history-drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .history-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 330px;
+    max-width: 88vw;
+    background: #151b24;
+    border-right: 1px solid var(--hairline-strong);
+    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.7);
+    z-index: 960;
+    transform: translateX(-104%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+  }
+  .history-drawer.open {
+    transform: translateX(0);
+  }
+
+  .history-list {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 0.78rem;
+    color: var(--text-soft);
+  }
+
+  .history-item {
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.035);
+    border-left: 2px solid rgba(217, 177, 95, 0.5);
+    line-height: 1.38;
+  }
+
+  /* -------------------------------------------------------------------------
+     4. CENTER BOARD: NOBLES + 3x4 MARKET + GEM BANK (NO OUTER BOXES)
+     ------------------------------------------------------------------------- */
+  .center-board {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: 0;
+    max-width: 770px;
+    width: 100%;
+    margin: 0 auto;
+    gap: 10px;
+  }
+
+  /* Nobles Row */
+  .nobles-zone { flex: 0 0 auto; }
+
+  .nobles-row {
+    display: flex;
+    gap: 11px;
+    justify-content: center;
+    align-items: center;
+    min-height: 82px;
+  }
+
+  .noble-tile {
+    width: 112px;
+    height: 82px;
+    border-radius: 9px;
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid #c99d4b;
+    background:
+      radial-gradient(circle at 65% 28%, rgba(226, 179, 98, 0.25), transparent 65%),
+      linear-gradient(155deg, #2d1f16 0%, #150f0d 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 232, 168, 0.35),
+      0 10px 22px rgba(0, 0, 0, 0.58),
+      0 2px 6px rgba(0, 0, 0, 0.48);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 5px 6px;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s, box-shadow 0.22s, opacity 0.2s;
+  }
+
+  .noble-tile:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 236, 180, 0.55),
+      0 14px 26px rgba(0, 0, 0, 0.68),
+      0 0 14px rgba(217, 177, 95, 0.25);
+  }
+
+  .noble-tile.close-claim {
+    border-color: var(--gold-bright);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 236, 180, 0.55),
+      0 0 18px rgba(244, 210, 132, 0.38),
+      0 10px 22px rgba(0, 0, 0, 0.58);
+  }
+
+  .noble-art-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 1;
+  }
+
+  .noble-bottom-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .noble-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .noble-vp-laurel {
+    width: 28px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+    flex: 0 0 auto;
+  }
+
+  .noble-reqs {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 3px;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .noble-req-pip {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 0.72rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(255, 240, 200, 0.88);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.4), 0 2px 5px rgba(0, 0, 0, 0.75);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.65);
+  }
+
+  .noble-req-pip.gem-bg-white { text-shadow: none; }
+
+  .noble-req-pip.met {
+    outline: 2px solid var(--green-ok);
+    outline-offset: 1px;
+  }
+
+  .noble-silhouette {
+    width: 112px;
+    height: 82px;
+    border-radius: 9px;
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  /* Market Grid: Minimal Level Labels + 4 Cards */
+  .market-zone {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .market-rows {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: repeat(3, minmax(112px, 1fr));
+    gap: 11px;
+  }
+
+  .market-row {
+    display: grid;
+    grid-template-columns: 84px repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  /* Ornate Renaissance Card Deck Stack (Level I Green / II Amber / III Royal Blue) */
+  .level-deck-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    cursor: pointer;
+    padding: 0;
+    border: 1.5px solid #c99d4b;
+    overflow: hidden;
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.58),
+      -2px 2px 0 #262019,
+      -4px 4px 0 rgba(12, 10, 8, 0.85),
+      inset 0 0 0 1px rgba(255, 232, 168, 0.35);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    position: relative;
+    background: #14181f;
+  }
+
+  .level-deck-slot .deck-back-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+
+  .level-deck-slot:hover:not(.empty) {
+    border-color: var(--gold-bright);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+      0 14px 26px rgba(0, 0, 0, 0.68),
+      0 0 16px rgba(244, 210, 132, 0.32),
+      -2px 2px 0 #262019,
+      -4px 4px 0 rgba(12, 10, 8, 0.85);
+  }
+
+  .level-deck-slot.empty {
+    opacity: 0.28;
+    cursor: default;
+    box-shadow: none;
+  }
+
+  .level-count-badge {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    z-index: 3;
+    min-width: 24px;
+    height: 19px;
+    padding: 0 5px;
+    font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #fff3d1;
+    background: linear-gradient(180deg, rgba(28, 22, 14, 0.94), rgba(14, 11, 8, 0.96));
+    border: 1px solid #d9b15f;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+    line-height: 1;
+  }
+
+  .level-tier-tag {
+    position: absolute;
+    left: 5px;
+    top: 4px;
+    z-index: 3;
+    font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: rgba(255, 240, 198, 0.92);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+    pointer-events: none;
+  }
+
+  @keyframes deckShuffleShake {
+    0%   { transform: translateX(0) rotate(0deg); }
+    25%  { transform: translateX(-4px) rotate(-2deg); }
+    50%  { transform: translateX(4px) rotate(2deg); }
+    75%  { transform: translateX(-3px) rotate(-1deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+  }
+  .level-deck-slot.shuffling {
+    animation: deckShuffleShake 0.3s ease-in-out 2;
+  }
+
+  /* Renaissance Illustrated Development Card (Gold Filigree Frame, Laurel VP Medal, Faceted Gem, Metallic Costs) */
+  .dev-card {
+    height: 100%;
+    min-height: 112px;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid #c99d4b;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 232, 168, 0.32),
+      0 12px 26px rgba(0, 0, 0, 0.58),
+      0 3px 8px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.18s ease;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+  }
+
+  .dev-card:hover {
+    transform: translateY(-4px) scale(1.018);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 238, 185, 0.5),
+      0 18px 34px rgba(0, 0, 0, 0.72),
+      0 0 16px rgba(244, 210, 132, 0.25);
+    border-color: var(--gold-bright);
+  }
+
+  .dev-card.can-buy-direct {
+    border-color: rgba(74, 222, 128, 0.92);
+    box-shadow: 0 0 18px rgba(74, 222, 128, 0.28), 0 12px 26px rgba(0, 0, 0, 0.55);
+  }
+
+  .dev-card.can-buy-gold {
+    border-color: rgba(251, 191, 36, 0.92);
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.28), 0 12px 26px rgba(0, 0, 0, 0.55);
+  }
+
+  .card-filigree-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .card-filigree-frame svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .concealed-deal {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* 3D Flip-In Replenish Animation from Deck + Subtle Fade-In on Landing */
+  @keyframes cardFlipSettle {
+    0% {
+      transform: translateX(-34px) perspective(640px) rotateY(88deg) scale(0.92);
+    }
+    68% {
+      transform: translateX(3px) perspective(640px) rotateY(-6deg) scale(1.02);
+    }
+    100% {
+      transform: translateX(0) perspective(640px) rotateY(0deg) scale(1);
+    }
+  }
+
+  @keyframes cardReplenishFade {
+    0% {
+      opacity: 0;
+    }
+    35% {
+      opacity: 0.45;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .dev-card.flip-replenish {
+    animation:
+      cardFlipSettle 0.48s cubic-bezier(0.22, 1, 0.36, 1) backwards,
+      cardReplenishFade 0.62s ease-out backwards;
+  }
+
+  .card-art-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .card-art-layer svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .card-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(10, 13, 19, 0.55) 0%, rgba(10, 13, 19, 0.05) 36%, rgba(10, 13, 19, 0.28) 72%, rgba(10, 13, 19, 0.72) 100%);
+    pointer-events: none;
+  }
+
+  .theme-white .card-vignette {
+    background:
+      linear-gradient(180deg, rgba(15, 23, 42, 0.38) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(15, 23, 42, 0.52) 100%);
+  }
+
+  .card-top-bar {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 5px 6px;
+  }
+
+  .card-vp-badge {
+    width: 34px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.88));
+  }
+
+  .card-vp-num {
+    font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #fff6dc;
+    line-height: 1;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+  }
+
+  .card-bonus-gem {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
+  }
+
+  .card-costs-stack {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: center;
+  }
+
+  .cost-pip {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 0.76rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(255, 240, 200, 0.9);
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.45),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.35),
+      0 3px 6px rgba(0, 0, 0, 0.82);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+  }
+
+  .cost-pip.gem-bg-white,
+  .cost-pip.gem-bg-gold {
+    text-shadow: none;
+  }
+
+  .empty-card-slot {
+    height: 100%;
+    min-height: 112px;
+    border-radius: 10px;
+    border: 1px dashed rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.012);
+  }
+
+  /* Rich Card Background Palettes */
+  .theme-white { background: linear-gradient(155deg, #d7e0ec 0%, #98a8bc 55%, #5c6b7e 100%); }
+  .theme-blue  { background: linear-gradient(155deg, #1e428a 0%, #122652 60%, #0a142d 100%); }
+  .theme-green { background: linear-gradient(155deg, #1c5e3c 0%, #103923 60%, #081e13 100%); }
+  .theme-red   { background: linear-gradient(155deg, #6e2226 0%, #421215 60%, #24090b 100%); }
+  .theme-black { background: linear-gradient(155deg, #353036 0%, #1b191d 60%, #0d0c0f 100%); }
+
+  /* Gem Color Fills */
+  .gem-bg-white { background: #f1f5f9; color: #0f172a; }
+  .gem-bg-blue  { background: #2563eb; color: #ffffff; }
+  .gem-bg-green { background: #16a34a; color: #ffffff; }
+  .gem-bg-red   { background: #dc2626; color: #ffffff; }
+  .gem-bg-black { background: #1e2028; color: #f4f4f5; }
+  .gem-bg-gold  { background: #eab308; color: #17130a; }
+
+  /* Gem Bank Zone (Bottom Center) */
+  .bank-zone {
+    flex: 0 0 auto;
+    padding-top: 4px;
+  }
+
+  .bank-row-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .bank-chips-strip {
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bank-actions-pair {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Realistic 3D Ornate Medallion Gem Chip */
+  .gloss-chip {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    filter: drop-shadow(0 9px 14px rgba(0, 0, 0, 0.68)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+  }
+
+  .gloss-chip:hover:not(.disabled) {
+    transform: translateY(-4px) scale(1.07);
+    filter: drop-shadow(0 13px 18px rgba(0, 0, 0, 0.76)) drop-shadow(0 0 12px rgba(244, 210, 132, 0.42));
+  }
+  .gloss-chip:hover:not(.disabled)[data-color="white"] { filter: drop-shadow(0 13px 18px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 13px rgba(241, 245, 249, 0.52)); }
+  .gloss-chip:hover:not(.disabled)[data-color="blue"]  { filter: drop-shadow(0 13px 18px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 13px rgba(96, 165, 250, 0.6)); }
+  .gloss-chip:hover:not(.disabled)[data-color="green"] { filter: drop-shadow(0 13px 18px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 13px rgba(74, 222, 128, 0.55)); }
+  .gloss-chip:hover:not(.disabled)[data-color="red"]   { filter: drop-shadow(0 13px 18px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 13px rgba(248, 113, 113, 0.58)); }
+  .gloss-chip:hover:not(.disabled)[data-color="black"] { filter: drop-shadow(0 13px 18px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 12px rgba(217, 177, 95, 0.45)); }
+  .gloss-chip.gold-bank:hover:not(.disabled) {
+    transform: translateY(-2px) scale(1.03);
+    filter: drop-shadow(0 11px 16px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 12px rgba(250, 204, 21, 0.45));
+  }
+
+  .gloss-chip.disabled {
+    opacity: 0.26;
+    cursor: not-allowed;
+    filter: saturate(0.5) drop-shadow(0 3px 6px rgba(0,0,0,0.3));
+  }
+
+  .gloss-chip.gold-bank {
+    cursor: default;
+  }
+
+  /* Staged Lift + Color-Matched Glow Ring */
+  .gloss-chip.staged {
+    transform: translateY(-5px) scale(1.08) !important;
+  }
+  .gloss-chip.staged[data-color="white"] { box-shadow: 0 0 0 3px #f8fafc, 0 0 18px rgba(248,250,252,0.65); }
+  .gloss-chip.staged[data-color="blue"]  { box-shadow: 0 0 0 3px #60a5fa, 0 0 18px rgba(59,130,246,0.75); }
+  .gloss-chip.staged[data-color="green"] { box-shadow: 0 0 0 3px #4ade80, 0 0 18px rgba(34,197,94,0.75); }
+  .gloss-chip.staged[data-color="red"]   { box-shadow: 0 0 0 3px #f87171, 0 0 18px rgba(239,68,68,0.75); }
+  .gloss-chip.staged[data-color="black"] { box-shadow: 0 0 0 3px #a1a1aa, 0 0 18px rgba(161,161,170,0.65); }
+
+  .chip-qty-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -3px;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #141922;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    color: var(--text);
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .chip-staged-pill {
+    position: absolute;
+    top: -5px;
+    left: -4px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--gold-bright);
+    color: #161109;
+    font-size: 0.67rem;
+    font-weight: 900;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+  }
+
+  /* -------------------------------------------------------------------------
+     5. RIGHT SIDEBAR: VERTICAL PSEUDO-REALISTIC PERSONAL INVENTORY
+     ------------------------------------------------------------------------- */
+  .right-sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-left: 18px;
+    border-left: 1px solid var(--hairline);
+    min-height: 0;
+    gap: 10px;
+  }
+
+  .inv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .inv-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  .inv-nobles-sub {
+    font-size: 0.68rem;
+    color: var(--gold-bright);
+    margin-top: 2px;
+  }
+
+  .laurel-vp-crest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 40px;
+    position: relative;
+    color: var(--gold-bright);
+  }
+
+  .laurel-vp-num {
+    position: absolute;
+    font-family: "Palatino Linotype", Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1;
+    top: 8px;
+  }
+  .laurel-vp-lbl {
+    position: absolute;
+    font-size: 0.48rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    bottom: 6px;
+    color: var(--gold);
+  }
+
+  /* 2x3 Grid of Collected Glossy Chips */
+  .inv-chips-section { flex: 0 0 auto; }
+
+  .inv-chips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 12px;
+    justify-items: center;
+    padding: 4px 0;
+  }
+
+  .inv-chip-item {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+    filter: drop-shadow(0 8px 13px rgba(0, 0, 0, 0.62)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+  }
+
+  .inv-chip-item:not(.zero-chip):hover {
+    transform: translateY(-2px) scale(1.05);
+    filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 10px rgba(244, 210, 132, 0.32));
+  }
+
+  .inv-chip-item.zero-chip {
+    opacity: 0.22;
+    filter: saturate(0.35);
+  }
+
+  /* Specular shimmer overlay triggered on gem arrival */
+  .chip-shimmer-mask {
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .chip-shimmer-mask::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -130%;
+    width: 75%;
+    height: 140%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.72), transparent);
+    transform: skewX(-24deg);
+  }
+
+  @keyframes shimmerSweep {
+    0%   { left: -120%; }
+    100% { left: 160%; }
+  }
+
+  @keyframes impactPulse {
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.17); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes badgePop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.38); background: var(--gold-bright); color: #151008; }
+    100% { transform: scale(1); }
+  }
+
+  .inv-chip-item.pulse-arrival {
+    animation: impactPulse 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .inv-chip-item.pulse-arrival .chip-shimmer-mask::after {
+    animation: shimmerSweep 0.44s ease-out;
+  }
+  .inv-chip-item.pulse-arrival .chip-qty-badge,
+  .badge-pop-fx {
+    animation: badgePop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Overlapping Vertical Development Card Columns (Discounts) */
+  .inv-discounts-section {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-top: 6px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .discount-cols-grid {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    align-items: start;
+    min-height: 112px;
+  }
+
+  .disc-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    border-radius: 7px;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  }
+
+  .disc-col-empty {
+    width: 100%;
+    height: 76px;
+    border-radius: 7px;
+    border: 1px dashed rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.02);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    opacity: 0.32;
+    font-size: 0.66rem;
+    font-weight: 700;
+  }
+
+  .disc-col-stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mini-owned-card {
+    width: 100%;
+    height: 22px;
+    border-radius: 6px 6px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-bottom: none;
+    padding: 2px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.62rem;
+    font-weight: 800;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mini-owned-card.bottom-card {
+    height: 62px;
+    border-radius: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+    align-items: flex-start;
+    padding-top: 3px;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.48);
+  }
+
+  .mini-owned-card .mini-art {
+    position: absolute;
+    inset: 18px 0 0 0;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  .disc-total-pill {
+    margin-top: 4px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+  }
+
+  @keyframes columnSquashFlash {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.07, 0.93); }
+    75%  { transform: scale(0.98, 1.03); }
+    100% { transform: scale(1); }
+  }
+
+  .disc-col.card-landed {
+    animation: columnSquashFlash 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Reserved Cards (Bottom Right: 3 Dashed Card Silhouettes with Emblem) */
+  .inv-reserved-section {
+    flex: 0 0 auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .reserved-slots-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .reserved-silhouette {
+    height: 102px;
+    border-radius: 8px;
+    border: 1.5px dashed rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.018);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.14);
+  }
+
+  .reserved-slots-row .dev-card {
+    height: 102px;
+    min-height: 102px;
+  }
+
+  .reserved-slots-row .cost-pip {
+    width: 18px;
+    height: 18px;
+    font-size: 0.64rem;
+  }
+
+  .reserved-slots-row .card-vp-badge {
+    width: 26px;
+    height: 23px;
+  }
+
+  .reserved-slots-row .card-vp-num {
+    font-size: 1.05rem;
+  }
+
+  .reserved-slots-row .card-bonus-gem {
+    width: 20px;
+    height: 20px;
+  }
+
+  .reserved-footer-count {
+    text-align: center;
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    margin-top: 5px;
+  }
+
+  /* -------------------------------------------------------------------------
+     6. VFX OVERLAY PARTICLES (GEMS, CARDS, GOLDEN RING BURST)
+     ------------------------------------------------------------------------- */
+  #fxLayer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1150;
+    overflow: hidden;
+  }
+
+  .fx-particle {
+    position: fixed;
+    left: 0;
+    top: 0;
+    will-change: transform, opacity;
+    pointer-events: none;
+  }
+
+  .fx-ring-burst {
+    position: fixed;
+    width: 56px;
+    height: 56px;
+    margin-left: -28px;
+    margin-top: -28px;
+    border-radius: 50%;
+    border: 2.5px solid var(--gold-bright);
+    box-shadow: 0 0 22px var(--gold-bright);
+    animation: goldenBurst 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    pointer-events: none;
+  }
+
+  @keyframes goldenBurst {
+    0%   { transform: scale(0.35); opacity: 1; }
+    100% { transform: scale(2.15); opacity: 0; }
+  }
+
+  .hover-card-tooltip {
+    position: fixed;
+    z-index: 1120;
+    pointer-events: none;
+    display: none;
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.82));
+  }
+
+  /* Toast Banner */
+  .toast-container {
+    position: fixed;
+    top: 54px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1300;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: none;
+    max-width: 92vw;
+  }
+
+  .toast-msg {
+    background: rgba(20, 26, 35, 0.96);
+    border: 1px solid rgba(217, 177, 95, 0.55);
+    color: var(--text);
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+    animation: toastIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* -------------------------------------------------------------------------
+     7. MODALS (SETTINGS / LOBBY, CARD BUY/RESERVE, DISCARD, NOBLES, END)
+     ------------------------------------------------------------------------- */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 9, 13, 0.76);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 14px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    background: #171e28;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    max-width: 560px;
+    width: 100%;
+    padding: 18px 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    color: var(--text);
+    max-height: 92dvh;
+    overflow-y: auto;
+  }
+
+  @media (max-height: 480px) {
+    .modal-box { padding: 12px 16px; max-width: 530px; }
+    .form-row { margin-bottom: 8px !important; }
+  }
+
+  .modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .form-row { margin-bottom: 12px; }
+
+  .form-row label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-soft);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .text-input {
+    width: 100%;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.36);
+    border: 1px solid var(--hairline-strong);
+    color: var(--text);
+    font-size: 16px;
+  }
+  .text-input:focus {
+    border-color: var(--gold-bright);
+  }
+
+  .seg-group { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .seg-btn {
+    flex: 1;
+    min-width: 86px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--hairline-strong);
+    color: var(--text-soft);
+    font-size: 0.79rem;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+
+  .seg-btn.active {
+    background: rgba(217, 177, 95, 0.18);
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+  }
+
+  .room-code-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0, 0, 0, 0.32);
+    border: 1px dashed rgba(217, 177, 95, 0.55);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .room-code-digits {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.45rem;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    color: var(--gold-bright);
+  }
+
+  .seat-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+
+  .seat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--hairline);
+    font-size: 0.83rem;
+  }
+
+  .turn-drawer {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+    font-size: 0.76rem;
+    color: var(--text-soft);
+  }
+  .turn-drawer summary {
+    cursor: pointer;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .card-action-preview {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin: 10px 0 14px;
+    flex-wrap: wrap;
+  }
+  .card-action-preview .dev-card {
+    width: 132px;
+    height: 164px;
+    cursor: default;
+  }
+  .card-action-preview .dev-card:hover { transform: none; }
+
+  .spend-breakdown { flex: 1; font-size: 0.84rem; line-height: 1.55; color: var(--text-soft); }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .discard-tokens-grid {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 14px 0;
+  }
+
+  .standings-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.84rem;
+  }
+  .standings-table th, .standings-table td {
+    padding: 8px 9px;
+    border-bottom: 1px solid var(--hairline);
+    text-align: left;
+  }
+  .standings-table th {
+    color: var(--gold);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .rules-list {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-soft);
+  }
+  .rules-list strong { color: var(--text); }
+
+/* =========================================================================
+   EXTERNALIZED ASSET & REFERENCE POLISH LAYER
+   ========================================================================= */
+html, body {
+  font-family: var(--font-sans);
+  background: var(--table-radial);
+}
+
+.topbar {
+  flex: 0 0 54px;
+  height: 54px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--gold-border-soft);
+  background: linear-gradient(180deg, rgba(16, 21, 30, 0.96) 0%, rgba(11, 15, 22, 0.9) 100%);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
+}
+
+.brand {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(244, 210, 132, 0.45));
+}
+
+.top-actions {
+  justify-self: end;
+}
+
+/* Centered ROUND Medallion + Gold Filigree Wings */
+.round-medallion-wrap {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.round-filigree {
+  width: 82px;
+  height: 18px;
+  object-fit: contain;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.round-filigree-right {
+  transform: scaleX(-1);
+}
+
+.round-medallion {
+  width: 58px;
+  height: 58px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #2a313e 0%, #141922 70%, #0b0e13 100%);
+  border: 2px solid var(--gold-border);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 238, 184, 0.35),
+    0 6px 18px rgba(0, 0, 0, 0.72),
+    0 0 14px rgba(217, 177, 95, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  position: relative;
+  z-index: 25;
+}
+
+.round-medallion-label {
+  font-size: 0.46rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+
+.round-medallion-num {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* Ornate Framed Zone Headers */
+.zone-header.centered {
+  color: var(--gold-bright);
+  letter-spacing: 0.16em;
+  opacity: 0.92;
+}
+
+.zone-header.centered::before,
+.zone-header.centered::after {
+  width: 64px;
+  background: linear-gradient(90deg, transparent, var(--gold-border-soft));
+}
+
+.zone-header.centered::after {
+  background: linear-gradient(270deg, transparent, var(--gold-border-soft));
+}
+
+/* Left Rail Portraits & Active Gold Card */
+.p-card {
+  background: linear-gradient(160deg, rgba(23, 30, 42, 0.88) 0%, rgba(15, 20, 29, 0.92) 100%);
+  border: 1px solid rgba(217, 177, 95, 0.2);
+}
+
+.p-card.is-active {
+  background: linear-gradient(155deg, rgba(66, 56, 36, 0.82) 0%, rgba(28, 30, 34, 0.94) 100%);
+  border: 1.5px solid var(--gold-border-bright);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 236, 178, 0.28),
+    0 0 24px rgba(226, 182, 89, 0.25),
+    0 10px 24px rgba(0, 0, 0, 0.48);
+}
+
+.p-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  overflow: visible;
+  background: #141923;
+  border: 1.5px solid var(--gold-border-soft);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.52);
+}
+
+.p-card.is-active .p-avatar {
+  width: 40px;
+  height: 40px;
+  border-color: var(--gold-bright);
+}
+
+.p-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
+
+.p-conn-dot {
+  bottom: -2px;
+  right: -2px;
+}
+
+.p-gem-img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}
+
+.p-card.is-active .p-matrix {
+  gap: 6px 5px;
+}
+
+.p-card.is-active .p-gem-pip {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  position: relative;
+}
+
+.p-chip-mini-count {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 2px;
+  border-radius: 999px;
+  background: #121721;
+  border: 1px solid rgba(255, 232, 175, 0.5);
+  color: #fff;
+  font-size: 0.56rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.recent-log-zone {
+  background: rgba(12, 16, 23, 0.56);
+  border: 1px solid rgba(217, 177, 95, 0.18);
+  border-radius: 9px;
+  padding: 8px 10px;
+}
+
+/* Center Framed Gem Bank */
+.bank-zone {
+  background: linear-gradient(180deg, rgba(20, 26, 36, 0.86) 0%, rgba(12, 16, 24, 0.94) 100%);
+  border: 1.5px solid var(--gold-border-soft);
+  border-radius: 12px;
+  padding: 8px 14px 10px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 232, 172, 0.15),
+    0 12px 26px rgba(0, 0, 0, 0.52);
+}
+
+.bank-actions-pair {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bank-actions-pair .btn-ui {
+  min-width: 112px;
+  text-align: center;
+}
+
+/* Externalized Asset Image Sizing */
+.card-art-layer img,
+.noble-art-bg img,
+.card-filigree-frame img,
+.mini-art img,
+.deck-back-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-filigree-frame img {
+  object-fit: fill;
+}
+
+.card-bonus-gem img,
+.disc-col-empty img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.disc-col-empty img {
+  width: 18px;
+  height: 18px;
+}
+
+.mini-owned-card img.mini-gem-img {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+}
+
+.gloss-chip .asset-chip-img,
+.inv-chip-item .asset-chip-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.vp-laurel-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.vp-laurel-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.vp-laurel-wrap .vp-laurel-text {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: #fff6dc;
+  line-height: 1;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+.card-vp-badge .vp-laurel-text {
+  font-size: 0.92rem;
+}
+
+.reserved-slots-row .card-vp-badge .vp-laurel-text {
+  font-size: 0.72rem;
+}
+
+.noble-vp-laurel .vp-laurel-text {
+  font-size: 0.82rem;
+}
+
+/* Right Rail Prominent Laurel VP Emblem */
+.inv-header {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding-bottom: 10px;
+}
+
+.inv-title {
+  color: var(--gold-bright);
+  letter-spacing: 0.1em;
+}
+
+.laurel-vp-crest {
+  width: 78px;
+  height: 66px;
+  margin: 2px 0;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+}
+
+.laurel-vp-crest .crest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.laurel-vp-num {
+  font-size: 1.5rem;
+  top: 16px;
+}
+
+.laurel-vp-lbl {
+  font-size: 0.56rem;
+  bottom: 15px;
+  letter-spacing: 0.14em;
+}
+
+.inv-nobles-sub {
+  font-size: 0.72rem;
+  color: var(--text-soft);
+}
+
+.asset-fallback-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(217, 177, 95, 0.25);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-bright);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+@media (max-width: 980px) {
+  .round-filigree { width: 42px; }
+}
+
