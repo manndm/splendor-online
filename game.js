@@ -2290,6 +2290,10 @@ function renderCardHTML(card, viewerPlayer, extraAttrs = '', extraClass = '') {
     ? `<div class="card-vp-badge">${vpLaurelSVG(card.vp, 36)}</div>`
     : `<div class="card-vp-num"></div>`;
 
+  const goldPillHTML = affordClass === 'can-buy-gold'
+    ? `<div class="card-gold-pill">★ GOLD</div>`
+    : '';
+
   return `
     <div class="dev-card theme-${card.bonus} ${affordClass} ${extraClass}" ${extraAttrs}>
       <div class="card-art-layer">${cardArtworkSVG(card)}</div>
@@ -2299,6 +2303,7 @@ function renderCardHTML(card, viewerPlayer, extraAttrs = '', extraClass = '') {
         ${vpBadgeHTML}
         <div class="card-bonus-gem">${gemSVG(card.bonus, 22)}</div>
       </div>
+      ${goldPillHTML}
       <div class="card-costs-stack">${costPips}</div>
     </div>
   `;
