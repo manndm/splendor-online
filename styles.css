@@ -2298,3 +2298,382 @@ html, body {
   .round-filigree { width: 42px; }
 }
 
+/* =========================================================================
+   MOBILE & COMPACT LANDSCAPE (iPhone Safari — 1:1 native, no desktop shrink)
+   Desktop 3-column layout stays completely untouched above 900px / 520px.
+   ========================================================================= */
+@media (max-width: 900px), (max-height: 520px) {
+  html, body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  #viewportStage {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    padding:
+      max(env(safe-area-inset-top, 0px), 0px)
+      max(env(safe-area-inset-right, 0px), 0px)
+      max(env(safe-area-inset-bottom, 0px), 0px)
+      max(env(safe-area-inset-left, 0px), 0px);
+    display: block;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
+  #boardScaleRoot {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100%;
+    overflow: visible;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  /* Touch-friendly >= 44px tap targets */
+  .btn-top,
+  .btn-ui,
+  .log-drawer-btn,
+  #dismissRotateBtn,
+  #closeLogDrawerBtn,
+  #closeMenuModalBtn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .btn-top.icon-only {
+    width: 44px;
+    height: 44px;
+  }
+
+  .btn-top {
+    padding: 0 12px;
+    font-size: 0.78rem;
+  }
+
+  .btn-ui {
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+
+  /* Compact single-row header without overflowing medallion wings */
+  .topbar {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 52px;
+    padding: 6px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 8px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .brand {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    font-size: 0.96rem;
+    letter-spacing: 0.09em;
+    gap: 5px;
+  }
+
+  .brand-logo-img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .top-pill {
+    font-size: 0.64rem;
+    padding: 3px 8px;
+  }
+
+  .round-filigree {
+    display: none;
+  }
+
+  .round-medallion-wrap {
+    order: 0;
+  }
+
+  .round-medallion {
+    width: 46px;
+    height: 46px;
+    margin-top: 0;
+  }
+
+  .round-medallion-num {
+    font-size: 1.15rem;
+  }
+
+  .top-actions {
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
+  /* Single-column stacked flow instead of squished 3-column grid */
+  .table-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 10px 20px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+
+  /* Slim horizontal player switcher rail + toggle-only log button */
+  .left-sidebar {
+    order: 1;
+    padding: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 8px;
+    gap: 8px;
+  }
+
+  .players-turn-section .zone-header {
+    margin-bottom: 5px;
+  }
+
+  .players-list {
+    flex-direction: row;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+    padding: 2px 2px 6px;
+    scroll-snap-type: x proximity;
+  }
+
+  .p-card {
+    flex: 0 0 auto;
+    min-width: 162px;
+    max-width: 210px;
+    padding: 7px 9px;
+    scroll-snap-align: start;
+  }
+
+  .p-top {
+    margin-bottom: 5px;
+    gap: 6px;
+  }
+
+  .p-avatar,
+  .p-card.is-active .p-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .p-name-line {
+    font-size: 0.75rem;
+  }
+
+  .p-turn-sub {
+    font-size: 0.58rem;
+  }
+
+  .p-matrix {
+    gap: 3px;
+    padding-top: 4px;
+  }
+
+  .p-disc-pip {
+    width: 20px;
+    height: 15px;
+    font-size: 0.62rem;
+  }
+
+  .p-gem-pip,
+  .p-card.is-active .p-gem-pip {
+    width: 20px;
+    height: 20px;
+    font-size: 0.62rem;
+  }
+
+  .p-extra-row {
+    margin-top: 3px;
+    font-size: 0.6rem;
+  }
+
+  /* Hide verbose log text by default behind the >= 44px Log drawer toggle */
+  .recent-log-zone {
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+
+  .recent-log-zone .zone-header {
+    margin-bottom: 0 !important;
+    justify-content: flex-end;
+  }
+
+  .recent-log-zone .zone-header > span {
+    display: none;
+  }
+
+  .recent-log-lines {
+    display: none;
+  }
+
+  .log-drawer-btn {
+    padding: 0 14px;
+    font-size: 0.78rem;
+    background: rgba(217, 177, 95, 0.14);
+    border-color: var(--gold-border-soft);
+    color: var(--gold-bright);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* Center board: Nobles + Market + Bank */
+  .center-board {
+    order: 2;
+    max-width: none;
+    gap: 12px;
+  }
+
+  .nobles-row {
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 2px 6px;
+    gap: 8px;
+    min-height: 82px;
+  }
+
+  .noble-tile,
+  .noble-silhouette {
+    flex: 0 0 108px;
+    width: 108px;
+    height: 80px;
+  }
+
+  .market-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .market-row {
+    display: grid;
+    grid-template-columns: 64px repeat(4, minmax(98px, 1fr));
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    align-items: stretch;
+  }
+
+  .level-deck-slot {
+    min-width: 60px;
+    min-height: 118px;
+  }
+
+  .dev-card,
+  .empty-card-slot {
+    min-height: 118px;
+  }
+
+  .bank-zone {
+    padding: 8px 10px 10px;
+  }
+
+  .bank-row-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .bank-chips-strip {
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .gloss-chip {
+    width: 50px;
+    height: 50px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .bank-actions-pair {
+    flex-direction: row;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .bank-actions-pair .btn-ui {
+    flex: 1 1 50%;
+    min-height: 44px;
+  }
+
+  /* Right sidebar stacks below the board */
+  .right-sidebar {
+    order: 3;
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid var(--hairline);
+    padding-top: 12px;
+    gap: 12px;
+  }
+
+  .inv-chips-grid {
+    grid-template-columns: repeat(6, minmax(44px, 1fr));
+    gap: 6px;
+  }
+
+  .inv-chip-item {
+    width: 48px;
+    height: 48px;
+  }
+
+  .discount-cols-grid {
+    min-height: 92px;
+  }
+
+  .reserved-slots-row .dev-card,
+  .reserved-silhouette {
+    height: 112px;
+    min-height: 112px;
+  }
+}
+
+/* Short landscape phones: tighten header & keep players switcher slim */
+@media (max-height: 520px) and (min-width: 560px) {
+  .topbar {
+    min-height: 48px;
+    padding: 4px 12px;
+  }
+
+  .bank-row-wrap {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .bank-actions-pair {
+    flex-direction: row;
+    width: auto;
+  }
+
+  .bank-actions-pair .btn-ui {
+    flex: 0 0 auto;
+    min-width: 96px;
+  }
+
+  .market-row {
+    grid-template-columns: 72px repeat(4, minmax(112px, 1fr));
+  }
+}
+

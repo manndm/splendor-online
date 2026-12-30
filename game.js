@@ -5,11 +5,27 @@ const REF_BOARD_W = 1380;
 const REF_BOARD_H = 760;
 let currentBoardScale = 1;
 
+function isCompactViewportMode() {
+  return window.matchMedia('(max-width: 900px), (max-height: 520px)').matches;
+}
+
 function updateBoardViewportScale() {
   const stage = document.getElementById('viewportStage');
   const root = document.getElementById('boardScaleRoot');
   if (!stage || !root) return;
 
+  // On phones / compact viewports, render native responsive CSS at 1:1 instead of shrinking desktop
+  if (isCompactViewportMode()) {
+    document.documentElement.classList.add('compact-layout');
+    currentBoardScale = 1;
+    root.style.width = '100%';
+    root.style.height = 'auto';
+    root.style.minHeight = '100%';
+    root.style.transform = 'none';
+    return;
+  }
+
+  document.documentElement.classList.remove('compact-layout');
   const cs = window.getComputedStyle(stage);
   const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
   const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
@@ -21,6 +37,7 @@ function updateBoardViewportScale() {
     currentBoardScale = 1;
     root.style.width = '100%';
     root.style.height = '100%';
+    root.style.minHeight = '';
     root.style.transform = 'none';
     return;
   }
@@ -32,6 +49,7 @@ function updateBoardViewportScale() {
 
   root.style.width = virtualW + 'px';
   root.style.height = virtualH + 'px';
+  root.style.minHeight = '';
   root.style.transform = `scale(${scale.toFixed(4)})`;
 }
 

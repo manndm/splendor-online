@@ -1,0 +1,18 @@
+{
+  "name": "Splendor — Online & Local Tabletop",
+  "short_name": "Splendor",
+  "description": "Play Splendor locally against AI or online with friends via PeerJS.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e131b",
+  "theme_color": "#0e131b",
+  "icons": [
+    {
+      "src": "assets/ui/logo_gem.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
