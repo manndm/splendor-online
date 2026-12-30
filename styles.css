@@ -681,7 +681,7 @@
     position: relative;
     z-index: 2;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: flex-end;
     gap: 4px;
   }
@@ -695,12 +695,18 @@
   }
 
   .noble-vp-laurel {
-    width: 28px;
-    height: 26px;
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    z-index: 3;
+    width: 32px;
+    height: 29px;
     display: flex;
     align-items: center;
     justify-content: center;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(10, 12, 16, 0.88) 45%, rgba(10, 12, 16, 0.45) 100%);
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.92));
     flex: 0 0 auto;
   }
 
@@ -713,21 +719,32 @@
     flex-wrap: nowrap;
   }
 
+  /* Compact rectangular card-bonus swatches (distinct from circular gem cost pips) */
   .noble-req-pip {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
+    width: 19px;
+    height: 24px;
+    border-radius: 4px;
     font-weight: 800;
-    font-size: 0.72rem;
+    font-size: 0.78rem;
+    line-height: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1.5px solid rgba(255, 240, 200, 0.88);
-    box-shadow: inset 0 1px 2px rgba(255,255,255,0.4), 0 2px 5px rgba(0, 0, 0, 0.75);
-    text-shadow: 0 1px 2px rgba(0,0,0,0.65);
+    border: 1.5px solid rgba(255, 240, 200, 0.92);
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.25),
+      inset 0 1px 2px rgba(255, 255, 255, 0.42),
+      0 2px 6px rgba(0, 0, 0, 0.82);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78);
   }
 
-  .noble-req-pip.gem-bg-white { text-shadow: none; }
+  .noble-req-pip.gem-bg-white {
+    text-shadow: none;
+    border-color: rgba(30, 41, 59, 0.65);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+      0 2px 6px rgba(0, 0, 0, 0.8);
+  }
 
   .noble-req-pip.met {
     outline: 2px solid var(--green-ok);
@@ -959,13 +976,30 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgba(10, 13, 19, 0.55) 0%, rgba(10, 13, 19, 0.05) 36%, rgba(10, 13, 19, 0.28) 72%, rgba(10, 13, 19, 0.72) 100%);
+      linear-gradient(180deg, rgba(10, 13, 19, 0.42) 0%, rgba(10, 13, 19, 0.04) 38%, rgba(10, 13, 19, 0.24) 72%, rgba(10, 13, 19, 0.74) 100%);
     pointer-events: none;
   }
 
+  /* Gem-color header wash + top accent stripe for instant bonus recognition */
   .theme-white .card-vignette {
     background:
-      linear-gradient(180deg, rgba(15, 23, 42, 0.38) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(15, 23, 42, 0.52) 100%);
+      linear-gradient(180deg, rgba(241, 245, 249, 0.88) 0%, rgba(226, 232, 240, 0.56) 24%, rgba(203, 213, 225, 0.14) 44%, rgba(15, 23, 42, 0.48) 100%);
+  }
+  .theme-blue .card-vignette {
+    background:
+      linear-gradient(180deg, rgba(30, 64, 175, 0.88) 0%, rgba(37, 99, 235, 0.52) 25%, rgba(29, 78, 216, 0.1) 46%, rgba(9, 17, 38, 0.72) 100%);
+  }
+  .theme-green .card-vignette {
+    background:
+      linear-gradient(180deg, rgba(20, 125, 62, 0.88) 0%, rgba(22, 163, 74, 0.52) 25%, rgba(21, 128, 61, 0.1) 46%, rgba(5, 28, 16, 0.74) 100%);
+  }
+  .theme-red .card-vignette {
+    background:
+      linear-gradient(180deg, rgba(168, 26, 26, 0.88) 0%, rgba(220, 38, 38, 0.52) 25%, rgba(153, 27, 27, 0.1) 46%, rgba(36, 8, 10, 0.74) 100%);
+  }
+  .theme-black .card-vignette {
+    background:
+      linear-gradient(180deg, rgba(18, 20, 26, 0.92) 0%, rgba(36, 38, 46, 0.66) 26%, rgba(24, 24, 30, 0.16) 46%, rgba(9, 9, 12, 0.78) 100%);
   }
 
   .card-top-bar {
@@ -974,34 +1008,47 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    padding: 5px 6px;
+    padding: 5px 6px 8px;
+    border-bottom: 1px solid rgba(255, 240, 200, 0.18);
   }
 
+  .theme-white .card-top-bar { border-top: 3px solid #f8fafc; border-bottom-color: rgba(255, 255, 255, 0.5); }
+  .theme-blue  .card-top-bar { border-top: 3px solid #3b82f6; border-bottom-color: rgba(96, 165, 250, 0.45); }
+  .theme-green .card-top-bar { border-top: 3px solid #22c55e; border-bottom-color: rgba(74, 222, 128, 0.42); }
+  .theme-red   .card-top-bar { border-top: 3px solid #ef4444; border-bottom-color: rgba(248, 113, 113, 0.44); }
+  .theme-black .card-top-bar { border-top: 3px solid #52525b; border-bottom-color: rgba(212, 212, 216, 0.28); }
+
   .card-vp-badge {
-    width: 34px;
-    height: 30px;
+    width: 38px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
-    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.88));
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(10, 12, 16, 0.9) 46%, rgba(10, 12, 16, 0.45) 100%);
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.92));
   }
 
   .card-vp-num {
     font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
-    font-size: 1.35rem;
+    font-size: 1.45rem;
     font-weight: 800;
-    color: #fff6dc;
+    color: #fff8e2;
     line-height: 1;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
   }
 
   .card-bonus-gem {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    padding: 2px;
+    background: rgba(10, 12, 18, 0.52);
+    border: 1px solid rgba(255, 240, 200, 0.45);
     display: flex;
     align-items: center;
     justify-content: center;
-    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.88));
   }
 
   .card-costs-stack {
@@ -1044,6 +1091,13 @@
     border: 1px dashed rgba(255, 255, 255, 0.09);
     background: rgba(255, 255, 255, 0.012);
   }
+
+  /* Subtle gem-colored border accent on cards (overridden by buy-state highlights) */
+  .dev-card.theme-white:not(.can-buy-direct):not(.can-buy-gold):not(:hover) { border-color: rgba(226, 232, 240, 0.78); }
+  .dev-card.theme-blue:not(.can-buy-direct):not(.can-buy-gold):not(:hover)  { border-color: rgba(96, 165, 250, 0.78); }
+  .dev-card.theme-green:not(.can-buy-direct):not(.can-buy-gold):not(:hover) { border-color: rgba(74, 222, 128, 0.7); }
+  .dev-card.theme-red:not(.can-buy-direct):not(.can-buy-gold):not(:hover)   { border-color: rgba(248, 113, 113, 0.76); }
+  .dev-card.theme-black:not(.can-buy-direct):not(.can-buy-gold):not(:hover) { border-color: rgba(161, 161, 170, 0.68); }
 
   /* Rich Card Background Palettes */
   .theme-white { background: linear-gradient(155deg, #d7e0ec 0%, #98a8bc 55%, #5c6b7e 100%); }
@@ -1453,8 +1507,8 @@
   }
 
   .reserved-slots-row .card-vp-badge {
-    width: 26px;
-    height: 23px;
+    width: 28px;
+    height: 25px;
   }
 
   .reserved-slots-row .card-vp-num {
@@ -1462,8 +1516,8 @@
   }
 
   .reserved-slots-row .card-bonus-gem {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
   }
 
   .reserved-footer-count {
@@ -1984,6 +2038,10 @@ html, body {
   display: block;
 }
 
+.noble-art-bg img {
+  object-position: center 18%;
+}
+
 .card-filigree-frame img {
   object-fit: fill;
 }
@@ -2023,6 +2081,8 @@ html, body {
   justify-content: center;
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .vp-laurel-wrap img {
@@ -2035,23 +2095,25 @@ html, body {
 .vp-laurel-wrap .vp-laurel-text {
   position: absolute;
   font-family: var(--font-display);
-  font-weight: 800;
-  color: #fff6dc;
+  font-weight: 900;
+  color: #fff9e6;
   line-height: 1;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.98),
+    0 0 8px rgba(0, 0, 0, 0.88);
   pointer-events: none;
 }
 
 .card-vp-badge .vp-laurel-text {
-  font-size: 0.92rem;
+  font-size: 1.12rem;
 }
 
 .reserved-slots-row .card-vp-badge .vp-laurel-text {
-  font-size: 0.72rem;
+  font-size: 0.82rem;
 }
 
 .noble-vp-laurel .vp-laurel-text {
-  font-size: 0.82rem;
+  font-size: 0.98rem;
 }
 
 /* Right Rail Prominent Laurel VP Emblem */

@@ -31,32 +31,38 @@
   },
   "cardArt": {
     "1": [
-      "assets/cards/art/t1_canal.svg",
-      "assets/cards/art/t1_market.svg",
-      "assets/cards/art/t1_workshop.svg"
+      "assets/cards/art/t1_canal.jpg",
+      "assets/cards/art/t1_market.jpg",
+      "assets/cards/art/t1_workshop.jpg",
+      "assets/cards/art/t1_harbor.jpg"
     ],
     "2": [
-      "assets/cards/art/t2_cathedral.svg",
-      "assets/cards/art/t2_library.svg",
-      "assets/cards/art/t2_map_study.svg"
+      "assets/cards/art/t2_cathedral.jpg",
+      "assets/cards/art/t2_library.jpg"
     ],
     "3": [
-      "assets/cards/art/t3_mine.svg",
-      "assets/cards/art/t3_palazzo.svg",
-      "assets/cards/art/t3_court.svg"
+      "assets/cards/art/t3_mine.jpg",
+      "assets/cards/art/t3_palazzo.jpg"
     ]
   },
   "nobles": {
-    "N1": "assets/nobles/n1_mary_stuart.svg",
-    "N2": "assets/nobles/n2_isabella.svg",
-    "N3": "assets/nobles/n3_machiavelli.svg",
-    "N4": "assets/nobles/n4_suleiman.svg",
-    "N5": "assets/nobles/n5_henry_viii.svg",
-    "N6": "assets/nobles/n6_charles_v.svg",
-    "N7": "assets/nobles/n7_catherine_medici.svg",
-    "N8": "assets/nobles/n8_anne_brittany.svg",
-    "N9": "assets/nobles/n9_francis_i.svg",
-    "N10": "assets/nobles/n10_elizabeth_austria.svg"
+    "N1": "assets/nobles/noble_05.jpg",
+    "N2": "assets/nobles/noble_02.jpg",
+    "N3": "assets/nobles/noble_04.jpg",
+    "N4": "assets/nobles/noble_03.jpg",
+    "N5": "assets/nobles/noble_01.jpg",
+    "N6": "assets/nobles/noble_01.jpg",
+    "N7": "assets/nobles/noble_02.jpg",
+    "N8": "assets/nobles/noble_05.jpg",
+    "N9": "assets/nobles/noble_03.jpg",
+    "N10": "assets/nobles/noble_02.jpg"
+  },
+  "noblePositions": {
+    "assets/nobles/noble_01.jpg": "center 18%",
+    "assets/nobles/noble_02.jpg": "center 18%",
+    "assets/nobles/noble_03.jpg": "center 24%",
+    "assets/nobles/noble_04.jpg": "center 22%",
+    "assets/nobles/noble_05.jpg": "center 18%"
   },
   "portraits": {
     "guild_master": "assets/portraits/guild_master.svg",

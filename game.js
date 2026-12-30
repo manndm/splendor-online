@@ -226,21 +226,28 @@ const FALLBACK_ASSETS = {
     '3': 'assets/cards/backs/tier3.svg'
   },
   cardArt: {
-    '1': ['assets/cards/art/t1_canal.svg', 'assets/cards/art/t1_market.svg', 'assets/cards/art/t1_workshop.svg'],
-    '2': ['assets/cards/art/t2_cathedral.svg', 'assets/cards/art/t2_library.svg', 'assets/cards/art/t2_map_study.svg'],
-    '3': ['assets/cards/art/t3_mine.svg', 'assets/cards/art/t3_palazzo.svg', 'assets/cards/art/t3_court.svg']
+    '1': ['assets/cards/art/t1_canal.jpg', 'assets/cards/art/t1_market.jpg', 'assets/cards/art/t1_workshop.jpg', 'assets/cards/art/t1_harbor.jpg'],
+    '2': ['assets/cards/art/t2_cathedral.jpg', 'assets/cards/art/t2_library.jpg'],
+    '3': ['assets/cards/art/t3_mine.jpg', 'assets/cards/art/t3_palazzo.jpg']
   },
   nobles: {
-    N1: 'assets/nobles/n1_mary_stuart.svg',
-    N2: 'assets/nobles/n2_isabella.svg',
-    N3: 'assets/nobles/n3_machiavelli.svg',
-    N4: 'assets/nobles/n4_suleiman.svg',
-    N5: 'assets/nobles/n5_henry_viii.svg',
-    N6: 'assets/nobles/n6_charles_v.svg',
-    N7: 'assets/nobles/n7_catherine_medici.svg',
-    N8: 'assets/nobles/n8_anne_brittany.svg',
-    N9: 'assets/nobles/n9_francis_i.svg',
-    N10: 'assets/nobles/n10_elizabeth_austria.svg'
+    N1: 'assets/nobles/noble_05.jpg',
+    N2: 'assets/nobles/noble_02.jpg',
+    N3: 'assets/nobles/noble_04.jpg',
+    N4: 'assets/nobles/noble_03.jpg',
+    N5: 'assets/nobles/noble_01.jpg',
+    N6: 'assets/nobles/noble_01.jpg',
+    N7: 'assets/nobles/noble_02.jpg',
+    N8: 'assets/nobles/noble_05.jpg',
+    N9: 'assets/nobles/noble_03.jpg',
+    N10: 'assets/nobles/noble_02.jpg'
+  },
+  noblePositions: {
+    'assets/nobles/noble_01.jpg': 'center 18%',
+    'assets/nobles/noble_02.jpg': 'center 18%',
+    'assets/nobles/noble_03.jpg': 'center 24%',
+    'assets/nobles/noble_04.jpg': 'center 22%',
+    'assets/nobles/noble_05.jpg': 'center 18%'
   },
   portraits: {
     guild_master: 'assets/portraits/guild_master.svg',
@@ -316,10 +323,56 @@ function cardArtworkSVG(card) {
   return `<img src="${src}" alt="Tier ${card?.tier || 1} illustration" loading="lazy" onerror="this.style.display='none'" />`;
 }
 
+// Keep active board nobles mapped to distinct portrait images (no repeats while enough files exist)
+const activeNoblePortraitCache = new Map();
+
+function resetActiveNoblePortraits() {
+  activeNoblePortraitCache.clear();
+}
+
+function getUniqueNoblePortraitPool() {
+  const seen = new Set();
+  const pool = [];
+  for (const src of Object.values(ASSET_MANIFEST.nobles || {})) {
+    if (src && !seen.has(src)) {
+      seen.add(src);
+      pool.push(src);
+    }
+  }
+  return pool;
+}
+
+function assignUniqueNoblePortraits(activeNobles) {
+  if (!Array.isArray(activeNobles) || activeNobles.length === 0) return;
+  const pool = getUniqueNoblePortraitPool();
+  if (pool.length === 0) return;
+
+  const used = new Set();
+  // First preserve any valid existing cached assignments for currently active nobles
+  for (const noble of activeNobles) {
+    const cached = activeNoblePortraitCache.get(noble.id);
+    if (cached && pool.includes(cached) && !used.has(cached)) {
+      used.add(cached);
+    }
+  }
+  // Assign preferred portrait if free, otherwise pick first unused distinct file
+  for (const noble of activeNobles) {
+    const existing = activeNoblePortraitCache.get(noble.id);
+    if (existing && pool.includes(existing) && used.has(existing)) continue;
+    const preferred = ASSET_MANIFEST.nobles[noble.id];
+    let chosen = (preferred && !used.has(preferred)) ? preferred : pool.find(p => !used.has(p));
+    if (!chosen) chosen = preferred || pool[0];
+    activeNoblePortraitCache.set(noble.id, chosen);
+    used.add(chosen);
+  }
+}
+
 function noblePortraitSVG(noble) {
-  const src = ASSET_MANIFEST.nobles[noble?.id] || ASSET_MANIFEST.portraits.default;
+  const id = noble?.id;
+  const src = (id && activeNoblePortraitCache.get(id)) || ASSET_MANIFEST.nobles[id] || ASSET_MANIFEST.portraits.default;
+  const pos = (ASSET_MANIFEST.noblePositions && ASSET_MANIFEST.noblePositions[src]) || 'center 18%';
   const label = (noble?.name || 'N').slice(0, 1).toUpperCase();
-  return `<img src="${src}" alt="${escapeHTML(noble?.name || 'Noble')}" loading="lazy" onerror="handleAssetError(this,'${label}')" />`;
+  return `<img src="${src}" alt="${escapeHTML(noble?.name || 'Noble')}" style="object-position:${pos};" loading="lazy" onerror="handleAssetError(this,'${label}')" />`;
 }
 
 /* =========================================================================
@@ -513,6 +566,8 @@ function clearDealTimers() {
 
 function runDealTableCeremony(onFinished) {
   clearDealTimers();
+  resetActiveNoblePortraits();
+  if (viewState && viewState.nobles) assignUniqueNoblePortraits(viewState.nobles);
   document.getElementById('fxLayer').innerHTML = '';
   isDealingAnimationActive = true;
   revealedMarketSlots.clear();
@@ -1434,6 +1489,7 @@ function getEligibleNobles(noblesList, player) {
 }
 
 function initIdleTable() {
+  resetActiveNoblePortraits();
   if (botTimer) clearTimeout(botTimer);
   clearDealTimers();
   isDealingAnimationActive = false;
@@ -2231,7 +2287,7 @@ function renderCardHTML(card, viewerPlayer, extraAttrs = '', extraClass = '') {
     .join('');
 
   const vpBadgeHTML = card.vp > 0
-    ? `<div class="card-vp-badge">${vpLaurelSVG(card.vp, 32)}</div>`
+    ? `<div class="card-vp-badge">${vpLaurelSVG(card.vp, 36)}</div>`
     : `<div class="card-vp-num"></div>`;
 
   return `
@@ -2241,7 +2297,7 @@ function renderCardHTML(card, viewerPlayer, extraAttrs = '', extraClass = '') {
       <div class="card-filigree-frame">${cardFiligreeFrameSVG()}</div>
       <div class="card-top-bar">
         ${vpBadgeHTML}
-        <div class="card-bonus-gem">${gemSVG(card.bonus, 24)}</div>
+        <div class="card-bonus-gem">${gemSVG(card.bonus, 22)}</div>
       </div>
       <div class="card-costs-stack">${costPips}</div>
     </div>
@@ -2492,6 +2548,7 @@ function renderAll() {
       `<div class="noble-silhouette"></div>`
     ).join('');
   } else {
+    assignUniqueNoblePortraits(viewState.nobles);
     document.getElementById('noblesContainer').innerHTML = viewState.nobles.map(noble => {
       let missingTotal = 0;
       const reqPips = Object.entries(noble.req).map(([col, cnt]) => {
@@ -2505,9 +2562,9 @@ function renderAll() {
         <div class="noble-tile ${missingTotal <= 2 ? 'close-claim' : ''} ${hideDuringDeal ? 'concealed-deal' : ''}"
              id="nobleTile-${noble.id}" title="${escapeHTML(noble.name)} (3 VP)">
           <div class="noble-art-bg">${noblePortraitSVG(noble)}</div>
+          <div class="noble-vp-laurel">${vpLaurelSVG(noble.vp || 3, 30)}</div>
           <div class="noble-bottom-bar">
             <div class="noble-reqs">${reqPips}</div>
-            <div class="noble-vp-laurel">${vpLaurelSVG(noble.vp || 3, 28)}</div>
           </div>
         </div>
       `;
@@ -2805,6 +2862,7 @@ function undoDiscardToken(color) {
 }
 
 function openNobleChoiceModal(eligible) {
+  assignUniqueNoblePortraits(eligible);
   document.getElementById('nobleChoiceGrid').innerHTML = eligible.map(noble => {
     const reqPips = Object.entries(noble.req)
       .map(([col, cnt]) => `<div class="noble-req-pip gem-bg-${col} met">${cnt}</div>`)
@@ -2812,9 +2870,9 @@ function openNobleChoiceModal(eligible) {
     return `
       <div class="noble-tile close-claim" style="cursor:pointer;" onclick="selectHumanNoble('${noble.id}')" title="${escapeHTML(noble.name)} (3 VP)">
         <div class="noble-art-bg">${noblePortraitSVG(noble)}</div>
+        <div class="noble-vp-laurel">${vpLaurelSVG(noble.vp || 3, 30)}</div>
         <div class="noble-bottom-bar">
           <div class="noble-reqs">${reqPips}</div>
-          <div class="noble-vp-laurel">${vpLaurelSVG(noble.vp || 3, 28)}</div>
         </div>
       </div>
     `;
